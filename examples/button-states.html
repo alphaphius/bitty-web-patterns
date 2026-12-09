@@ -1,0 +1,15 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button feedback</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 system-ui}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}
+</style>
+<body>
+<main><h1>สถานะหลังคลิก</h1><button type="button" hidden>ลองบันทึกจำลอง</button><p role="status">ไม่มีข้อมูลถูกส่งจริง</p></main>
+<script>
+const button=document.querySelector('button'), status=document.querySelector('[role=status]');
+button.hidden=false;
+button.addEventListener('click',()=>{
+ if(button.getAttribute('aria-disabled')==='true')return;
+ button.setAttribute('aria-disabled','true');status.textContent='กำลังบันทึกจำลอง…';
+ setTimeout(()=>{button.removeAttribute('aria-disabled');status.textContent='เสร็จแล้ว ไม่มีข้อมูลถูกส่ง';},750);
+});
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sticky navigation</title>
+<style>
+body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 system-ui}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}
+</style>
+<body>
+<header><strong>FIELD / 02</strong><nav aria-label="เมนูตัวอย่าง"><details><summary>เปิดเมนู</summary><ul><li><a href="#section-a">ส่วน A</a></li><li><a href="#section-b">ส่วน B</a></li></ul></details></nav></header>
+<section id="section-a" tabindex="-1"><h1>ส่วน A</h1><p>ลองเลื่อนกรอบ หรือใช้เมนูไปส่วน B</p></section><section id="section-b" tabindex="-1"><h2>ส่วน B</h2><p>เมนูยังอยู่ข้างบน</p></section>
+<script>
+const menu=document.querySelector('details'), summary=menu.querySelector('summary');
+menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){e.preventDefault();menu.open=false;summary.focus()}});
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;document.getElementById(link.hash.slice(1))?.focus({preventScroll:true})}));
+</script></body></html>
