@@ -1,0 +1,145 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitty Pattern Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101712;--ink:#f0f7e9;--soft:#b9c9b8;--accent:#dcfb87;--line:#45604a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.62 system-ui,sans-serif}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header,main,footer{width:min(100% - 2rem,72rem);margin-inline:auto}header{padding:clamp(3rem,8vw,8rem) 0 2.5rem;border-bottom:1px solid var(--line)}.overline{font:700 .82rem/1.4 system-ui;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(3rem,11vw,9rem);line-height:.9;letter-spacing:-.075em;margin:.2em 0}.lead{font-size:clamp(1rem,3vw,1.35rem);max-width:43ch;color:var(--soft)}nav{display:flex;flex-wrap:wrap;gap:.5rem}nav a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .8rem;border:1px solid var(--line);text-decoration:none;border-radius:3rem}
+main{display:grid;gap:1.3rem;padding-block:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h2{margin:.15rem 0;font-size:1.8rem;line-height:1.2}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:255px;border:0;background:#d9eccf}.notes{font-size:.9rem}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font-size:.81rem;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
+</style></head><body>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">ลองเล่นก่อน ดูโค้ดทีหลัง หยิบเฉพาะเทคนิคที่เหมาะกับเว็บของคุณ</p><nav aria-label="ตัวอย่างเริ่มต้น"><a href="#scroll-reveal">Animation</a><a href="#sticky-nav">Navigation</a><a href="#button-states">Buttons</a></nav></header>
+<main><article class="card" id="scroll-reveal">
+ <div class="intro"><p class="overline">01 / Animation</p><h2>Scroll reveal</h2><p>เลื่อนในกรอบเพื่อให้ภาพโผล่มา แต่หัวข้ออ่านได้ทันที</p></div>
+ <iframe title="เดโม Scroll reveal" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Scroll reveal&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 system-ui}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;เลื่อนในกรอบนี้เพื่อดูภาพด้านล่าง&lt;/p&gt;&lt;/main&gt;
+&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;ภาพประกอบขยับครั้งเดียว&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;script&gt;
+if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) {
+ const observer = new IntersectionObserver((entries, io) =&gt; {
+  for (const entry of entries) if (entry.isIntersecting) {
+   entry.target.classList.add(&#x27;reveal&#x27;); io.unobserve(entry.target);
+  }
+ }, {threshold:.2});
+ document.querySelectorAll(&#x27;[data-reveal]&#x27;).forEach(node =&gt; observer.observe(node));
+}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> เน้นภาพหรือรายละเอียดประกอบ<br><strong>เลี่ยงเมื่อ</strong> เป็นข้อมูลที่ผู้ใช้ต้องเห็นทันที · <a href="https://www.awwwards.com/sites/premotio">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/scroll-reveal.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Scroll reveal&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 system-ui}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;เลื่อนในกรอบนี้เพื่อดูภาพด้านล่าง&lt;/p&gt;&lt;/main&gt;
+&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;ภาพประกอบขยับครั้งเดียว&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;script&gt;
+if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) {
+ const observer = new IntersectionObserver((entries, io) =&gt; {
+  for (const entry of entries) if (entry.isIntersecting) {
+   entry.target.classList.add(&#x27;reveal&#x27;); io.unobserve(entry.target);
+  }
+ }, {threshold:.2});
+ document.querySelectorAll(&#x27;[data-reveal]&#x27;).forEach(node =&gt; observer.observe(node));
+}
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;เลื่อนในกรอบนี้เพื่อดูภาพด้านล่าง&lt;/p&gt;&lt;/main&gt;
+&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;ภาพประกอบขยับครั้งเดียว&lt;/figcaption&gt;&lt;/figure&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 system-ui}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}</code></pre><pre data-code="js" hidden tabindex="0"><code>if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) {
+ const observer = new IntersectionObserver((entries, io) =&gt; {
+  for (const entry of entries) if (entry.isIntersecting) {
+   entry.target.classList.add(&#x27;reveal&#x27;); io.unobserve(entry.target);
+  }
+ }, {threshold:.2});
+ document.querySelectorAll(&#x27;[data-reveal]&#x27;).forEach(node =&gt; observer.observe(node));
+}</code></pre></details>
+ </article>
+<article class="card" id="sticky-nav">
+ <div class="intro"><p class="overline">02 / Navigation</p><h2>Sticky navigation</h2><p>เปิดเมนูแล้วกระโดดไปแต่ละส่วน โดยแถบเมนูไม่หาย</p></div>
+ <iframe title="เดโม Sticky navigation" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sticky navigation&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 system-ui}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;เมนูตัวอย่าง&quot;&gt;&lt;details&gt;&lt;summary&gt;เปิดเมนู&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;ส่วน A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;ส่วน B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;ส่วน A&lt;/h1&gt;&lt;p&gt;ลองเลื่อนกรอบ หรือใช้เมนูไปส่วน B&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;ส่วน B&lt;/h2&gt;&lt;p&gt;เมนูยังอยู่ข้างบน&lt;/p&gt;&lt;/section&gt;
+&lt;script&gt;
+const menu=document.querySelector(&#x27;details&#x27;), summary=menu.querySelector(&#x27;summary&#x27;);
+menu.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;menu.open){e.preventDefault();menu.open=false;summary.focus()}});
+menu.querySelectorAll(&#x27;a&#x27;).forEach(link=&gt;link.addEventListener(&#x27;click&#x27;,()=&gt;{menu.open=false;document.getElementById(link.hash.slice(1))?.focus({preventScroll:true})}));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> หน้าเนื้อหายาวที่ต้องกลับมาที่เมนู<br><strong>เลี่ยงเมื่อ</strong> แถบกินพื้นที่มือถือมาก · <a href="https://www.awwwards.com/sites/garcy-studio">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/sticky-nav.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sticky navigation&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 system-ui}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;เมนูตัวอย่าง&quot;&gt;&lt;details&gt;&lt;summary&gt;เปิดเมนู&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;ส่วน A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;ส่วน B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;ส่วน A&lt;/h1&gt;&lt;p&gt;ลองเลื่อนกรอบ หรือใช้เมนูไปส่วน B&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;ส่วน B&lt;/h2&gt;&lt;p&gt;เมนูยังอยู่ข้างบน&lt;/p&gt;&lt;/section&gt;
+&lt;script&gt;
+const menu=document.querySelector(&#x27;details&#x27;), summary=menu.querySelector(&#x27;summary&#x27;);
+menu.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;menu.open){e.preventDefault();menu.open=false;summary.focus()}});
+menu.querySelectorAll(&#x27;a&#x27;).forEach(link=&gt;link.addEventListener(&#x27;click&#x27;,()=&gt;{menu.open=false;document.getElementById(link.hash.slice(1))?.focus({preventScroll:true})}));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;เมนูตัวอย่าง&quot;&gt;&lt;details&gt;&lt;summary&gt;เปิดเมนู&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;ส่วน A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;ส่วน B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;ส่วน A&lt;/h1&gt;&lt;p&gt;ลองเลื่อนกรอบ หรือใช้เมนูไปส่วน B&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;ส่วน B&lt;/h2&gt;&lt;p&gt;เมนูยังอยู่ข้างบน&lt;/p&gt;&lt;/section&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 system-ui}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}</code></pre><pre data-code="js" hidden tabindex="0"><code>const menu=document.querySelector(&#x27;details&#x27;), summary=menu.querySelector(&#x27;summary&#x27;);
+menu.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;menu.open){e.preventDefault();menu.open=false;summary.focus()}});
+menu.querySelectorAll(&#x27;a&#x27;).forEach(link=&gt;link.addEventListener(&#x27;click&#x27;,()=&gt;{menu.open=false;document.getElementById(link.hash.slice(1))?.focus({preventScroll:true})}));</code></pre></details>
+ </article>
+<article class="card" id="button-states">
+ <div class="intro"><p class="overline">03 / Buttons</p><h2>Button feedback</h2><p>กดบันทึกจำลองแล้วลองกดซ้ำระหว่างรอ</p></div>
+ <iframe title="เดโม Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 system-ui}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;main&gt;&lt;h1&gt;สถานะหลังคลิก&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;ลองบันทึกจำลอง&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;ไม่มีข้อมูลถูกส่งจริง&lt;/p&gt;&lt;/main&gt;
+&lt;script&gt;
+const button=document.querySelector(&#x27;button&#x27;), status=document.querySelector(&#x27;[role=status]&#x27;);
+button.hidden=false;
+button.addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(button.getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
+ button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;กำลังบันทึกจำลอง…&#x27;;
+ setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;เสร็จแล้ว ไม่มีข้อมูลถูกส่ง&#x27;;},750);
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> งานที่ต้องรอผลจากระบบ<br><strong>เลี่ยงเมื่อ</strong> หน่วงเวลาโดยไม่จำเป็น · <a href="https://www.awwwards.com/sites/continuance">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/button-states.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
+&lt;style&gt;
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 system-ui}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;main&gt;&lt;h1&gt;สถานะหลังคลิก&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;ลองบันทึกจำลอง&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;ไม่มีข้อมูลถูกส่งจริง&lt;/p&gt;&lt;/main&gt;
+&lt;script&gt;
+const button=document.querySelector(&#x27;button&#x27;), status=document.querySelector(&#x27;[role=status]&#x27;);
+button.hidden=false;
+button.addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(button.getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
+ button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;กำลังบันทึกจำลอง…&#x27;;
+ setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;เสร็จแล้ว ไม่มีข้อมูลถูกส่ง&#x27;;},750);
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;&lt;h1&gt;สถานะหลังคลิก&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;ลองบันทึกจำลอง&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;ไม่มีข้อมูลถูกส่งจริง&lt;/p&gt;&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 system-ui}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}</code></pre><pre data-code="js" hidden tabindex="0"><code>const button=document.querySelector(&#x27;button&#x27;), status=document.querySelector(&#x27;[role=status]&#x27;);
+button.hidden=false;
+button.addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(button.getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
+ button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;กำลังบันทึกจำลอง…&#x27;;
+ setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;เสร็จแล้ว ไม่มีข้อมูลถูกส่ง&#x27;;},750);
+});</code></pre></details>
+ </article></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
+<script>
+for(const box of document.querySelectorAll('.source')){
+ const select=box.querySelector('select'), button=box.querySelector('button'), feedback=box.querySelector('.feedback');
+ const selected=()=>box.querySelector('pre:not([hidden])');
+ select.addEventListener('change',()=>{ for(const block of box.querySelectorAll('pre'))block.hidden=block.dataset.code!==select.value;feedback.textContent=''; });
+ button.addEventListener('click',async()=>{
+  const block=selected();
+  try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(block.textContent);feedback.textContent='คัดลอกแล้ว';}
+  catch{const range=document.createRange();range.selectNodeContents(block);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+   let copied=false;try{copied=document.execCommand('copy')}catch{}
+   if(copied)selection.removeAllRanges();
+   feedback.textContent=copied?'คัดลอกแล้ว':'เลือกโค้ดให้แล้ว ใช้คำสั่งคัดลอกของเครื่อง หรือกดดาวน์โหลด HTML';}
+ });
+}
+</script></body></html>
