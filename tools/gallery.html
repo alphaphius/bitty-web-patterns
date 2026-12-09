@@ -1,0 +1,23 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitty Pattern Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101712;--ink:#f0f7e9;--soft:#b9c9b8;--accent:#dcfb87;--line:#45604a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.62 system-ui,sans-serif}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header,main,footer{width:min(100% - 2rem,72rem);margin-inline:auto}header{padding:clamp(3rem,8vw,8rem) 0 2.5rem;border-bottom:1px solid var(--line)}.overline{font:700 .82rem/1.4 system-ui;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(3rem,11vw,9rem);line-height:.9;letter-spacing:-.075em;margin:.2em 0}.lead{font-size:clamp(1rem,3vw,1.35rem);max-width:43ch;color:var(--soft)}nav{display:flex;flex-wrap:wrap;gap:.5rem}nav a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .8rem;border:1px solid var(--line);text-decoration:none;border-radius:3rem}
+main{display:grid;gap:1.3rem;padding-block:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h2{margin:.15rem 0;font-size:1.8rem;line-height:1.2}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:255px;border:0;background:#d9eccf}.notes{font-size:.9rem}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font-size:.81rem;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
+</style></head><body>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">ลองเล่นก่อน ดูโค้ดทีหลัง หยิบเฉพาะเทคนิคที่เหมาะกับเว็บของคุณ</p><nav aria-label="ตัวอย่างเริ่มต้น"><a href="#scroll-reveal">Animation</a><a href="#sticky-nav">Navigation</a><a href="#button-states">Buttons</a></nav></header>
+<main><!-- PATTERNS --></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
+<script>
+for(const box of document.querySelectorAll('.source')){
+ const select=box.querySelector('select'), button=box.querySelector('button'), feedback=box.querySelector('.feedback');
+ const selected=()=>box.querySelector('pre:not([hidden])');
+ select.addEventListener('change',()=>{ for(const block of box.querySelectorAll('pre'))block.hidden=block.dataset.code!==select.value;feedback.textContent=''; });
+ button.addEventListener('click',async()=>{
+  const block=selected();
+  try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(block.textContent);feedback.textContent='คัดลอกแล้ว';}
+  catch{const range=document.createRange();range.selectNodeContents(block);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+   let copied=false;try{copied=document.execCommand('copy')}catch{}
+   if(copied)selection.removeAllRanges();
+   feedback.textContent=copied?'คัดลอกแล้ว':'เลือกโค้ดให้แล้ว ใช้คำสั่งคัดลอกของเครื่อง หรือกดดาวน์โหลด HTML';}
+ });
+}
+</script></body></html>
