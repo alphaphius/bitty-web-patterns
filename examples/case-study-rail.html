@@ -1,0 +1,26 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case study rail</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 system-ui}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<body>
+<h1>เลือกผลงาน</h1><p>ปัดในแถบ หรือใช้ปุ่มก่อนหน้า / ถัดไป</p>
+<ul class="rail" aria-label="รายการผลงาน" tabindex="0"><li><a href="#project">01 / Grid study</a></li><li><a href="#project">02 / Field notes</a></li><li><a href="#project">03 / Colour atlas</a></li></ul>
+<div class="controls" hidden><button aria-label="ผลงานก่อนหน้า">←</button><button aria-label="ผลงานถัดไป">→</button><span class="sr" role="status"></span></div><p id="project" tabindex="-1">เดโมไม่เปิดหน้าภายนอก</p>
+<script>
+const rail=document.querySelector('.rail'), items=[...rail.children], controls=document.querySelector('.controls'), [prev,next]=controls.querySelectorAll('button'), status=controls.querySelector('[role=status]');
+controls.hidden=false;
+function sync(){
+ prev.setAttribute('aria-disabled',rail.scrollLeft<=2);
+ next.setAttribute('aria-disabled',rail.scrollWidth-rail.clientWidth-rail.scrollLeft<=2);
+}
+function step(dir){
+ if((dir<0?prev:next).getAttribute('aria-disabled')==='true')return;
+ const stride=items[1].offsetLeft-items[0].offsetLeft;
+ rail.scrollBy({left:dir*stride,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ status.textContent=dir<0?'เลื่อนไปทางซ้าย':'เลื่อนไปทางขวา';
+}
+prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
+for(const link of rail.querySelectorAll('a'))link.addEventListener('click',e=>{e.preventDefault();const project=document.getElementById('project');project.textContent='เลือก '+link.textContent;project.focus({preventScroll:true});});
+sync();
+</script></body></html>
