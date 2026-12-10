@@ -127,6 +127,81 @@ button.addEventListener(&#x27;click&#x27;,()=&gt;{
  button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;กำลังบันทึกจำลอง…&#x27;;
  setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;เสร็จแล้ว ไม่มีข้อมูลถูกส่ง&#x27;;},750);
 });</code></pre></details>
+ </article>
+<article class="card" id="case-study-rail">
+ <div class="intro"><p class="overline">04 / Navigation</p><h2>Case study rail</h2><p>สำรวจผลงานแนวนอนโดยไม่ดักการเลื่อนหน้า</p></div>
+ <iframe title="เดโม Case study rail" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Case study rail&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 system-ui}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;h1&gt;เลือกผลงาน&lt;/h1&gt;&lt;p&gt;ปัดในแถบ หรือใช้ปุ่มก่อนหน้า / ถัดไป&lt;/p&gt;
+&lt;ul class=&quot;rail&quot; aria-label=&quot;รายการผลงาน&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;ผลงานก่อนหน้า&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;ผลงานถัดไป&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;เดโมไม่เปิดหน้าภายนอก&lt;/p&gt;
+&lt;script&gt;
+const rail=document.querySelector(&#x27;.rail&#x27;), items=[...rail.children], controls=document.querySelector(&#x27;.controls&#x27;), [prev,next]=controls.querySelectorAll(&#x27;button&#x27;), status=controls.querySelector(&#x27;[role=status]&#x27;);
+controls.hidden=false;
+function sync(){
+ prev.setAttribute(&#x27;aria-disabled&#x27;,rail.scrollLeft&lt;=2);
+ next.setAttribute(&#x27;aria-disabled&#x27;,rail.scrollWidth-rail.clientWidth-rail.scrollLeft&lt;=2);
+}
+function step(dir){
+ if((dir&lt;0?prev:next).getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
+ const stride=items[1].offsetLeft-items[0].offsetLeft;
+ rail.scrollBy({left:dir*stride,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;});
+ status.textContent=dir&lt;0?&#x27;เลื่อนไปทางซ้าย&#x27;:&#x27;เลื่อนไปทางขวา&#x27;;
+}
+prev.addEventListener(&#x27;click&#x27;,()=&gt;step(-1));next.addEventListener(&#x27;click&#x27;,()=&gt;step(1));
+rail.addEventListener(&#x27;scroll&#x27;,sync,{passive:true});window.addEventListener(&#x27;resize&#x27;,sync);
+for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;เลือก &#x27;+link.textContent;project.focus({preventScroll:true});});
+sync();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> แสดงตัวเลือกเสริมที่เลื่อนดูได้ทั้งสัมผัสและปุ่ม<br><strong>เลี่ยงเมื่อ</strong> รายการสำคัญที่ต้องเห็นหรือเทียบพร้อมกัน · <a href="https://www.awwwards.com/sites/kiss-branding">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/case-study-rail.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Case study rail&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 system-ui}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+&lt;/style&gt;
+&lt;body&gt;
+&lt;h1&gt;เลือกผลงาน&lt;/h1&gt;&lt;p&gt;ปัดในแถบ หรือใช้ปุ่มก่อนหน้า / ถัดไป&lt;/p&gt;
+&lt;ul class=&quot;rail&quot; aria-label=&quot;รายการผลงาน&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;ผลงานก่อนหน้า&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;ผลงานถัดไป&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;เดโมไม่เปิดหน้าภายนอก&lt;/p&gt;
+&lt;script&gt;
+const rail=document.querySelector(&#x27;.rail&#x27;), items=[...rail.children], controls=document.querySelector(&#x27;.controls&#x27;), [prev,next]=controls.querySelectorAll(&#x27;button&#x27;), status=controls.querySelector(&#x27;[role=status]&#x27;);
+controls.hidden=false;
+function sync(){
+ prev.setAttribute(&#x27;aria-disabled&#x27;,rail.scrollLeft&lt;=2);
+ next.setAttribute(&#x27;aria-disabled&#x27;,rail.scrollWidth-rail.clientWidth-rail.scrollLeft&lt;=2);
+}
+function step(dir){
+ if((dir&lt;0?prev:next).getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
+ const stride=items[1].offsetLeft-items[0].offsetLeft;
+ rail.scrollBy({left:dir*stride,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;});
+ status.textContent=dir&lt;0?&#x27;เลื่อนไปทางซ้าย&#x27;:&#x27;เลื่อนไปทางขวา&#x27;;
+}
+prev.addEventListener(&#x27;click&#x27;,()=&gt;step(-1));next.addEventListener(&#x27;click&#x27;,()=&gt;step(1));
+rail.addEventListener(&#x27;scroll&#x27;,sync,{passive:true});window.addEventListener(&#x27;resize&#x27;,sync);
+for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;เลือก &#x27;+link.textContent;project.focus({preventScroll:true});});
+sync();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;h1&gt;เลือกผลงาน&lt;/h1&gt;&lt;p&gt;ปัดในแถบ หรือใช้ปุ่มก่อนหน้า / ถัดไป&lt;/p&gt;
+&lt;ul class=&quot;rail&quot; aria-label=&quot;รายการผลงาน&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;ผลงานก่อนหน้า&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;ผลงานถัดไป&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;เดโมไม่เปิดหน้าภายนอก&lt;/p&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 system-ui}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</code></pre><pre data-code="js" hidden tabindex="0"><code>const rail=document.querySelector(&#x27;.rail&#x27;), items=[...rail.children], controls=document.querySelector(&#x27;.controls&#x27;), [prev,next]=controls.querySelectorAll(&#x27;button&#x27;), status=controls.querySelector(&#x27;[role=status]&#x27;);
+controls.hidden=false;
+function sync(){
+ prev.setAttribute(&#x27;aria-disabled&#x27;,rail.scrollLeft&lt;=2);
+ next.setAttribute(&#x27;aria-disabled&#x27;,rail.scrollWidth-rail.clientWidth-rail.scrollLeft&lt;=2);
+}
+function step(dir){
+ if((dir&lt;0?prev:next).getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
+ const stride=items[1].offsetLeft-items[0].offsetLeft;
+ rail.scrollBy({left:dir*stride,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;});
+ status.textContent=dir&lt;0?&#x27;เลื่อนไปทางซ้าย&#x27;:&#x27;เลื่อนไปทางขวา&#x27;;
+}
+prev.addEventListener(&#x27;click&#x27;,()=&gt;step(-1));next.addEventListener(&#x27;click&#x27;,()=&gt;step(1));
+rail.addEventListener(&#x27;scroll&#x27;,sync,{passive:true});window.addEventListener(&#x27;resize&#x27;,sync);
+for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;เลือก &#x27;+link.textContent;project.focus({preventScroll:true});});
+sync();</code></pre></details>
  </article></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
 <script>
 for(const box of document.querySelectorAll('.source')){

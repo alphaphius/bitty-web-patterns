@@ -1,5 +1,38 @@
 [
- {"slug":"scroll-reveal","category":"Animation","title":"Scroll reveal","description":"เลื่อนในกรอบเพื่อให้ภาพโผล่มา แต่หัวข้ออ่านได้ทันที","use":"เน้นภาพหรือรายละเอียดประกอบ","avoid":"เป็นข้อมูลที่ผู้ใช้ต้องเห็นทันที","source":"https://www.awwwards.com/sites/premotio"},
- {"slug":"sticky-nav","category":"Navigation","title":"Sticky navigation","description":"เปิดเมนูแล้วกระโดดไปแต่ละส่วน โดยแถบเมนูไม่หาย","use":"หน้าเนื้อหายาวที่ต้องกลับมาที่เมนู","avoid":"แถบกินพื้นที่มือถือมาก","source":"https://www.awwwards.com/sites/garcy-studio"},
- {"slug":"button-states","category":"Buttons","title":"Button feedback","description":"กดบันทึกจำลองแล้วลองกดซ้ำระหว่างรอ","use":"งานที่ต้องรอผลจากระบบ","avoid":"หน่วงเวลาโดยไม่จำเป็น","source":"https://www.awwwards.com/sites/continuance"}
+  {
+    "slug": "scroll-reveal",
+    "category": "Animation",
+    "title": "Scroll reveal",
+    "description": "เลื่อนในกรอบเพื่อให้ภาพโผล่มา แต่หัวข้ออ่านได้ทันที",
+    "use": "เน้นภาพหรือรายละเอียดประกอบ",
+    "avoid": "เป็นข้อมูลที่ผู้ใช้ต้องเห็นทันที",
+    "source": "https://www.awwwards.com/sites/premotio"
+  },
+  {
+    "slug": "sticky-nav",
+    "category": "Navigation",
+    "title": "Sticky navigation",
+    "description": "เปิดเมนูแล้วกระโดดไปแต่ละส่วน โดยแถบเมนูไม่หาย",
+    "use": "หน้าเนื้อหายาวที่ต้องกลับมาที่เมนู",
+    "avoid": "แถบกินพื้นที่มือถือมาก",
+    "source": "https://www.awwwards.com/sites/garcy-studio"
+  },
+  {
+    "slug": "button-states",
+    "category": "Buttons",
+    "title": "Button feedback",
+    "description": "กดบันทึกจำลองแล้วลองกดซ้ำระหว่างรอ",
+    "use": "งานที่ต้องรอผลจากระบบ",
+    "avoid": "หน่วงเวลาโดยไม่จำเป็น",
+    "source": "https://www.awwwards.com/sites/continuance"
+  },
+  {
+    "slug": "case-study-rail",
+    "category": "Navigation",
+    "title": "Case study rail",
+    "description": "สำรวจผลงานแนวนอนโดยไม่ดักการเลื่อนหน้า",
+    "use": "แสดงตัวเลือกเสริมที่เลื่อนดูได้ทั้งสัมผัสและปุ่ม",
+    "avoid": "รายการสำคัญที่ต้องเห็นหรือเทียบพร้อมกัน",
+    "source": "https://www.awwwards.com/sites/kiss-branding"
+  }
 ]
