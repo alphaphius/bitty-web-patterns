@@ -43,5 +43,14 @@
     "use": "อธิบายชิ้นส่วนหรือฟีเจอร์ที่มีตำแหน่งสัมพันธ์กัน",
     "avoid": "ข้อมูลสำคัญที่ต้องเห็นหรือเปรียบเทียบพร้อมกัน ควรแสดงเป็นรายการหรือตารางด้วย",
     "source": "https://www.awwwards.com/sites/pragen-hatlen"
+  },
+  {
+    "slug": "archive-grid-list",
+    "category": "Navigation",
+    "title": "Archive Grid / List",
+    "description": "สลับจากดูภาพรวมเป็นไล่อ่านรายชื่อ โดยใช้ข้อมูลและลำดับเดิม",
+    "use": "คลังผลงานหรือแคตตาล็อกที่คนเลือกจากภาพและจากชื่อได้",
+    "avoid": "ข้อมูลที่ต้องเทียบหลายคอลัมน์พร้อมกัน ควรใช้ตารางแทน",
+    "source": "https://www.awwwards.com/sites/197-historias-ilustradas"
   }
 ]

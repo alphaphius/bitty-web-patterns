@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive Grid / List</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
+h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
+.eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
+fieldset{position:relative;border:0;margin:1rem 0 0;padding:0;min-inline-size:0}
+legend{padding:0;margin:0 0 .35rem;font-size:.88rem}
+input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:inline-grid;place-items:center;min-height:44px;padding:.35rem .95rem;border:1px solid #767367;cursor:pointer}
+input:checked+label{background:#262c54;color:#fff;border-color:#262c54;font-weight:bold}
+:focus-visible{outline:3px solid #222b70;outline-offset:3px}
+input:focus-visible+label{outline:3px solid #222b70;outline-offset:3px}
+.archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0 0;padding:0;list-style:none}
+article{height:100%;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid #aaa596;background:#fffaf0}
+.art{min-height:3.5rem;background:var(--ink);display:grid;place-items:center;overflow:hidden;color:#fffaf0}
+.art:before{content:'';width:45%;height:75%;border:1px solid currentColor;border-radius:var(--curve);transform:rotate(-12deg);box-shadow:6px 6px 0 #fff7}
+.info{min-width:0;padding:.55rem .65rem}
+h2{margin:0;font-size:1rem}
+small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
+#list:checked~.archive{grid-template-columns:1fr}
+#list:checked~.archive article{grid-template-columns:3.6rem minmax(0,1fr);align-items:stretch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:600px){#grid:checked~.archive{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(forced-colors:active){input:checked+label{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">FIELD ARCHIVE / 01–03</p>
+<h1>สมุดภาพริมทาง</h1>
+<fieldset>
+<legend>รูปแบบการแสดง</legend>
+<input type="radio" name="layout" id="grid" checked><label for="grid">ภาพรวม</label>
+<input type="radio" name="layout" id="list"><label for="list">รายการ</label>
+<ul class="archive" role="list" aria-label="บันทึกภาพสามชิ้น">
+<li><article><div class="art" style="--ink:#483878;--curve:50% 50% 0 0" aria-hidden="true"></div><div class="info"><small>01 / แสงเช้า</small><h2>หน้าต่างตะวันออก</h2></div></article></li>
+<li><article><div class="art" style="--ink:#195b54;--curve:50%" aria-hidden="true"></div><div class="info"><small>02 / ทางเดิน</small><h2>วงน้ำในสวน</h2></div></article></li>
+<li><article><div class="art" style="--ink:#8b3c2a;--curve:1px" aria-hidden="true"></div><div class="info"><small>03 / แสงเย็น</small><h2>มุมตึกอิฐ</h2></div></article></li>
+</ul>
+</fieldset>
+<p class="sr" role="status"></p>
+</main>
+<script>
+// The native radio controls and CSS switch layouts even without JavaScript.
+const modes=document.querySelector('fieldset');
+const announcement=document.querySelector('[role="status"]');
+modes.addEventListener('change',(event)=>{
+  if(event.target.name==='layout') announcement.textContent='มุมมอง'+event.target.labels[0].textContent+' · 3 ชิ้น';
+});
+</script>
+</body>
+</html>

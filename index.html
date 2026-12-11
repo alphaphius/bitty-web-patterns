@@ -404,6 +404,172 @@ options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
   const note=document.querySelector(&#x27;[data-note=&quot;&#x27;+event.target.id+&#x27;&quot;]&#x27;);
   if(note) status.textContent=note.querySelector(&#x27;p&#x27;).textContent;
 });</code></pre></details>
+ </article>
+<article class="card" id="archive-grid-list">
+ <div class="intro"><p class="overline">06 / Navigation</p><h2>Archive Grid / List</h2><p>สลับจากดูภาพรวมเป็นไล่อ่านรายชื่อ โดยใช้ข้อมูลและลำดับเดิม</p></div>
+ <iframe title="เดโม Archive Grid / List" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Archive Grid / List&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
+h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
+.eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
+fieldset{position:relative;border:0;margin:1rem 0 0;padding:0;min-inline-size:0}
+legend{padding:0;margin:0 0 .35rem;font-size:.88rem}
+input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:inline-grid;place-items:center;min-height:44px;padding:.35rem .95rem;border:1px solid #767367;cursor:pointer}
+input:checked+label{background:#262c54;color:#fff;border-color:#262c54;font-weight:bold}
+:focus-visible{outline:3px solid #222b70;outline-offset:3px}
+input:focus-visible+label{outline:3px solid #222b70;outline-offset:3px}
+.archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0 0;padding:0;list-style:none}
+article{height:100%;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid #aaa596;background:#fffaf0}
+.art{min-height:3.5rem;background:var(--ink);display:grid;place-items:center;overflow:hidden;color:#fffaf0}
+.art:before{content:&#x27;&#x27;;width:45%;height:75%;border:1px solid currentColor;border-radius:var(--curve);transform:rotate(-12deg);box-shadow:6px 6px 0 #fff7}
+.info{min-width:0;padding:.55rem .65rem}
+h2{margin:0;font-size:1rem}
+small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
+#list:checked~.archive{grid-template-columns:1fr}
+#list:checked~.archive article{grid-template-columns:3.6rem minmax(0,1fr);align-items:stretch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:600px){#grid:checked~.archive{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(forced-colors:active){input:checked+label{outline:2px solid Highlight}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;eyebrow&quot;&gt;FIELD ARCHIVE / 01–03&lt;/p&gt;
+&lt;h1&gt;สมุดภาพริมทาง&lt;/h1&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;รูปแบบการแสดง&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;ภาพรวม&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;รายการ&lt;/label&gt;
+&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;บันทึกภาพสามชิ้น&quot;&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / แสงเช้า&lt;/small&gt;&lt;h2&gt;หน้าต่างตะวันออก&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / ทางเดิน&lt;/small&gt;&lt;h2&gt;วงน้ำในสวน&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / แสงเย็น&lt;/small&gt;&lt;h2&gt;มุมตึกอิฐ&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/fieldset&gt;
+&lt;p class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+// The native radio controls and CSS switch layouts even without JavaScript.
+const modes=document.querySelector(&#x27;fieldset&#x27;);
+const announcement=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
+modes.addEventListener(&#x27;change&#x27;,(event)=&gt;{
+  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;มุมมอง&#x27;+event.target.labels[0].textContent+&#x27; · 3 ชิ้น&#x27;;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> คลังผลงานหรือแคตตาล็อกที่คนเลือกจากภาพและจากชื่อได้<br><strong>เลี่ยงเมื่อ</strong> ข้อมูลที่ต้องเทียบหลายคอลัมน์พร้อมกัน ควรใช้ตารางแทน · <a href="https://www.awwwards.com/sites/197-historias-ilustradas">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/archive-grid-list.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Archive Grid / List&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
+h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
+.eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
+fieldset{position:relative;border:0;margin:1rem 0 0;padding:0;min-inline-size:0}
+legend{padding:0;margin:0 0 .35rem;font-size:.88rem}
+input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:inline-grid;place-items:center;min-height:44px;padding:.35rem .95rem;border:1px solid #767367;cursor:pointer}
+input:checked+label{background:#262c54;color:#fff;border-color:#262c54;font-weight:bold}
+:focus-visible{outline:3px solid #222b70;outline-offset:3px}
+input:focus-visible+label{outline:3px solid #222b70;outline-offset:3px}
+.archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0 0;padding:0;list-style:none}
+article{height:100%;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid #aaa596;background:#fffaf0}
+.art{min-height:3.5rem;background:var(--ink);display:grid;place-items:center;overflow:hidden;color:#fffaf0}
+.art:before{content:&#x27;&#x27;;width:45%;height:75%;border:1px solid currentColor;border-radius:var(--curve);transform:rotate(-12deg);box-shadow:6px 6px 0 #fff7}
+.info{min-width:0;padding:.55rem .65rem}
+h2{margin:0;font-size:1rem}
+small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
+#list:checked~.archive{grid-template-columns:1fr}
+#list:checked~.archive article{grid-template-columns:3.6rem minmax(0,1fr);align-items:stretch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:600px){#grid:checked~.archive{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(forced-colors:active){input:checked+label{outline:2px solid Highlight}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;eyebrow&quot;&gt;FIELD ARCHIVE / 01–03&lt;/p&gt;
+&lt;h1&gt;สมุดภาพริมทาง&lt;/h1&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;รูปแบบการแสดง&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;ภาพรวม&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;รายการ&lt;/label&gt;
+&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;บันทึกภาพสามชิ้น&quot;&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / แสงเช้า&lt;/small&gt;&lt;h2&gt;หน้าต่างตะวันออก&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / ทางเดิน&lt;/small&gt;&lt;h2&gt;วงน้ำในสวน&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / แสงเย็น&lt;/small&gt;&lt;h2&gt;มุมตึกอิฐ&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/fieldset&gt;
+&lt;p class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+// The native radio controls and CSS switch layouts even without JavaScript.
+const modes=document.querySelector(&#x27;fieldset&#x27;);
+const announcement=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
+modes.addEventListener(&#x27;change&#x27;,(event)=&gt;{
+  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;มุมมอง&#x27;+event.target.labels[0].textContent+&#x27; · 3 ชิ้น&#x27;;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;p class=&quot;eyebrow&quot;&gt;FIELD ARCHIVE / 01–03&lt;/p&gt;
+&lt;h1&gt;สมุดภาพริมทาง&lt;/h1&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;รูปแบบการแสดง&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;ภาพรวม&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;รายการ&lt;/label&gt;
+&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;บันทึกภาพสามชิ้น&quot;&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / แสงเช้า&lt;/small&gt;&lt;h2&gt;หน้าต่างตะวันออก&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / ทางเดิน&lt;/small&gt;&lt;h2&gt;วงน้ำในสวน&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / แสงเย็น&lt;/small&gt;&lt;h2&gt;มุมตึกอิฐ&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/fieldset&gt;
+&lt;p class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
+h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
+.eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
+fieldset{position:relative;border:0;margin:1rem 0 0;padding:0;min-inline-size:0}
+legend{padding:0;margin:0 0 .35rem;font-size:.88rem}
+input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:inline-grid;place-items:center;min-height:44px;padding:.35rem .95rem;border:1px solid #767367;cursor:pointer}
+input:checked+label{background:#262c54;color:#fff;border-color:#262c54;font-weight:bold}
+:focus-visible{outline:3px solid #222b70;outline-offset:3px}
+input:focus-visible+label{outline:3px solid #222b70;outline-offset:3px}
+.archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0 0;padding:0;list-style:none}
+article{height:100%;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border:1px solid #aaa596;background:#fffaf0}
+.art{min-height:3.5rem;background:var(--ink);display:grid;place-items:center;overflow:hidden;color:#fffaf0}
+.art:before{content:&#x27;&#x27;;width:45%;height:75%;border:1px solid currentColor;border-radius:var(--curve);transform:rotate(-12deg);box-shadow:6px 6px 0 #fff7}
+.info{min-width:0;padding:.55rem .65rem}
+h2{margin:0;font-size:1rem}
+small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
+#list:checked~.archive{grid-template-columns:1fr}
+#list:checked~.archive article{grid-template-columns:3.6rem minmax(0,1fr);align-items:stretch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:600px){#grid:checked~.archive{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(forced-colors:active){input:checked+label{outline:2px solid Highlight}}</code></pre><pre data-code="js" hidden tabindex="0"><code>// The native radio controls and CSS switch layouts even without JavaScript.
+const modes=document.querySelector(&#x27;fieldset&#x27;);
+const announcement=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
+modes.addEventListener(&#x27;change&#x27;,(event)=&gt;{
+  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;มุมมอง&#x27;+event.target.labels[0].textContent+&#x27; · 3 ชิ้น&#x27;;
+});</code></pre></details>
  </article></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
 <script>
 for(const box of document.querySelectorAll('.source')){
