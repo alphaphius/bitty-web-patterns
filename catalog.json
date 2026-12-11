@@ -34,5 +34,14 @@
     "use": "แสดงตัวเลือกเสริมที่เลื่อนดูได้ทั้งสัมผัสและปุ่ม",
     "avoid": "รายการสำคัญที่ต้องเห็นหรือเทียบพร้อมกัน",
     "source": "https://www.awwwards.com/sites/kiss-branding"
+  },
+  {
+    "slug": "product-detail-layers",
+    "category": "Buttons",
+    "title": "Product Detail Layers",
+    "description": "กดเลือกชิ้นส่วนเพื่อไฮไลต์ภาพและอ่านหน้าที่ โดยไม่ต้องลากโมเดล",
+    "use": "อธิบายชิ้นส่วนหรือฟีเจอร์ที่มีตำแหน่งสัมพันธ์กัน",
+    "avoid": "ข้อมูลสำคัญที่ต้องเห็นหรือเปรียบเทียบพร้อมกัน ควรแสดงเป็นรายการหรือตารางด้วย",
+    "source": "https://www.awwwards.com/sites/pragen-hatlen"
   }
 ]

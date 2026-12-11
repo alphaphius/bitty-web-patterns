@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Detail Layers</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
+.kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
+fieldset{position:relative;min-inline-size:0;margin:1.1rem 0 0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+legend{padding:0;margin-bottom:.45rem;color:#d8e2d5;font-size:.9rem}
+input[type=radio]{position:absolute;inline-size:1px;block-size:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}
+label{display:grid;place-items:center;min-block-size:44px;cursor:pointer;padding:.35rem;border:1px solid #6a7c6b;border-radius:.5rem;text-align:center}
+input:focus-visible+label{outline:2px solid #fff8d7;outline-offset:2px}
+input:checked+label{color:#162218;background:#d1ffab;border-color:#d1ffab;font-weight:700}
+.stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.75rem,3vw,2rem);align-items:center;margin:0;padding:.75rem;border:1px solid #536451;border-radius:.65rem;background:#212b24}
+svg{width:100%;height:auto;max-height:10rem}
+.part{stroke:#a1b69f;stroke-width:2;fill:#33463a;transition:transform .26s ease,fill .22s ease,stroke .22s ease}
+.note{display:none}
+.note h2{color:#d1ffab;margin:0 0 .2rem;font-size:1.13rem}
+.note p{margin:0;color:#e1eadf}
+#shade:checked~.stage .shade-note,#lens:checked~.stage .lens-note,#base:checked~.stage .base-note{display:block}
+#shade:checked~.stage .shade,#lens:checked~.stage .lens,#base:checked~.stage .base{fill:#b9ea91;stroke:#e9ffd6}
+#shade:checked~.stage .shade{transform:translateY(-6px)}
+#lens:checked~.stage .lens{transform:translateX(8px)}
+#base:checked~.stage .base{transform:translateY(6px)}
+.visually-hidden{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:430px){.stage{grid-template-columns:minmax(0,1fr)}svg{height:7.5rem}.note{min-height:4.4rem}}
+@media(prefers-reduced-motion:reduce){.part{transition:none!important;transform:none!important}}
+@media(forced-colors:active){input:checked+label{border:2px solid Highlight}svg{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">FIELD NOTES / 01</p>
+<h1>สำรวจชิ้นส่วนตะเกียงแคมป์</h1>
+<fieldset>
+<legend>เลือกชิ้นส่วนเพื่อดูหน้าที่</legend>
+<input type="radio" name="layer" id="shade" checked><label for="shade">ฝาครอบ</label>
+<input type="radio" name="layer" id="lens"><label for="lens">เลนส์</label>
+<input type="radio" name="layer" id="base"><label for="base">ฐาน</label>
+<div class="stage">
+<svg viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+<path d="M120 4v152M36 29h168M36 77h168M36 127h168" stroke="#67806a" stroke-dasharray="3 5" fill="none"/>
+<path class="part shade" d="M80 34l13-16h54l13 16-11 9H91z"/>
+<path class="part lens" d="M91 61h58l-7 35H98z"/>
+<path class="part base" d="M92 112h56l13 21-8 10H87l-8-10z"/>
+</svg>
+<div>
+<section class="note shade-note" data-note="shade"><h2>01 / ฝาครอบ</h2><p>บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา</p></section>
+<section class="note lens-note" data-note="lens"><h2>02 / เลนส์</h2><p>กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด</p></section>
+<section class="note base-note" data-note="base"><h2>03 / ฐาน</h2><p>วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น</p></section>
+</div>
+</div>
+</fieldset>
+<p class="visually-hidden" role="status"></p>
+</main>
+<script>
+// The radios and CSS work without JavaScript. Announce changed details when available.
+const options=document.querySelector('fieldset');
+const status=document.querySelector('[role="status"]');
+options.addEventListener('change',(event)=>{
+  const note=document.querySelector('[data-note="'+event.target.id+'"]');
+  if(note) status.textContent=note.querySelector('p').textContent;
+});
+</script>
+</body>
+</html>

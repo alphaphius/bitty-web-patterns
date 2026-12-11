@@ -202,6 +202,208 @@ prev.addEventListener(&#x27;click&#x27;,()=&gt;step(-1));next.addEventListener(&
 rail.addEventListener(&#x27;scroll&#x27;,sync,{passive:true});window.addEventListener(&#x27;resize&#x27;,sync);
 for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;เลือก &#x27;+link.textContent;project.focus({preventScroll:true});});
 sync();</code></pre></details>
+ </article>
+<article class="card" id="product-detail-layers">
+ <div class="intro"><p class="overline">05 / Buttons</p><h2>Product Detail Layers</h2><p>กดเลือกชิ้นส่วนเพื่อไฮไลต์ภาพและอ่านหน้าที่ โดยไม่ต้องลากโมเดล</p></div>
+ <iframe title="เดโม Product Detail Layers" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Product Detail Layers&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
+.kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
+fieldset{position:relative;min-inline-size:0;margin:1.1rem 0 0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+legend{padding:0;margin-bottom:.45rem;color:#d8e2d5;font-size:.9rem}
+input[type=radio]{position:absolute;inline-size:1px;block-size:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}
+label{display:grid;place-items:center;min-block-size:44px;cursor:pointer;padding:.35rem;border:1px solid #6a7c6b;border-radius:.5rem;text-align:center}
+input:focus-visible+label{outline:2px solid #fff8d7;outline-offset:2px}
+input:checked+label{color:#162218;background:#d1ffab;border-color:#d1ffab;font-weight:700}
+.stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.75rem,3vw,2rem);align-items:center;margin:0;padding:.75rem;border:1px solid #536451;border-radius:.65rem;background:#212b24}
+svg{width:100%;height:auto;max-height:10rem}
+.part{stroke:#a1b69f;stroke-width:2;fill:#33463a;transition:transform .26s ease,fill .22s ease,stroke .22s ease}
+.note{display:none}
+.note h2{color:#d1ffab;margin:0 0 .2rem;font-size:1.13rem}
+.note p{margin:0;color:#e1eadf}
+#shade:checked~.stage .shade-note,#lens:checked~.stage .lens-note,#base:checked~.stage .base-note{display:block}
+#shade:checked~.stage .shade,#lens:checked~.stage .lens,#base:checked~.stage .base{fill:#b9ea91;stroke:#e9ffd6}
+#shade:checked~.stage .shade{transform:translateY(-6px)}
+#lens:checked~.stage .lens{transform:translateX(8px)}
+#base:checked~.stage .base{transform:translateY(6px)}
+.visually-hidden{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:430px){.stage{grid-template-columns:minmax(0,1fr)}svg{height:7.5rem}.note{min-height:4.4rem}}
+@media(prefers-reduced-motion:reduce){.part{transition:none!important;transform:none!important}}
+@media(forced-colors:active){input:checked+label{border:2px solid Highlight}svg{forced-color-adjust:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;kicker&quot;&gt;FIELD NOTES / 01&lt;/p&gt;
+&lt;h1&gt;สำรวจชิ้นส่วนตะเกียงแคมป์&lt;/h1&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;เลือกชิ้นส่วนเพื่อดูหน้าที่&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;ฝาครอบ&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;เลนส์&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;ฐาน&lt;/label&gt;
+&lt;div class=&quot;stage&quot;&gt;
+&lt;svg viewBox=&quot;0 0 240 160&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M120 4v152M36 29h168M36 77h168M36 127h168&quot; stroke=&quot;#67806a&quot; stroke-dasharray=&quot;3 5&quot; fill=&quot;none&quot;/&gt;
+&lt;path class=&quot;part shade&quot; d=&quot;M80 34l13-16h54l13 16-11 9H91z&quot;/&gt;
+&lt;path class=&quot;part lens&quot; d=&quot;M91 61h58l-7 35H98z&quot;/&gt;
+&lt;path class=&quot;part base&quot; d=&quot;M92 112h56l13 21-8 10H87l-8-10z&quot;/&gt;
+&lt;/svg&gt;
+&lt;div&gt;
+&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / ฝาครอบ&lt;/h2&gt;&lt;p&gt;บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / เลนส์&lt;/h2&gt;&lt;p&gt;กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / ฐาน&lt;/h2&gt;&lt;p&gt;วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น&lt;/p&gt;&lt;/section&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+&lt;p class=&quot;visually-hidden&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+// The radios and CSS work without JavaScript. Announce changed details when available.
+const options=document.querySelector(&#x27;fieldset&#x27;);
+const status=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
+options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
+  const note=document.querySelector(&#x27;[data-note=&quot;&#x27;+event.target.id+&#x27;&quot;]&#x27;);
+  if(note) status.textContent=note.querySelector(&#x27;p&#x27;).textContent;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> อธิบายชิ้นส่วนหรือฟีเจอร์ที่มีตำแหน่งสัมพันธ์กัน<br><strong>เลี่ยงเมื่อ</strong> ข้อมูลสำคัญที่ต้องเห็นหรือเปรียบเทียบพร้อมกัน ควรแสดงเป็นรายการหรือตารางด้วย · <a href="https://www.awwwards.com/sites/pragen-hatlen">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/product-detail-layers.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Product Detail Layers&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
+.kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
+fieldset{position:relative;min-inline-size:0;margin:1.1rem 0 0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+legend{padding:0;margin-bottom:.45rem;color:#d8e2d5;font-size:.9rem}
+input[type=radio]{position:absolute;inline-size:1px;block-size:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}
+label{display:grid;place-items:center;min-block-size:44px;cursor:pointer;padding:.35rem;border:1px solid #6a7c6b;border-radius:.5rem;text-align:center}
+input:focus-visible+label{outline:2px solid #fff8d7;outline-offset:2px}
+input:checked+label{color:#162218;background:#d1ffab;border-color:#d1ffab;font-weight:700}
+.stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.75rem,3vw,2rem);align-items:center;margin:0;padding:.75rem;border:1px solid #536451;border-radius:.65rem;background:#212b24}
+svg{width:100%;height:auto;max-height:10rem}
+.part{stroke:#a1b69f;stroke-width:2;fill:#33463a;transition:transform .26s ease,fill .22s ease,stroke .22s ease}
+.note{display:none}
+.note h2{color:#d1ffab;margin:0 0 .2rem;font-size:1.13rem}
+.note p{margin:0;color:#e1eadf}
+#shade:checked~.stage .shade-note,#lens:checked~.stage .lens-note,#base:checked~.stage .base-note{display:block}
+#shade:checked~.stage .shade,#lens:checked~.stage .lens,#base:checked~.stage .base{fill:#b9ea91;stroke:#e9ffd6}
+#shade:checked~.stage .shade{transform:translateY(-6px)}
+#lens:checked~.stage .lens{transform:translateX(8px)}
+#base:checked~.stage .base{transform:translateY(6px)}
+.visually-hidden{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:430px){.stage{grid-template-columns:minmax(0,1fr)}svg{height:7.5rem}.note{min-height:4.4rem}}
+@media(prefers-reduced-motion:reduce){.part{transition:none!important;transform:none!important}}
+@media(forced-colors:active){input:checked+label{border:2px solid Highlight}svg{forced-color-adjust:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;kicker&quot;&gt;FIELD NOTES / 01&lt;/p&gt;
+&lt;h1&gt;สำรวจชิ้นส่วนตะเกียงแคมป์&lt;/h1&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;เลือกชิ้นส่วนเพื่อดูหน้าที่&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;ฝาครอบ&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;เลนส์&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;ฐาน&lt;/label&gt;
+&lt;div class=&quot;stage&quot;&gt;
+&lt;svg viewBox=&quot;0 0 240 160&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M120 4v152M36 29h168M36 77h168M36 127h168&quot; stroke=&quot;#67806a&quot; stroke-dasharray=&quot;3 5&quot; fill=&quot;none&quot;/&gt;
+&lt;path class=&quot;part shade&quot; d=&quot;M80 34l13-16h54l13 16-11 9H91z&quot;/&gt;
+&lt;path class=&quot;part lens&quot; d=&quot;M91 61h58l-7 35H98z&quot;/&gt;
+&lt;path class=&quot;part base&quot; d=&quot;M92 112h56l13 21-8 10H87l-8-10z&quot;/&gt;
+&lt;/svg&gt;
+&lt;div&gt;
+&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / ฝาครอบ&lt;/h2&gt;&lt;p&gt;บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / เลนส์&lt;/h2&gt;&lt;p&gt;กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / ฐาน&lt;/h2&gt;&lt;p&gt;วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น&lt;/p&gt;&lt;/section&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+&lt;p class=&quot;visually-hidden&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+// The radios and CSS work without JavaScript. Announce changed details when available.
+const options=document.querySelector(&#x27;fieldset&#x27;);
+const status=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
+options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
+  const note=document.querySelector(&#x27;[data-note=&quot;&#x27;+event.target.id+&#x27;&quot;]&#x27;);
+  if(note) status.textContent=note.querySelector(&#x27;p&#x27;).textContent;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;p class=&quot;kicker&quot;&gt;FIELD NOTES / 01&lt;/p&gt;
+&lt;h1&gt;สำรวจชิ้นส่วนตะเกียงแคมป์&lt;/h1&gt;
+&lt;fieldset&gt;
+&lt;legend&gt;เลือกชิ้นส่วนเพื่อดูหน้าที่&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;ฝาครอบ&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;เลนส์&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;ฐาน&lt;/label&gt;
+&lt;div class=&quot;stage&quot;&gt;
+&lt;svg viewBox=&quot;0 0 240 160&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+&lt;path d=&quot;M120 4v152M36 29h168M36 77h168M36 127h168&quot; stroke=&quot;#67806a&quot; stroke-dasharray=&quot;3 5&quot; fill=&quot;none&quot;/&gt;
+&lt;path class=&quot;part shade&quot; d=&quot;M80 34l13-16h54l13 16-11 9H91z&quot;/&gt;
+&lt;path class=&quot;part lens&quot; d=&quot;M91 61h58l-7 35H98z&quot;/&gt;
+&lt;path class=&quot;part base&quot; d=&quot;M92 112h56l13 21-8 10H87l-8-10z&quot;/&gt;
+&lt;/svg&gt;
+&lt;div&gt;
+&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / ฝาครอบ&lt;/h2&gt;&lt;p&gt;บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / เลนส์&lt;/h2&gt;&lt;p&gt;กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / ฐาน&lt;/h2&gt;&lt;p&gt;วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น&lt;/p&gt;&lt;/section&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/fieldset&gt;
+&lt;p class=&quot;visually-hidden&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
+.kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
+fieldset{position:relative;min-inline-size:0;margin:1.1rem 0 0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+legend{padding:0;margin-bottom:.45rem;color:#d8e2d5;font-size:.9rem}
+input[type=radio]{position:absolute;inline-size:1px;block-size:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}
+label{display:grid;place-items:center;min-block-size:44px;cursor:pointer;padding:.35rem;border:1px solid #6a7c6b;border-radius:.5rem;text-align:center}
+input:focus-visible+label{outline:2px solid #fff8d7;outline-offset:2px}
+input:checked+label{color:#162218;background:#d1ffab;border-color:#d1ffab;font-weight:700}
+.stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.75rem,3vw,2rem);align-items:center;margin:0;padding:.75rem;border:1px solid #536451;border-radius:.65rem;background:#212b24}
+svg{width:100%;height:auto;max-height:10rem}
+.part{stroke:#a1b69f;stroke-width:2;fill:#33463a;transition:transform .26s ease,fill .22s ease,stroke .22s ease}
+.note{display:none}
+.note h2{color:#d1ffab;margin:0 0 .2rem;font-size:1.13rem}
+.note p{margin:0;color:#e1eadf}
+#shade:checked~.stage .shade-note,#lens:checked~.stage .lens-note,#base:checked~.stage .base-note{display:block}
+#shade:checked~.stage .shade,#lens:checked~.stage .lens,#base:checked~.stage .base{fill:#b9ea91;stroke:#e9ffd6}
+#shade:checked~.stage .shade{transform:translateY(-6px)}
+#lens:checked~.stage .lens{transform:translateX(8px)}
+#base:checked~.stage .base{transform:translateY(6px)}
+.visually-hidden{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:430px){.stage{grid-template-columns:minmax(0,1fr)}svg{height:7.5rem}.note{min-height:4.4rem}}
+@media(prefers-reduced-motion:reduce){.part{transition:none!important;transform:none!important}}
+@media(forced-colors:active){input:checked+label{border:2px solid Highlight}svg{forced-color-adjust:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>// The radios and CSS work without JavaScript. Announce changed details when available.
+const options=document.querySelector(&#x27;fieldset&#x27;);
+const status=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
+options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
+  const note=document.querySelector(&#x27;[data-note=&quot;&#x27;+event.target.id+&#x27;&quot;]&#x27;);
+  if(note) status.textContent=note.querySelector(&#x27;p&#x27;).textContent;
+});</code></pre></details>
  </article></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
 <script>
 for(const box of document.querySelectorAll('.source')){
