@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-axis Filter</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
+.eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
+h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
+header p:last-child{margin:.65em 0 1.1em;color:#55473d}
+.filters{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}
+label{min-width:0;font-size:.89rem;font-weight:700}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #786659;padding:7px 12px;border-radius:8px;background:#fffaf1}
+button{cursor:pointer} select{display:block;width:100%;margin-top:3px} button:hover{background:#ead7c9}
+:focus-visible{outline:3px solid #793006;outline-offset:2px}
+#result{margin:.75em 0;color:#55473d}
+ul{padding:0;list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+li{border-left:5px solid #805231;border-radius:0 8px 8px 0;background:#fffaf1;padding:8px 12px;overflow-wrap:anywhere}
+li[data-topic="community"]{border-left-color:#355c50}
+li[data-topic="culture"]{border-left-color:#803a55}
+li b,li span{display:block} li span{color:#55473d;font-size:.82rem}
+#empty{border:1px dashed #786659;padding:12px;border-radius:8px}
+@media(max-width:440px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1;justify-self:start;padding-inline:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">FIELD NOTES / 01</p><h1>คลังไอเดียเมือง</h1><p>เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์</p></header>
+<div class="filters" id="filters" hidden>
+<label>หัวข้อ<select id="topic"><option value="">ทุกหัวข้อ</option><option value="nature">ธรรมชาติ</option><option value="community">ชุมชน</option><option value="culture">วัฒนธรรม</option></select></label>
+<label>รูปแบบ<select id="format"><option value="">ทุกรูปแบบ</option><option value="map">แผนที่</option><option value="poster">โปสเตอร์</option><option value="workshop">เวิร์กช็อป</option></select></label>
+<button id="reset" type="button">ล้างตัวกรอง</button>
+</div>
+<p id="result" role="status"></p>
+<ul id="projects">
+<li data-topic="nature" data-format="map"><b>เส้นทางใต้ร่มไม้</b><span>ธรรมชาติ · แผนที่</span></li>
+<li data-topic="community" data-format="workshop"><b>โต๊ะซ่อมของวันเสาร์</b><span>ชุมชน · เวิร์กช็อป</span></li>
+<li data-topic="culture" data-format="poster"><b>เสียงจากโรงหนังเก่า</b><span>วัฒนธรรม · โปสเตอร์</span></li>
+<li data-topic="nature" data-format="poster"><b>ฤดูดอกไม้ริมคลอง</b><span>ธรรมชาติ · โปสเตอร์</span></li>
+<li data-topic="community" data-format="map"><b>แผนที่ตลาดเดินเท้า</b><span>ชุมชน · แผนที่</span></li>
+<li data-topic="culture" data-format="workshop"><b>พิมพ์ลายจากตัวอักษรเก่า</b><span>วัฒนธรรม · เวิร์กช็อป</span></li>
+</ul>
+<p id="empty" hidden>ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง</p>
+</main>
+<script>
+const topic = document.querySelector('#topic');
+const format = document.querySelector('#format');
+const reset = document.querySelector('#reset');
+const result = document.querySelector('#result');
+const empty = document.querySelector('#empty');
+const entries = [...document.querySelectorAll('#projects li')];
+function render() {
+  let visible = 0;
+  for (const entry of entries) {
+    const match = (!topic.value || entry.dataset.topic === topic.value)
+      && (!format.value || entry.dataset.format === format.value);
+    entry.hidden = !match;
+    if (match) visible++;
+  }
+  empty.hidden = visible !== 0;
+  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+}
+topic.addEventListener('change', render);
+format.addEventListener('change', render);
+reset.addEventListener('click', () => {
+  topic.value = '';
+  format.value = '';
+  render();
+  topic.focus();
+});
+document.querySelector('#filters').hidden = false;
+render();
+</script>
+</body>
+</html>

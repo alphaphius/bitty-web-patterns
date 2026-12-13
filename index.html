@@ -766,6 +766,229 @@ function render(announce = false) {
 for (const select of selects) select.addEventListener(&#x27;change&#x27;, () =&gt; render(true));
 render();
 form.hidden = false;</code></pre></details>
+ </article>
+<article class="card" id="two-axis-filter">
+ <div class="intro"><p class="overline">08 / Navigation</p><h2>Two-axis Filter</h2><p>กรองผลงานด้วยสองเงื่อนไข เห็นจำนวนผลและล้างได้ในครั้งเดียว</p></div>
+ <iframe title="เดโม Two-axis Filter" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Two-axis Filter&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
+.eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
+h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
+header p:last-child{margin:.65em 0 1.1em;color:#55473d}
+.filters{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}
+label{min-width:0;font-size:.89rem;font-weight:700}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #786659;padding:7px 12px;border-radius:8px;background:#fffaf1}
+button{cursor:pointer} select{display:block;width:100%;margin-top:3px} button:hover{background:#ead7c9}
+:focus-visible{outline:3px solid #793006;outline-offset:2px}
+#result{margin:.75em 0;color:#55473d}
+ul{padding:0;list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+li{border-left:5px solid #805231;border-radius:0 8px 8px 0;background:#fffaf1;padding:8px 12px;overflow-wrap:anywhere}
+li[data-topic=&quot;community&quot;]{border-left-color:#355c50}
+li[data-topic=&quot;culture&quot;]{border-left-color:#803a55}
+li b,li span{display:block} li span{color:#55473d;font-size:.82rem}
+#empty{border:1px dashed #786659;padding:12px;border-radius:8px}
+@media(max-width:440px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1;justify-self:start;padding-inline:16px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;คลังไอเดียเมือง&lt;/h1&gt;&lt;p&gt;เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์&lt;/p&gt;&lt;/header&gt;
+&lt;div class=&quot;filters&quot; id=&quot;filters&quot; hidden&gt;
+&lt;label&gt;หัวข้อ&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกหัวข้อ&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;ธรรมชาติ&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;ชุมชน&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;วัฒนธรรม&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;รูปแบบ&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกรูปแบบ&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;แผนที่&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;โปสเตอร์&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;เวิร์กช็อป&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;ล้างตัวกรอง&lt;/button&gt;
+&lt;/div&gt;
+&lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;ul id=&quot;projects&quot;&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;เส้นทางใต้ร่มไม้&lt;/b&gt;&lt;span&gt;ธรรมชาติ · แผนที่&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;โต๊ะซ่อมของวันเสาร์&lt;/b&gt;&lt;span&gt;ชุมชน · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;เสียงจากโรงหนังเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;ฤดูดอกไม้ริมคลอง&lt;/b&gt;&lt;span&gt;ธรรมชาติ · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;แผนที่ตลาดเดินเท้า&lt;/b&gt;&lt;span&gt;ชุมชน · แผนที่&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;พิมพ์ลายจากตัวอักษรเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p id=&quot;empty&quot; hidden&gt;ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const topic = document.querySelector(&#x27;#topic&#x27;);
+const format = document.querySelector(&#x27;#format&#x27;);
+const reset = document.querySelector(&#x27;#reset&#x27;);
+const result = document.querySelector(&#x27;#result&#x27;);
+const empty = document.querySelector(&#x27;#empty&#x27;);
+const entries = [...document.querySelectorAll(&#x27;#projects li&#x27;)];
+function render() {
+  let visible = 0;
+  for (const entry of entries) {
+    const match = (!topic.value || entry.dataset.topic === topic.value)
+      &amp;&amp; (!format.value || entry.dataset.format === format.value);
+    entry.hidden = !match;
+    if (match) visible++;
+  }
+  empty.hidden = visible !== 0;
+  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+}
+topic.addEventListener(&#x27;change&#x27;, render);
+format.addEventListener(&#x27;change&#x27;, render);
+reset.addEventListener(&#x27;click&#x27;, () =&gt; {
+  topic.value = &#x27;&#x27;;
+  format.value = &#x27;&#x27;;
+  render();
+  topic.focus();
+});
+document.querySelector(&#x27;#filters&#x27;).hidden = false;
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> คลังงานที่ค้นได้จากคนละมิติ เช่น หัวข้อและรูปแบบ<br><strong>เลี่ยงเมื่อ</strong> รายการสั้นที่อ่านทั้งหมดเร็วกว่าเลือกตัวกรอง · <a href="https://www.awwwards.com/sites/fine-acts">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/two-axis-filter.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Two-axis Filter&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
+.eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
+h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
+header p:last-child{margin:.65em 0 1.1em;color:#55473d}
+.filters{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}
+label{min-width:0;font-size:.89rem;font-weight:700}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #786659;padding:7px 12px;border-radius:8px;background:#fffaf1}
+button{cursor:pointer} select{display:block;width:100%;margin-top:3px} button:hover{background:#ead7c9}
+:focus-visible{outline:3px solid #793006;outline-offset:2px}
+#result{margin:.75em 0;color:#55473d}
+ul{padding:0;list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+li{border-left:5px solid #805231;border-radius:0 8px 8px 0;background:#fffaf1;padding:8px 12px;overflow-wrap:anywhere}
+li[data-topic=&quot;community&quot;]{border-left-color:#355c50}
+li[data-topic=&quot;culture&quot;]{border-left-color:#803a55}
+li b,li span{display:block} li span{color:#55473d;font-size:.82rem}
+#empty{border:1px dashed #786659;padding:12px;border-radius:8px}
+@media(max-width:440px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1;justify-self:start;padding-inline:16px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;คลังไอเดียเมือง&lt;/h1&gt;&lt;p&gt;เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์&lt;/p&gt;&lt;/header&gt;
+&lt;div class=&quot;filters&quot; id=&quot;filters&quot; hidden&gt;
+&lt;label&gt;หัวข้อ&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกหัวข้อ&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;ธรรมชาติ&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;ชุมชน&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;วัฒนธรรม&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;รูปแบบ&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกรูปแบบ&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;แผนที่&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;โปสเตอร์&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;เวิร์กช็อป&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;ล้างตัวกรอง&lt;/button&gt;
+&lt;/div&gt;
+&lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;ul id=&quot;projects&quot;&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;เส้นทางใต้ร่มไม้&lt;/b&gt;&lt;span&gt;ธรรมชาติ · แผนที่&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;โต๊ะซ่อมของวันเสาร์&lt;/b&gt;&lt;span&gt;ชุมชน · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;เสียงจากโรงหนังเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;ฤดูดอกไม้ริมคลอง&lt;/b&gt;&lt;span&gt;ธรรมชาติ · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;แผนที่ตลาดเดินเท้า&lt;/b&gt;&lt;span&gt;ชุมชน · แผนที่&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;พิมพ์ลายจากตัวอักษรเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p id=&quot;empty&quot; hidden&gt;ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const topic = document.querySelector(&#x27;#topic&#x27;);
+const format = document.querySelector(&#x27;#format&#x27;);
+const reset = document.querySelector(&#x27;#reset&#x27;);
+const result = document.querySelector(&#x27;#result&#x27;);
+const empty = document.querySelector(&#x27;#empty&#x27;);
+const entries = [...document.querySelectorAll(&#x27;#projects li&#x27;)];
+function render() {
+  let visible = 0;
+  for (const entry of entries) {
+    const match = (!topic.value || entry.dataset.topic === topic.value)
+      &amp;&amp; (!format.value || entry.dataset.format === format.value);
+    entry.hidden = !match;
+    if (match) visible++;
+  }
+  empty.hidden = visible !== 0;
+  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+}
+topic.addEventListener(&#x27;change&#x27;, render);
+format.addEventListener(&#x27;change&#x27;, render);
+reset.addEventListener(&#x27;click&#x27;, () =&gt; {
+  topic.value = &#x27;&#x27;;
+  format.value = &#x27;&#x27;;
+  render();
+  topic.focus();
+});
+document.querySelector(&#x27;#filters&#x27;).hidden = false;
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;คลังไอเดียเมือง&lt;/h1&gt;&lt;p&gt;เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์&lt;/p&gt;&lt;/header&gt;
+&lt;div class=&quot;filters&quot; id=&quot;filters&quot; hidden&gt;
+&lt;label&gt;หัวข้อ&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกหัวข้อ&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;ธรรมชาติ&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;ชุมชน&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;วัฒนธรรม&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;รูปแบบ&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกรูปแบบ&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;แผนที่&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;โปสเตอร์&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;เวิร์กช็อป&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;ล้างตัวกรอง&lt;/button&gt;
+&lt;/div&gt;
+&lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;ul id=&quot;projects&quot;&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;เส้นทางใต้ร่มไม้&lt;/b&gt;&lt;span&gt;ธรรมชาติ · แผนที่&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;โต๊ะซ่อมของวันเสาร์&lt;/b&gt;&lt;span&gt;ชุมชน · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;เสียงจากโรงหนังเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;ฤดูดอกไม้ริมคลอง&lt;/b&gt;&lt;span&gt;ธรรมชาติ · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;แผนที่ตลาดเดินเท้า&lt;/b&gt;&lt;span&gt;ชุมชน · แผนที่&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;พิมพ์ลายจากตัวอักษรเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p id=&quot;empty&quot; hidden&gt;ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
+.eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
+h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
+header p:last-child{margin:.65em 0 1.1em;color:#55473d}
+.filters{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}
+label{min-width:0;font-size:.89rem;font-weight:700}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #786659;padding:7px 12px;border-radius:8px;background:#fffaf1}
+button{cursor:pointer} select{display:block;width:100%;margin-top:3px} button:hover{background:#ead7c9}
+:focus-visible{outline:3px solid #793006;outline-offset:2px}
+#result{margin:.75em 0;color:#55473d}
+ul{padding:0;list-style:none;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+li{border-left:5px solid #805231;border-radius:0 8px 8px 0;background:#fffaf1;padding:8px 12px;overflow-wrap:anywhere}
+li[data-topic=&quot;community&quot;]{border-left-color:#355c50}
+li[data-topic=&quot;culture&quot;]{border-left-color:#803a55}
+li b,li span{display:block} li span{color:#55473d;font-size:.82rem}
+#empty{border:1px dashed #786659;padding:12px;border-radius:8px}
+@media(max-width:440px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1;justify-self:start;padding-inline:16px}}</code></pre><pre data-code="js" hidden tabindex="0"><code>const topic = document.querySelector(&#x27;#topic&#x27;);
+const format = document.querySelector(&#x27;#format&#x27;);
+const reset = document.querySelector(&#x27;#reset&#x27;);
+const result = document.querySelector(&#x27;#result&#x27;);
+const empty = document.querySelector(&#x27;#empty&#x27;);
+const entries = [...document.querySelectorAll(&#x27;#projects li&#x27;)];
+function render() {
+  let visible = 0;
+  for (const entry of entries) {
+    const match = (!topic.value || entry.dataset.topic === topic.value)
+      &amp;&amp; (!format.value || entry.dataset.format === format.value);
+    entry.hidden = !match;
+    if (match) visible++;
+  }
+  empty.hidden = visible !== 0;
+  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+}
+topic.addEventListener(&#x27;change&#x27;, render);
+format.addEventListener(&#x27;change&#x27;, render);
+reset.addEventListener(&#x27;click&#x27;, () =&gt; {
+  topic.value = &#x27;&#x27;;
+  format.value = &#x27;&#x27;;
+  render();
+  topic.focus();
+});
+document.querySelector(&#x27;#filters&#x27;).hidden = false;
+render();</code></pre></details>
  </article></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
 <script>
 for(const box of document.querySelectorAll('.source')){
