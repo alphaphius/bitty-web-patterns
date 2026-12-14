@@ -989,6 +989,235 @@ reset.addEventListener(&#x27;click&#x27;, () =&gt; {
 });
 document.querySelector(&#x27;#filters&#x27;).hidden = false;
 render();</code></pre></details>
+ </article>
+<article class="card" id="case-palette-reveal">
+ <div class="intro"><p class="overline">09 / Animation</p><h2>Case Palette Reveal</h2><p>สลับบุคลิกด้วยชุดสีเฉพาะโปรเจกต์ โดยคงตำแหน่งตัวควบคุมและโครงเดิม</p></div>
+ <iframe title="เดโม Case Palette Reveal" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Case Palette Reveal&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 system-ui,sans-serif}
+main{max-width:730px;margin:auto;padding:12px clamp(12px,4vw,24px)}
+h1{font-size:1rem;margin:0 0 6px}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0;margin:0 0 10px;padding:0;border:0}
+legend{font-size:.8rem;margin-bottom:4px;color:#514953}
+label{display:inline-flex;align-items:center;gap:5px;min-height:44px;border:1px solid #746b75;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:.88rem}
+label:has(:checked){background:#252129;color:#fff}
+input{accent-color:#6b36a0;margin:0}
+:focus-visible{outline:3px solid #6b36a0;outline-offset:3px}
+.case{margin-block:0 8px;padding:12px 13px;color:var(--ink);background:var(--base);border-radius:10px;overflow:hidden}
+.case[aria-labelledby=&quot;marsh-title&quot;]{--base:#dcefe1;--ink:#1b372b;--stripe:#2f684e}
+.case[aria-labelledby=&quot;press-title&quot;]{--base:#f5ddd2;--ink:#512317;--stripe:#a4432d}
+.case[aria-labelledby=&quot;orbit-title&quot;]{--base:#eee4fd;--ink:#3d2159;--stripe:#65339b}
+.case h2{margin:4px 0 2px;font-size:clamp(1.2rem,6vw,1.7rem);letter-spacing:-.03em;line-height:1.15}
+.case p{margin:0;font-size:.88rem}
+.stripes{display:grid;grid-template-columns:1fr .7fr .55fr;gap:6px;height:8px}
+.stripes span{background:var(--stripe);transform-origin:left;border-radius:5px}
+.stripes span:nth-child(2){opacity:.7}
+.stripes span:nth-child(3){opacity:.45}
+@media(prefers-reduced-motion:no-preference){
+ .is-interactive .case:not([hidden]) .stripes span{animation:fill-in .35s cubic-bezier(.22,.75,.24,1) both}
+ .is-interactive .case:not([hidden]) .stripes span:nth-child(2){animation-delay:.055s}
+ .is-interactive .case:not([hidden]) .stripes span:nth-child(3){animation-delay:.11s}
+}
+@keyframes fill-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;สมุดสีของสามโปรเจกต์&lt;/h1&gt;
+&lt;fieldset id=&quot;switcher&quot; hidden&gt;
+&lt;legend&gt;เลือกโปรเจกต์&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; ป่าชุ่มน้ำ&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; โรงพิมพ์&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; วงโคจร&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;div id=&quot;cases&quot;&gt;
+&lt;section class=&quot;case&quot; id=&quot;marsh&quot; aria-labelledby=&quot;marsh-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;marsh-title&quot;&gt;ทางเดินเหนือผิวน้ำ&lt;/h2&gt;
+&lt;p&gt;เขียวใบไม้กับพื้นสีอ่อน ชวนหยุดดูรายละเอียดริมทาง&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;case&quot; id=&quot;press&quot; aria-labelledby=&quot;press-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;press-title&quot;&gt;หมึกสีดิน&lt;/h2&gt;
+&lt;p&gt;แดงอิฐกับโทนกระดาษ ให้ความรู้สึกเหมือนงานพิมพ์มือ&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;case&quot; id=&quot;orbit&quot; aria-labelledby=&quot;orbit-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;orbit-title&quot;&gt;สัญญาณจากวงโคจร&lt;/h2&gt;
+&lt;p&gt;ม่วงเข้มบนพื้นลาเวนเดอร์ สื่อบรรยากาศของนิทรรศการแสง&lt;/p&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const controls = document.querySelector(&#x27;#switcher&#x27;);
+const cases = document.querySelector(&#x27;#cases&#x27;);
+const panels = [...cases.querySelectorAll(&#x27;.case&#x27;)];
+function show(id) {
+  for (const panel of panels) panel.hidden = panel.id !== id;
+}
+show(controls.querySelector(&#x27;:checked&#x27;).value);
+controls.addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  if (!event.target.matches(&#x27;input[name=&quot;case&quot;]&#x27;)) return;
+  cases.classList.add(&#x27;is-interactive&#x27;);
+  show(event.target.value);
+});
+controls.hidden = false;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy"></iframe>
+ <div class="notes"><strong>ใช้เมื่อ</strong> พอร์ตหรือแคตตาล็อกที่แต่ละผลงานมีสีประจำตัวและยังใช้โครงหน้าเดียวกัน<br><strong>เลี่ยงเมื่อ</strong> สีมีความหมายตายตัว เช่น สถานะผิดพลาด หรือจำเป็นต้องอ่านหลายรายการพร้อมกัน · <a href="https://www.awwwards.com/sites/https-moisez-com">เว็บอ้างอิง</a></div>
+ <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/case-palette-reveal.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Case Palette Reveal&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 system-ui,sans-serif}
+main{max-width:730px;margin:auto;padding:12px clamp(12px,4vw,24px)}
+h1{font-size:1rem;margin:0 0 6px}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0;margin:0 0 10px;padding:0;border:0}
+legend{font-size:.8rem;margin-bottom:4px;color:#514953}
+label{display:inline-flex;align-items:center;gap:5px;min-height:44px;border:1px solid #746b75;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:.88rem}
+label:has(:checked){background:#252129;color:#fff}
+input{accent-color:#6b36a0;margin:0}
+:focus-visible{outline:3px solid #6b36a0;outline-offset:3px}
+.case{margin-block:0 8px;padding:12px 13px;color:var(--ink);background:var(--base);border-radius:10px;overflow:hidden}
+.case[aria-labelledby=&quot;marsh-title&quot;]{--base:#dcefe1;--ink:#1b372b;--stripe:#2f684e}
+.case[aria-labelledby=&quot;press-title&quot;]{--base:#f5ddd2;--ink:#512317;--stripe:#a4432d}
+.case[aria-labelledby=&quot;orbit-title&quot;]{--base:#eee4fd;--ink:#3d2159;--stripe:#65339b}
+.case h2{margin:4px 0 2px;font-size:clamp(1.2rem,6vw,1.7rem);letter-spacing:-.03em;line-height:1.15}
+.case p{margin:0;font-size:.88rem}
+.stripes{display:grid;grid-template-columns:1fr .7fr .55fr;gap:6px;height:8px}
+.stripes span{background:var(--stripe);transform-origin:left;border-radius:5px}
+.stripes span:nth-child(2){opacity:.7}
+.stripes span:nth-child(3){opacity:.45}
+@media(prefers-reduced-motion:no-preference){
+ .is-interactive .case:not([hidden]) .stripes span{animation:fill-in .35s cubic-bezier(.22,.75,.24,1) both}
+ .is-interactive .case:not([hidden]) .stripes span:nth-child(2){animation-delay:.055s}
+ .is-interactive .case:not([hidden]) .stripes span:nth-child(3){animation-delay:.11s}
+}
+@keyframes fill-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;สมุดสีของสามโปรเจกต์&lt;/h1&gt;
+&lt;fieldset id=&quot;switcher&quot; hidden&gt;
+&lt;legend&gt;เลือกโปรเจกต์&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; ป่าชุ่มน้ำ&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; โรงพิมพ์&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; วงโคจร&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;div id=&quot;cases&quot;&gt;
+&lt;section class=&quot;case&quot; id=&quot;marsh&quot; aria-labelledby=&quot;marsh-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;marsh-title&quot;&gt;ทางเดินเหนือผิวน้ำ&lt;/h2&gt;
+&lt;p&gt;เขียวใบไม้กับพื้นสีอ่อน ชวนหยุดดูรายละเอียดริมทาง&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;case&quot; id=&quot;press&quot; aria-labelledby=&quot;press-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;press-title&quot;&gt;หมึกสีดิน&lt;/h2&gt;
+&lt;p&gt;แดงอิฐกับโทนกระดาษ ให้ความรู้สึกเหมือนงานพิมพ์มือ&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;case&quot; id=&quot;orbit&quot; aria-labelledby=&quot;orbit-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;orbit-title&quot;&gt;สัญญาณจากวงโคจร&lt;/h2&gt;
+&lt;p&gt;ม่วงเข้มบนพื้นลาเวนเดอร์ สื่อบรรยากาศของนิทรรศการแสง&lt;/p&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const controls = document.querySelector(&#x27;#switcher&#x27;);
+const cases = document.querySelector(&#x27;#cases&#x27;);
+const panels = [...cases.querySelectorAll(&#x27;.case&#x27;)];
+function show(id) {
+  for (const panel of panels) panel.hidden = panel.id !== id;
+}
+show(controls.querySelector(&#x27;:checked&#x27;).value);
+controls.addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  if (!event.target.matches(&#x27;input[name=&quot;case&quot;]&#x27;)) return;
+  cases.classList.add(&#x27;is-interactive&#x27;);
+  show(event.target.value);
+});
+controls.hidden = false;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;h1&gt;สมุดสีของสามโปรเจกต์&lt;/h1&gt;
+&lt;fieldset id=&quot;switcher&quot; hidden&gt;
+&lt;legend&gt;เลือกโปรเจกต์&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; ป่าชุ่มน้ำ&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; โรงพิมพ์&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; วงโคจร&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;div id=&quot;cases&quot;&gt;
+&lt;section class=&quot;case&quot; id=&quot;marsh&quot; aria-labelledby=&quot;marsh-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;marsh-title&quot;&gt;ทางเดินเหนือผิวน้ำ&lt;/h2&gt;
+&lt;p&gt;เขียวใบไม้กับพื้นสีอ่อน ชวนหยุดดูรายละเอียดริมทาง&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;case&quot; id=&quot;press&quot; aria-labelledby=&quot;press-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;press-title&quot;&gt;หมึกสีดิน&lt;/h2&gt;
+&lt;p&gt;แดงอิฐกับโทนกระดาษ ให้ความรู้สึกเหมือนงานพิมพ์มือ&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;case&quot; id=&quot;orbit&quot; aria-labelledby=&quot;orbit-title&quot;&gt;
+&lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;h2 id=&quot;orbit-title&quot;&gt;สัญญาณจากวงโคจร&lt;/h2&gt;
+&lt;p&gt;ม่วงเข้มบนพื้นลาเวนเดอร์ สื่อบรรยากาศของนิทรรศการแสง&lt;/p&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 system-ui,sans-serif}
+main{max-width:730px;margin:auto;padding:12px clamp(12px,4vw,24px)}
+h1{font-size:1rem;margin:0 0 6px}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0;margin:0 0 10px;padding:0;border:0}
+legend{font-size:.8rem;margin-bottom:4px;color:#514953}
+label{display:inline-flex;align-items:center;gap:5px;min-height:44px;border:1px solid #746b75;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:.88rem}
+label:has(:checked){background:#252129;color:#fff}
+input{accent-color:#6b36a0;margin:0}
+:focus-visible{outline:3px solid #6b36a0;outline-offset:3px}
+.case{margin-block:0 8px;padding:12px 13px;color:var(--ink);background:var(--base);border-radius:10px;overflow:hidden}
+.case[aria-labelledby=&quot;marsh-title&quot;]{--base:#dcefe1;--ink:#1b372b;--stripe:#2f684e}
+.case[aria-labelledby=&quot;press-title&quot;]{--base:#f5ddd2;--ink:#512317;--stripe:#a4432d}
+.case[aria-labelledby=&quot;orbit-title&quot;]{--base:#eee4fd;--ink:#3d2159;--stripe:#65339b}
+.case h2{margin:4px 0 2px;font-size:clamp(1.2rem,6vw,1.7rem);letter-spacing:-.03em;line-height:1.15}
+.case p{margin:0;font-size:.88rem}
+.stripes{display:grid;grid-template-columns:1fr .7fr .55fr;gap:6px;height:8px}
+.stripes span{background:var(--stripe);transform-origin:left;border-radius:5px}
+.stripes span:nth-child(2){opacity:.7}
+.stripes span:nth-child(3){opacity:.45}
+@media(prefers-reduced-motion:no-preference){
+ .is-interactive .case:not([hidden]) .stripes span{animation:fill-in .35s cubic-bezier(.22,.75,.24,1) both}
+ .is-interactive .case:not([hidden]) .stripes span:nth-child(2){animation-delay:.055s}
+ .is-interactive .case:not([hidden]) .stripes span:nth-child(3){animation-delay:.11s}
+}
+@keyframes fill-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}</code></pre><pre data-code="js" hidden tabindex="0"><code>const controls = document.querySelector(&#x27;#switcher&#x27;);
+const cases = document.querySelector(&#x27;#cases&#x27;);
+const panels = [...cases.querySelectorAll(&#x27;.case&#x27;)];
+function show(id) {
+  for (const panel of panels) panel.hidden = panel.id !== id;
+}
+show(controls.querySelector(&#x27;:checked&#x27;).value);
+controls.addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  if (!event.target.matches(&#x27;input[name=&quot;case&quot;]&#x27;)) return;
+  cases.classList.add(&#x27;is-interactive&#x27;);
+  show(event.target.value);
+});
+controls.hidden = false;</code></pre></details>
  </article></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
 <script>
 for(const box of document.querySelectorAll('.source')){
