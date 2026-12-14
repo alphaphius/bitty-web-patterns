@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arrow Reveal Button</title>
+<style>
+:root{color-scheme:light;--paper:#edf2db;--ink:#192516;--button:#253c25;--accent:#dcfb87;--motion:210ms cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+main{width:min(100%,29rem);padding:1rem 1.25rem}
+.kicker{margin:0 0 .2rem;font-size:.72rem;font-weight:800;letter-spacing:.18em}
+h1{margin:0 0 .75rem;font-size:clamp(1.35rem,7vw,2rem);line-height:1.25}
+.trigger{width:max-content;max-width:100%;min-height:48px;display:flex;align-items:center;gap:.8rem;padding:.35rem .35rem .35rem .9rem;border-radius:99px;background:var(--button);color:#fff;font-weight:750;cursor:pointer;list-style:none}
+.trigger::-webkit-details-marker{display:none}
+.trigger:focus-visible{outline:3px solid var(--button);outline-offset:4px}
+.close,details[open] .open{display:none}
+details[open] .close{display:inline}
+.disc{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--ink);overflow:hidden;transition:transform var(--motion)}
+.disc svg{width:20px;height:20px;transition:transform var(--motion)}
+.trigger:focus-visible .disc svg{transform:translateX(2px)}
+@media(hover:hover){.trigger:hover .disc svg{transform:translateX(2px)}}
+.trigger:active .disc{transform:scale(.89)}
+details[open] .trigger .disc svg{transform:rotate(90deg)}
+.preview{max-width:28ch;margin:.75rem 0 0;padding-inline-start:.75rem;border-inline-start:2px solid var(--button);font-size:.9rem}
+details[open] .preview{animation:reveal var(--motion) both}
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.disc,.disc svg{transition:none}details[open] .preview{animation:none}}
+</style>
+</head>
+<body>
+<main>
+ <p class="kicker">BITTY / BUTTON STUDY</p>
+ <h1>เห็นก่อน ตัดสินใจทีหลัง</h1>
+ <details>
+  <summary class="trigger"><span class="open">เปิดตัวอย่าง</span><span class="close">ปิดตัวอย่าง</span><span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></span></summary>
+  <p class="preview">ตัวอย่างแสดงตรงนี้ทันที ลองกดอีกครั้งเพื่อกลับสู่สถานะเดิม</p>
+ </details>
+</main>
+<script>
+// ไม่ต้องใช้ JavaScript: details/summary จัดการการเปิด–ปิดและคีย์บอร์ดโดยเบราว์เซอร์
+</script>
+</body>
+</html>
