@@ -1,1 +1,3 @@
 Use README.md and catalog.json to find reusable patterns. Edit the standalone example, not generated index.html. Link a case study for each new pattern; distinguish observation from implementation. No copied third-party assets, no secrets, no runtime dependencies. Run python3 tools/build.py and verify the demo, code tabs and download before publishing. Use relative links for GitHub Pages subpaths.
+
+Keep the public library in English: gallery, catalog, example copy, accessible names, code comments, and runtime messages. Set lang="en" on every HTML document. Use the gallery’s modern system font stack with local fallbacks; do not add external font requests.

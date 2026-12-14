@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two-axis Filter</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
 main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
 .eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
 h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
@@ -28,22 +28,22 @@ li b,li span{display:block} li span{color:#55473d;font-size:.82rem}
 </head>
 <body>
 <main>
-<header><p class="eyebrow">FIELD NOTES / 01</p><h1>คลังไอเดียเมือง</h1><p>เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์</p></header>
+<header><p class="eyebrow">FIELD NOTES / 01</p><h1>Ideas for the city</h1><p>Filter by topic and format to find a project.</p></header>
 <div class="filters" id="filters" hidden>
-<label>หัวข้อ<select id="topic"><option value="">ทุกหัวข้อ</option><option value="nature">ธรรมชาติ</option><option value="community">ชุมชน</option><option value="culture">วัฒนธรรม</option></select></label>
-<label>รูปแบบ<select id="format"><option value="">ทุกรูปแบบ</option><option value="map">แผนที่</option><option value="poster">โปสเตอร์</option><option value="workshop">เวิร์กช็อป</option></select></label>
-<button id="reset" type="button">ล้างตัวกรอง</button>
+<label>Topic<select id="topic"><option value="">All topics</option><option value="nature">Nature</option><option value="community">Community</option><option value="culture">Culture</option></select></label>
+<label>Format<select id="format"><option value="">All formats</option><option value="map">Map</option><option value="poster">Poster</option><option value="workshop">Workshop</option></select></label>
+<button id="reset" type="button">Clear filters</button>
 </div>
 <p id="result" role="status"></p>
 <ul id="projects">
-<li data-topic="nature" data-format="map"><b>เส้นทางใต้ร่มไม้</b><span>ธรรมชาติ · แผนที่</span></li>
-<li data-topic="community" data-format="workshop"><b>โต๊ะซ่อมของวันเสาร์</b><span>ชุมชน · เวิร์กช็อป</span></li>
-<li data-topic="culture" data-format="poster"><b>เสียงจากโรงหนังเก่า</b><span>วัฒนธรรม · โปสเตอร์</span></li>
-<li data-topic="nature" data-format="poster"><b>ฤดูดอกไม้ริมคลอง</b><span>ธรรมชาติ · โปสเตอร์</span></li>
-<li data-topic="community" data-format="map"><b>แผนที่ตลาดเดินเท้า</b><span>ชุมชน · แผนที่</span></li>
-<li data-topic="culture" data-format="workshop"><b>พิมพ์ลายจากตัวอักษรเก่า</b><span>วัฒนธรรม · เวิร์กช็อป</span></li>
+<li data-topic="nature" data-format="map"><b>Shaded walking trail</b><span>Nature · Map</span></li>
+<li data-topic="community" data-format="workshop"><b>Saturday repair table</b><span>Community · Workshop</span></li>
+<li data-topic="culture" data-format="poster"><b>Sounds from the old cinema</b><span>Culture · Poster</span></li>
+<li data-topic="nature" data-format="poster"><b>Canal-side blooms</b><span>Nature · Poster</span></li>
+<li data-topic="community" data-format="map"><b>Walkable market map</b><span>Community · Map</span></li>
+<li data-topic="culture" data-format="workshop"><b>Printing with vintage type</b><span>Culture · Workshop</span></li>
 </ul>
-<p id="empty" hidden>ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง</p>
+<p id="empty" hidden>No projects match both filters. Try changing or clearing them.</p>
 </main>
 <script>
 const topic = document.querySelector('#topic');
@@ -61,7 +61,7 @@ function render() {
     if (match) visible++;
   }
   empty.hidden = visible !== 0;
-  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+  result.textContent = `Showing ${visible} of ${entries.length} projects`;
 }
 topic.addEventListener('change', render);
 format.addEventListener('change', render);

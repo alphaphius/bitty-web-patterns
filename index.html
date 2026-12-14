@@ -1,71 +1,71 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitty Pattern Lab</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitty Pattern Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#101712;--ink:#f0f7e9;--soft:#b9c9b8;--accent:#dcfb87;--line:#45604a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.62 system-ui,sans-serif}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-header,main,footer{width:min(100% - 2rem,72rem);margin-inline:auto}header{padding:clamp(2.4rem,6vw,5.5rem) 0 1.75rem;border-bottom:1px solid var(--line)}.overline{font:700 .82rem/1.4 system-ui;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(2.75rem,10vw,7.5rem);line-height:.9;letter-spacing:-.075em;margin:.2em 0}.lead{font-size:clamp(1rem,3vw,1.35rem);max-width:43ch;color:var(--soft)}nav{display:flex;flex-wrap:wrap;gap:.5rem}nav a,.jump a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .8rem;border:1px solid var(--line);text-decoration:none;border-radius:3rem}
+:root{color-scheme:dark;--bg:#101712;--ink:#f0f7e9;--soft:#b9c9b8;--accent:#dcfb87;--line:#45604a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.62 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header,main,footer{width:min(100% - 2rem,72rem);margin-inline:auto}header{padding:clamp(2.4rem,6vw,5.5rem) 0 1.75rem;border-bottom:1px solid var(--line)}.overline{font:700 .82rem/1.4 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(2.75rem,10vw,7.5rem);line-height:.9;font-weight:780;letter-spacing:-.065em;margin:.2em 0;text-wrap:balance}.lead{text-wrap:pretty;font-size:clamp(1rem,3vw,1.35rem);max-width:49ch;color:var(--soft)}nav{display:flex;flex-wrap:wrap;gap:.5rem}nav a,.jump a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .8rem;border:1px solid var(--line);text-decoration:none;border-radius:3rem}
 nav a:first-child{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:750}nav a span{margin-inline-start:.45rem;font-size:.82em}
 main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+.collection{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.4rem}
 .collection-head{display:flex;align-items:baseline;gap:.85rem;flex-wrap:wrap}.collection-head h2{margin:0;font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.2}.collection-head p{margin:0;color:var(--soft);font-size:.9rem}
 .jump{display:flex;flex-wrap:wrap;gap:.35rem .55rem;list-style:none;padding:0;margin:.65rem 0 1.1rem}.jump a{border-radius:.45rem;color:var(--soft);text-decoration:underline;text-underline-offset:.2em;font-size:.85rem}
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
-.grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.8rem;line-height:1.2}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font-size:.81rem;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
+.grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">คลังปุ่ม เมนู และแอนิเมชันสำหรับเว็บ ลองเดโมก่อน แล้วคัดลอกโค้ดหรือดาวน์โหลด HTML ได้เลย</p><nav aria-label="หมวดเดโม"><a href="#group-buttons">คลังปุ่ม <span>4</span></a><a href="#group-navigation">เมนูและการนำทาง <span>4</span></a><a href="#group-animation">แอนิเมชัน <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>4</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">คลังปุ่ม</h2><p>4 เดโม</p></div>
-  <ul class="jump" aria-label="เลือกเดโม"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>4 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
- <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>กดบันทึกจำลองแล้วลองกดซ้ำระหว่างรอ</p></div>
- <iframe title="เดโม Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
+ <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
+ <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
 &lt;style&gt;
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 system-ui}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;main&gt;&lt;h1&gt;สถานะหลังคลิก&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;ลองบันทึกจำลอง&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;ไม่มีข้อมูลถูกส่งจริง&lt;/p&gt;&lt;/main&gt;
+&lt;main&gt;&lt;h1&gt;After the click&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;Try saving&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;This demo does not send data.&lt;/p&gt;&lt;/main&gt;
 &lt;script&gt;
 const button=document.querySelector(&#x27;button&#x27;), status=document.querySelector(&#x27;[role=status]&#x27;);
 button.hidden=false;
 button.addEventListener(&#x27;click&#x27;,()=&gt;{
  if(button.getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
- button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;กำลังบันทึกจำลอง…&#x27;;
- setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;เสร็จแล้ว ไม่มีข้อมูลถูกส่ง&#x27;;},750);
+ button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;Saving…&#x27;;
+ setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;Done. No data was sent.&#x27;;},750);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> งานที่ต้องรอผลจากระบบ<br><strong>เลี่ยงเมื่อ</strong> หน่วงเวลาโดยไม่จำเป็น · <a href="https://www.awwwards.com/sites/continuance">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/button-states.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
+ <div class="notes"><strong>Use when</strong> An action needs time to complete and users need feedback.<br><strong>Avoid when</strong> The action is immediate. Do not introduce an artificial delay. · <a href="https://www.awwwards.com/sites/continuance">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/button-states.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
 &lt;style&gt;
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 system-ui}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;main&gt;&lt;h1&gt;สถานะหลังคลิก&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;ลองบันทึกจำลอง&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;ไม่มีข้อมูลถูกส่งจริง&lt;/p&gt;&lt;/main&gt;
+&lt;main&gt;&lt;h1&gt;After the click&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;Try saving&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;This demo does not send data.&lt;/p&gt;&lt;/main&gt;
 &lt;script&gt;
 const button=document.querySelector(&#x27;button&#x27;), status=document.querySelector(&#x27;[role=status]&#x27;);
 button.hidden=false;
 button.addEventListener(&#x27;click&#x27;,()=&gt;{
  if(button.getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
- button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;กำลังบันทึกจำลอง…&#x27;;
- setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;เสร็จแล้ว ไม่มีข้อมูลถูกส่ง&#x27;;},750);
+ button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;Saving…&#x27;;
+ setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;Done. No data was sent.&#x27;;},750);
 });
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;&lt;h1&gt;สถานะหลังคลิก&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;ลองบันทึกจำลอง&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;ไม่มีข้อมูลถูกส่งจริง&lt;/p&gt;&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 system-ui}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}</code></pre><pre data-code="js" hidden tabindex="0"><code>const button=document.querySelector(&#x27;button&#x27;), status=document.querySelector(&#x27;[role=status]&#x27;);
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;&lt;h1&gt;After the click&lt;/h1&gt;&lt;button type=&quot;button&quot; hidden&gt;Try saving&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;This demo does not send data.&lt;/p&gt;&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#243053;color:#f4f6ff;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}main{padding:1rem}h1{line-height:1}button{min-height:44px;min-width:44px;border:0;border-radius:.5rem;padding:.5rem 1rem;font:inherit;font-weight:700;background:#c7d7ff;color:#131d38;cursor:pointer}button:hover{background:#e6edff}button:active{background:#92adfa}button[aria-disabled=true]{cursor:wait;background:#b6bfdf}button:focus-visible{outline:3px solid #fff;outline-offset:4px}p{min-height:3em;margin-bottom:0}</code></pre><pre data-code="js" hidden tabindex="0"><code>const button=document.querySelector(&#x27;button&#x27;), status=document.querySelector(&#x27;[role=status]&#x27;);
 button.hidden=false;
 button.addEventListener(&#x27;click&#x27;,()=&gt;{
  if(button.getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
- button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;กำลังบันทึกจำลอง…&#x27;;
- setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;เสร็จแล้ว ไม่มีข้อมูลถูกส่ง&#x27;;},750);
+ button.setAttribute(&#x27;aria-disabled&#x27;,&#x27;true&#x27;);status.textContent=&#x27;Saving…&#x27;;
+ setTimeout(()=&gt;{button.removeAttribute(&#x27;aria-disabled&#x27;);status.textContent=&#x27;Done. No data was sent.&#x27;;},750);
 });</code></pre></details>
  </article>
 <article class="card" id="product-detail-layers">
- <div class="intro"><p class="overline">05 / Buttons</p><h3>Product Detail Layers</h3><p>กดเลือกชิ้นส่วนเพื่อไฮไลต์ภาพและอ่านหน้าที่ โดยไม่ต้องลากโมเดล</p></div>
- <iframe title="เดโม Product Detail Layers" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="intro"><p class="overline">05 / Buttons</p><h3>Product Detail Layers</h3><p>Select a part of the illustration to highlight it and learn what it does.</p></div>
+ <iframe title="Demo: Product Detail Layers" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Product Detail Layers&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box}
-body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
 h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
 .kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
@@ -95,12 +95,12 @@ svg{width:100%;height:auto;max-height:10rem}
 &lt;body&gt;
 &lt;main&gt;
 &lt;p class=&quot;kicker&quot;&gt;FIELD NOTES / 01&lt;/p&gt;
-&lt;h1&gt;สำรวจชิ้นส่วนตะเกียงแคมป์&lt;/h1&gt;
+&lt;h1&gt;Explore the camp lantern&lt;/h1&gt;
 &lt;fieldset&gt;
-&lt;legend&gt;เลือกชิ้นส่วนเพื่อดูหน้าที่&lt;/legend&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;ฝาครอบ&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;เลนส์&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;ฐาน&lt;/label&gt;
+&lt;legend&gt;Choose a part to see what it does&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;Shade&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;Lens&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;Base&lt;/label&gt;
 &lt;div class=&quot;stage&quot;&gt;
 &lt;svg viewBox=&quot;0 0 240 160&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
 &lt;path d=&quot;M120 4v152M36 29h168M36 77h168M36 127h168&quot; stroke=&quot;#67806a&quot; stroke-dasharray=&quot;3 5&quot; fill=&quot;none&quot;/&gt;
@@ -109,9 +109,9 @@ svg{width:100%;height:auto;max-height:10rem}
 &lt;path class=&quot;part base&quot; d=&quot;M92 112h56l13 21-8 10H87l-8-10z&quot;/&gt;
 &lt;/svg&gt;
 &lt;div&gt;
-&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / ฝาครอบ&lt;/h2&gt;&lt;p&gt;บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / เลนส์&lt;/h2&gt;&lt;p&gt;กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / ฐาน&lt;/h2&gt;&lt;p&gt;วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / Shade&lt;/h2&gt;&lt;p&gt;Directs light toward the table and away from your eyes.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / Lens&lt;/h2&gt;&lt;p&gt;Spreads light around the lantern and softens the bright spot at its source.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / Base&lt;/h2&gt;&lt;p&gt;Holds the battery low to keep the lantern steady.&lt;/p&gt;&lt;/section&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/fieldset&gt;
@@ -129,16 +129,16 @@ options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
 &lt;/body&gt;
 &lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> อธิบายชิ้นส่วนหรือฟีเจอร์ที่มีตำแหน่งสัมพันธ์กัน<br><strong>เลี่ยงเมื่อ</strong> ข้อมูลสำคัญที่ต้องเห็นหรือเปรียบเทียบพร้อมกัน ควรแสดงเป็นรายการหรือตารางด้วย · <a href="https://www.awwwards.com/sites/pragen-hatlen">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/product-detail-layers.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="notes"><strong>Use when</strong> Components or features are easier to understand in context.<br><strong>Avoid when</strong> Important details must be read or compared together. Offer a list or table as well. · <a href="https://www.awwwards.com/sites/pragen-hatlen">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/product-detail-layers.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Product Detail Layers&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box}
-body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
 h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
 .kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
@@ -168,12 +168,12 @@ svg{width:100%;height:auto;max-height:10rem}
 &lt;body&gt;
 &lt;main&gt;
 &lt;p class=&quot;kicker&quot;&gt;FIELD NOTES / 01&lt;/p&gt;
-&lt;h1&gt;สำรวจชิ้นส่วนตะเกียงแคมป์&lt;/h1&gt;
+&lt;h1&gt;Explore the camp lantern&lt;/h1&gt;
 &lt;fieldset&gt;
-&lt;legend&gt;เลือกชิ้นส่วนเพื่อดูหน้าที่&lt;/legend&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;ฝาครอบ&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;เลนส์&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;ฐาน&lt;/label&gt;
+&lt;legend&gt;Choose a part to see what it does&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;Shade&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;Lens&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;Base&lt;/label&gt;
 &lt;div class=&quot;stage&quot;&gt;
 &lt;svg viewBox=&quot;0 0 240 160&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
 &lt;path d=&quot;M120 4v152M36 29h168M36 77h168M36 127h168&quot; stroke=&quot;#67806a&quot; stroke-dasharray=&quot;3 5&quot; fill=&quot;none&quot;/&gt;
@@ -182,9 +182,9 @@ svg{width:100%;height:auto;max-height:10rem}
 &lt;path class=&quot;part base&quot; d=&quot;M92 112h56l13 21-8 10H87l-8-10z&quot;/&gt;
 &lt;/svg&gt;
 &lt;div&gt;
-&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / ฝาครอบ&lt;/h2&gt;&lt;p&gt;บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / เลนส์&lt;/h2&gt;&lt;p&gt;กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / ฐาน&lt;/h2&gt;&lt;p&gt;วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / Shade&lt;/h2&gt;&lt;p&gt;Directs light toward the table and away from your eyes.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / Lens&lt;/h2&gt;&lt;p&gt;Spreads light around the lantern and softens the bright spot at its source.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / Base&lt;/h2&gt;&lt;p&gt;Holds the battery low to keep the lantern steady.&lt;/p&gt;&lt;/section&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/fieldset&gt;
@@ -203,12 +203,12 @@ options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
 &lt;/html&gt;
 </code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
 &lt;p class=&quot;kicker&quot;&gt;FIELD NOTES / 01&lt;/p&gt;
-&lt;h1&gt;สำรวจชิ้นส่วนตะเกียงแคมป์&lt;/h1&gt;
+&lt;h1&gt;Explore the camp lantern&lt;/h1&gt;
 &lt;fieldset&gt;
-&lt;legend&gt;เลือกชิ้นส่วนเพื่อดูหน้าที่&lt;/legend&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;ฝาครอบ&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;เลนส์&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;ฐาน&lt;/label&gt;
+&lt;legend&gt;Choose a part to see what it does&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;shade&quot; checked&gt;&lt;label for=&quot;shade&quot;&gt;Shade&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;lens&quot;&gt;&lt;label for=&quot;lens&quot;&gt;Lens&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layer&quot; id=&quot;base&quot;&gt;&lt;label for=&quot;base&quot;&gt;Base&lt;/label&gt;
 &lt;div class=&quot;stage&quot;&gt;
 &lt;svg viewBox=&quot;0 0 240 160&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
 &lt;path d=&quot;M120 4v152M36 29h168M36 77h168M36 127h168&quot; stroke=&quot;#67806a&quot; stroke-dasharray=&quot;3 5&quot; fill=&quot;none&quot;/&gt;
@@ -217,15 +217,15 @@ options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
 &lt;path class=&quot;part base&quot; d=&quot;M92 112h56l13 21-8 10H87l-8-10z&quot;/&gt;
 &lt;/svg&gt;
 &lt;div&gt;
-&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / ฝาครอบ&lt;/h2&gt;&lt;p&gt;บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / เลนส์&lt;/h2&gt;&lt;p&gt;กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / ฐาน&lt;/h2&gt;&lt;p&gt;วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note shade-note&quot; data-note=&quot;shade&quot;&gt;&lt;h2&gt;01 / Shade&lt;/h2&gt;&lt;p&gt;Directs light toward the table and away from your eyes.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note lens-note&quot; data-note=&quot;lens&quot;&gt;&lt;h2&gt;02 / Lens&lt;/h2&gt;&lt;p&gt;Spreads light around the lantern and softens the bright spot at its source.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;note base-note&quot; data-note=&quot;base&quot;&gt;&lt;h2&gt;03 / Base&lt;/h2&gt;&lt;p&gt;Holds the battery low to keep the lantern steady.&lt;/p&gt;&lt;/section&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/fieldset&gt;
 &lt;p class=&quot;visually-hidden&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}
-body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
 h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
 .kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
@@ -258,16 +258,16 @@ options.addEventListener(&#x27;change&#x27;,(event)=&gt;{
 });</code></pre></details>
  </article>
 <article class="card" id="side-by-side-compare">
- <div class="intro"><p class="overline">07 / Buttons</p><h3>Side-by-side Compare</h3><p>เลือกสองรุ่นมาเทียบตามเกณฑ์เดียวกัน โดยไม่ต้องเปิดหลายหน้า</p></div>
- <iframe title="เดโม Side-by-side Compare" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="intro"><p class="overline">07 / Buttons</p><h3>Side-by-side Compare</h3><p>Compare two packs by the same criteria without opening multiple pages.</p></div>
+ <iframe title="Demo: Side-by-side Compare" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Side-by-side Compare&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:48rem;margin:auto;padding:clamp(.75rem,4vw,2rem)}
 .k{margin:0;color:#a9dbbd;font:700 .72rem/1.45 ui-monospace,monospace;letter-spacing:.16em}
 h1{margin:.15rem 0 .6rem;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.15}
@@ -287,19 +287,19 @@ p[role=status]{margin:.45rem 0 0;color:#b4e2ce;font-size:.78rem;min-height:1.3em
 &lt;body&gt;
 &lt;main&gt;
 &lt;p class=&quot;k&quot;&gt;FIELD KIT / COMPARE&lt;/p&gt;
-&lt;h1&gt;เลือกกระเป๋าให้ตรงทริป&lt;/h1&gt;
+&lt;h1&gt;Find the right pack for your trip&lt;/h1&gt;
 &lt;fieldset hidden&gt;
-&lt;legend&gt;เลือกสองรุ่นที่จะเทียบ&lt;/legend&gt;
-&lt;label&gt;รุ่นแรก&lt;select id=&quot;first&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot;&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;label&gt;รุ่นที่สอง&lt;select id=&quot;second&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot; selected&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;legend&gt;Choose two packs to compare&lt;/legend&gt;
+&lt;label&gt;First pack&lt;select id=&quot;first&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot;&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Second pack&lt;select id=&quot;second&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot; selected&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;/fieldset&gt;
 &lt;table&gt;
-&lt;caption&gt;สเปกตัวอย่าง&lt;/caption&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;เกณฑ์&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;city&quot;&gt;Metro&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;day&quot;&gt;Trail&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;long&quot;&gt;Ridge&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;caption&gt;Sample specifications&lt;/caption&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Specification&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;city&quot;&gt;Metro&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;day&quot;&gt;Trail&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;long&quot;&gt;Ridge&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
 &lt;tbody&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;ความจุ&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;12 ลิตร&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;20 ลิตร&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;30 ลิตร&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;น้ำหนัก&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;480 กรัม&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;720 กรัม&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;980 กรัม&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;เหมาะกับ&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;ไปทำงาน&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;เดินป่าวันเดียว&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;ค้างคืน&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Capacity&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;12 L&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;20 L&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;30 L&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Weight&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;480 g&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;720 g&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;980 g&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Best for&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;Commuting&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;Day hikes&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;Overnight trips&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
@@ -319,7 +319,7 @@ function render(announce = false) {
   });
   if (announce) {
     const ordered = tableHead.filter(cell =&gt; !cell.hidden).map(cell =&gt; cell.textContent);
-    status.textContent = &#x27;กำลังเทียบ &#x27; + ordered.join(&#x27; กับ &#x27;);
+    status.textContent = &#x27;Comparing &#x27; + ordered.join(&#x27; and &#x27;);
   }
 }
 for (const select of selects) select.addEventListener(&#x27;change&#x27;, () =&gt; render(true));
@@ -329,16 +329,16 @@ form.hidden = false;
 &lt;/body&gt;
 &lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> สินค้าหรือแพ็กเกจที่ผู้ใช้เริ่มตัดสินใจจากเกณฑ์ร่วม เช่น น้ำหนักหรือราคา<br><strong>เลี่ยงเมื่อ</strong> ตัวเลือกไม่กี่ชิ้นที่แสดงรายละเอียดทั้งหมดพร้อมกันแล้วอ่านง่ายกว่า · <a href="https://www.awwwards.com/sites/cco-padel">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/side-by-side-compare.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="notes"><strong>Use when</strong> People choose products or plans using shared criteria such as weight or price.<br><strong>Avoid when</strong> A few options are easier to understand when shown together. · <a href="https://www.awwwards.com/sites/cco-padel">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/side-by-side-compare.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Side-by-side Compare&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:48rem;margin:auto;padding:clamp(.75rem,4vw,2rem)}
 .k{margin:0;color:#a9dbbd;font:700 .72rem/1.45 ui-monospace,monospace;letter-spacing:.16em}
 h1{margin:.15rem 0 .6rem;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.15}
@@ -358,19 +358,19 @@ p[role=status]{margin:.45rem 0 0;color:#b4e2ce;font-size:.78rem;min-height:1.3em
 &lt;body&gt;
 &lt;main&gt;
 &lt;p class=&quot;k&quot;&gt;FIELD KIT / COMPARE&lt;/p&gt;
-&lt;h1&gt;เลือกกระเป๋าให้ตรงทริป&lt;/h1&gt;
+&lt;h1&gt;Find the right pack for your trip&lt;/h1&gt;
 &lt;fieldset hidden&gt;
-&lt;legend&gt;เลือกสองรุ่นที่จะเทียบ&lt;/legend&gt;
-&lt;label&gt;รุ่นแรก&lt;select id=&quot;first&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot;&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;label&gt;รุ่นที่สอง&lt;select id=&quot;second&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot; selected&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;legend&gt;Choose two packs to compare&lt;/legend&gt;
+&lt;label&gt;First pack&lt;select id=&quot;first&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot;&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Second pack&lt;select id=&quot;second&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot; selected&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;/fieldset&gt;
 &lt;table&gt;
-&lt;caption&gt;สเปกตัวอย่าง&lt;/caption&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;เกณฑ์&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;city&quot;&gt;Metro&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;day&quot;&gt;Trail&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;long&quot;&gt;Ridge&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;caption&gt;Sample specifications&lt;/caption&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Specification&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;city&quot;&gt;Metro&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;day&quot;&gt;Trail&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;long&quot;&gt;Ridge&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
 &lt;tbody&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;ความจุ&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;12 ลิตร&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;20 ลิตร&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;30 ลิตร&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;น้ำหนัก&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;480 กรัม&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;720 กรัม&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;980 กรัม&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;เหมาะกับ&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;ไปทำงาน&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;เดินป่าวันเดียว&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;ค้างคืน&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Capacity&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;12 L&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;20 L&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;30 L&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Weight&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;480 g&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;720 g&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;980 g&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Best for&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;Commuting&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;Day hikes&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;Overnight trips&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
@@ -390,7 +390,7 @@ function render(announce = false) {
   });
   if (announce) {
     const ordered = tableHead.filter(cell =&gt; !cell.hidden).map(cell =&gt; cell.textContent);
-    status.textContent = &#x27;กำลังเทียบ &#x27; + ordered.join(&#x27; กับ &#x27;);
+    status.textContent = &#x27;Comparing &#x27; + ordered.join(&#x27; and &#x27;);
   }
 }
 for (const select of selects) select.addEventListener(&#x27;change&#x27;, () =&gt; render(true));
@@ -401,24 +401,24 @@ form.hidden = false;
 &lt;/html&gt;
 </code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
 &lt;p class=&quot;k&quot;&gt;FIELD KIT / COMPARE&lt;/p&gt;
-&lt;h1&gt;เลือกกระเป๋าให้ตรงทริป&lt;/h1&gt;
+&lt;h1&gt;Find the right pack for your trip&lt;/h1&gt;
 &lt;fieldset hidden&gt;
-&lt;legend&gt;เลือกสองรุ่นที่จะเทียบ&lt;/legend&gt;
-&lt;label&gt;รุ่นแรก&lt;select id=&quot;first&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot;&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;label&gt;รุ่นที่สอง&lt;select id=&quot;second&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot; selected&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;legend&gt;Choose two packs to compare&lt;/legend&gt;
+&lt;label&gt;First pack&lt;select id=&quot;first&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot;&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Second pack&lt;select id=&quot;second&quot;&gt;&lt;option value=&quot;city&quot;&gt;Metro&lt;/option&gt;&lt;option value=&quot;day&quot; selected&gt;Trail&lt;/option&gt;&lt;option value=&quot;long&quot;&gt;Ridge&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
 &lt;/fieldset&gt;
 &lt;table&gt;
-&lt;caption&gt;สเปกตัวอย่าง&lt;/caption&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;เกณฑ์&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;city&quot;&gt;Metro&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;day&quot;&gt;Trail&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;long&quot;&gt;Ridge&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;caption&gt;Sample specifications&lt;/caption&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Specification&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;city&quot;&gt;Metro&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;day&quot;&gt;Trail&lt;/th&gt;&lt;th scope=&quot;col&quot; data-model=&quot;long&quot;&gt;Ridge&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
 &lt;tbody&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;ความจุ&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;12 ลิตร&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;20 ลิตร&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;30 ลิตร&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;น้ำหนัก&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;480 กรัม&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;720 กรัม&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;980 กรัม&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;เหมาะกับ&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;ไปทำงาน&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;เดินป่าวันเดียว&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;ค้างคืน&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Capacity&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;12 L&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;20 L&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;30 L&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Weight&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;480 g&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;720 g&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;980 g&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Best for&lt;/th&gt;&lt;td data-model=&quot;city&quot;&gt;Commuting&lt;/td&gt;&lt;td data-model=&quot;day&quot;&gt;Day hikes&lt;/td&gt;&lt;td data-model=&quot;long&quot;&gt;Overnight trips&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 &lt;p role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:48rem;margin:auto;padding:clamp(.75rem,4vw,2rem)}
 .k{margin:0;color:#a9dbbd;font:700 .72rem/1.45 ui-monospace,monospace;letter-spacing:.16em}
 h1{margin:.15rem 0 .6rem;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.15}
@@ -446,7 +446,7 @@ function render(announce = false) {
   });
   if (announce) {
     const ordered = tableHead.filter(cell =&gt; !cell.hidden).map(cell =&gt; cell.textContent);
-    status.textContent = &#x27;กำลังเทียบ &#x27; + ordered.join(&#x27; กับ &#x27;);
+    status.textContent = &#x27;Comparing &#x27; + ordered.join(&#x27; and &#x27;);
   }
 }
 for (const select of selects) select.addEventListener(&#x27;change&#x27;, () =&gt; render(true));
@@ -454,9 +454,9 @@ render();
 form.hidden = false;</code></pre></details>
  </article>
 <article class="card" id="cta-arrow-reveal">
- <div class="intro"><p class="overline">10 / Buttons</p><h3>Arrow Reveal Button</h3><p>ลูกศรขยับเมื่อชี้หรือโฟกัส ยุบตอนกด และหมุนเมื่อเปิดตัวอย่าง โดยป้ายข้อความเปลี่ยนตามสถานะ</p></div>
- <iframe title="เดโม Arrow Reveal Button" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="intro"><p class="overline">10 / Buttons</p><h3>Arrow Reveal Button</h3><p>The arrow shifts on hover or focus, responds to a press, and turns when the preview opens. The label changes with it.</p></div>
+ <iframe title="Demo: Arrow Reveal Button" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -464,7 +464,7 @@ form.hidden = false;</code></pre></details>
 &lt;style&gt;
 :root{color-scheme:light;--paper:#edf2db;--ink:#192516;--button:#253c25;--accent:#dcfb87;--motion:210ms cubic-bezier(.2,.75,.25,1)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{width:min(100%,29rem);padding:1rem 1.25rem}
 .kicker{margin:0 0 .2rem;font-size:.72rem;font-weight:800;letter-spacing:.18em}
 h1{margin:0 0 .75rem;font-size:clamp(1.35rem,7vw,2rem);line-height:1.25}
@@ -488,21 +488,21 @@ details[open] .preview{animation:reveal var(--motion) both}
 &lt;body&gt;
 &lt;main&gt;
  &lt;p class=&quot;kicker&quot;&gt;BITTY / BUTTON STUDY&lt;/p&gt;
- &lt;h1&gt;เห็นก่อน ตัดสินใจทีหลัง&lt;/h1&gt;
+ &lt;h1&gt;See it before you decide&lt;/h1&gt;
  &lt;details&gt;
-  &lt;summary class=&quot;trigger&quot;&gt;&lt;span class=&quot;open&quot;&gt;เปิดตัวอย่าง&lt;/span&gt;&lt;span class=&quot;close&quot;&gt;ปิดตัวอย่าง&lt;/span&gt;&lt;span class=&quot;disc&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h13m-5-5 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/summary&gt;
-  &lt;p class=&quot;preview&quot;&gt;ตัวอย่างแสดงตรงนี้ทันที ลองกดอีกครั้งเพื่อกลับสู่สถานะเดิม&lt;/p&gt;
+  &lt;summary class=&quot;trigger&quot;&gt;&lt;span class=&quot;open&quot;&gt;Show preview&lt;/span&gt;&lt;span class=&quot;close&quot;&gt;Hide preview&lt;/span&gt;&lt;span class=&quot;disc&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h13m-5-5 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/summary&gt;
+  &lt;p class=&quot;preview&quot;&gt;The preview opens right here. Select Hide preview to close it.&lt;/p&gt;
  &lt;/details&gt;
 &lt;/main&gt;
 &lt;script&gt;
-// ไม่ต้องใช้ JavaScript: details/summary จัดการการเปิด–ปิดและคีย์บอร์ดโดยเบราว์เซอร์
+// No JavaScript required. The browser handles disclosure state and keyboard input.
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 " loading="lazy" style="--frame-height:270px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> ให้ลองดูตัวอย่างหรือรายละเอียดสั้น ๆ ในหน้าเดียว ก่อนพาไปทำขั้นตอนถัดไป<br><strong>เลี่ยงเมื่อ</strong> อย่าซ่อนข้อมูลที่ทุกคนต้องอ่าน และใช้ลิงก์จริงหากปุ่มมีหน้าที่เปลี่ยนหน้า · <a href="https://www.awwwards.com/sites/premotio">เว็บอ้างอิง</a><p class='observation'><strong>ถอดจากต้นแบบ</strong> premotio เปิดทางให้ลองก่อนสมัคร ส่วนปุ่มลูกศรและแผงเปิด–ปิดในเดโมนี้ออกแบบขึ้นใหม่</p></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/cta-arrow-reveal.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="notes"><strong>Use when</strong> You want people to see a short preview before taking the next step.<br><strong>Avoid when</strong> Everyone needs the information, or the control should lead to a different page instead. · <a href="https://www.awwwards.com/sites/premotio">Reference</a><p class='observation'><strong>Source observation</strong> premotio lets visitors try the editor before signing up. The arrow and disclosure interaction in this demo were designed from scratch.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/cta-arrow-reveal.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -510,7 +510,7 @@ details[open] .preview{animation:reveal var(--motion) both}
 &lt;style&gt;
 :root{color-scheme:light;--paper:#edf2db;--ink:#192516;--button:#253c25;--accent:#dcfb87;--motion:210ms cubic-bezier(.2,.75,.25,1)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{width:min(100%,29rem);padding:1rem 1.25rem}
 .kicker{margin:0 0 .2rem;font-size:.72rem;font-weight:800;letter-spacing:.18em}
 h1{margin:0 0 .75rem;font-size:clamp(1.35rem,7vw,2rem);line-height:1.25}
@@ -534,27 +534,27 @@ details[open] .preview{animation:reveal var(--motion) both}
 &lt;body&gt;
 &lt;main&gt;
  &lt;p class=&quot;kicker&quot;&gt;BITTY / BUTTON STUDY&lt;/p&gt;
- &lt;h1&gt;เห็นก่อน ตัดสินใจทีหลัง&lt;/h1&gt;
+ &lt;h1&gt;See it before you decide&lt;/h1&gt;
  &lt;details&gt;
-  &lt;summary class=&quot;trigger&quot;&gt;&lt;span class=&quot;open&quot;&gt;เปิดตัวอย่าง&lt;/span&gt;&lt;span class=&quot;close&quot;&gt;ปิดตัวอย่าง&lt;/span&gt;&lt;span class=&quot;disc&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h13m-5-5 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/summary&gt;
-  &lt;p class=&quot;preview&quot;&gt;ตัวอย่างแสดงตรงนี้ทันที ลองกดอีกครั้งเพื่อกลับสู่สถานะเดิม&lt;/p&gt;
+  &lt;summary class=&quot;trigger&quot;&gt;&lt;span class=&quot;open&quot;&gt;Show preview&lt;/span&gt;&lt;span class=&quot;close&quot;&gt;Hide preview&lt;/span&gt;&lt;span class=&quot;disc&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h13m-5-5 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/summary&gt;
+  &lt;p class=&quot;preview&quot;&gt;The preview opens right here. Select Hide preview to close it.&lt;/p&gt;
  &lt;/details&gt;
 &lt;/main&gt;
 &lt;script&gt;
-// ไม่ต้องใช้ JavaScript: details/summary จัดการการเปิด–ปิดและคีย์บอร์ดโดยเบราว์เซอร์
+// No JavaScript required. The browser handles disclosure state and keyboard input.
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
  &lt;p class=&quot;kicker&quot;&gt;BITTY / BUTTON STUDY&lt;/p&gt;
- &lt;h1&gt;เห็นก่อน ตัดสินใจทีหลัง&lt;/h1&gt;
+ &lt;h1&gt;See it before you decide&lt;/h1&gt;
  &lt;details&gt;
-  &lt;summary class=&quot;trigger&quot;&gt;&lt;span class=&quot;open&quot;&gt;เปิดตัวอย่าง&lt;/span&gt;&lt;span class=&quot;close&quot;&gt;ปิดตัวอย่าง&lt;/span&gt;&lt;span class=&quot;disc&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h13m-5-5 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/summary&gt;
-  &lt;p class=&quot;preview&quot;&gt;ตัวอย่างแสดงตรงนี้ทันที ลองกดอีกครั้งเพื่อกลับสู่สถานะเดิม&lt;/p&gt;
+  &lt;summary class=&quot;trigger&quot;&gt;&lt;span class=&quot;open&quot;&gt;Show preview&lt;/span&gt;&lt;span class=&quot;close&quot;&gt;Hide preview&lt;/span&gt;&lt;span class=&quot;disc&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M5 12h13m-5-5 5 5-5 5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/summary&gt;
+  &lt;p class=&quot;preview&quot;&gt;The preview opens right here. Select Hide preview to close it.&lt;/p&gt;
  &lt;/details&gt;
 &lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>:root{color-scheme:light;--paper:#edf2db;--ink:#192516;--button:#253c25;--accent:#dcfb87;--motion:210ms cubic-bezier(.2,.75,.25,1)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{width:min(100%,29rem);padding:1rem 1.25rem}
 .kicker{margin:0 0 .2rem;font-size:.72rem;font-weight:800;letter-spacing:.18em}
 h1{margin:0 0 .75rem;font-size:clamp(1.35rem,7vw,2rem);line-height:1.25}
@@ -572,55 +572,55 @@ details[open] .trigger .disc svg{transform:rotate(90deg)}
 .preview{max-width:28ch;margin:.75rem 0 0;padding-inline-start:.75rem;border-inline-start:2px solid var(--button);font-size:.9rem}
 details[open] .preview{animation:reveal var(--motion) both}
 @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.disc,.disc svg{transition:none}details[open] .preview{animation:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>// ไม่ต้องใช้ JavaScript: details/summary จัดการการเปิด–ปิดและคีย์บอร์ดโดยเบราว์เซอร์</code></pre></details>
+@media(prefers-reduced-motion:reduce){.disc,.disc svg{transition:none}details[open] .preview{animation:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>// No JavaScript required. The browser handles disclosure state and keyboard input.</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">
-  <div class="collection-head"><h2 id="group-navigation-title">เมนูและการนำทาง</h2><p>4 เดโม</p></div>
-  <ul class="jump" aria-label="เลือกเดโม"><li><a href="#sticky-nav">Sticky navigation</a></li><li><a href="#case-study-rail">Case study rail</a></li><li><a href="#archive-grid-list">Archive Grid / List</a></li><li><a href="#two-axis-filter">Two-axis Filter</a></li></ul>
+  <div class="collection-head"><h2 id="group-navigation-title">Navigation</h2><p>4 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#sticky-nav">Sticky navigation</a></li><li><a href="#case-study-rail">Case study rail</a></li><li><a href="#archive-grid-list">Archive Grid / List</a></li><li><a href="#two-axis-filter">Two-axis Filter</a></li></ul>
   <div class="grid"><article class="card" id="sticky-nav">
- <div class="intro"><p class="overline">02 / Navigation</p><h3>Sticky navigation</h3><p>เปิดเมนูแล้วกระโดดไปแต่ละส่วน โดยแถบเมนูไม่หาย</p></div>
- <iframe title="เดโม Sticky navigation" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sticky navigation&lt;/title&gt;
+ <div class="intro"><p class="overline">02 / Navigation</p><h3>Sticky navigation</h3><p>Open the menu and jump between sections without losing the navigation bar.</p></div>
+ <iframe title="Demo: Sticky navigation" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sticky navigation&lt;/title&gt;
 &lt;style&gt;
-body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 system-ui}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}
+body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;เมนูตัวอย่าง&quot;&gt;&lt;details&gt;&lt;summary&gt;เปิดเมนู&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;ส่วน A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;ส่วน B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
-&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;ส่วน A&lt;/h1&gt;&lt;p&gt;ลองเลื่อนกรอบ หรือใช้เมนูไปส่วน B&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;ส่วน B&lt;/h2&gt;&lt;p&gt;เมนูยังอยู่ข้างบน&lt;/p&gt;&lt;/section&gt;
+&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;Demo navigation&quot;&gt;&lt;details&gt;&lt;summary&gt;Open menu&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;Section A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;Section B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;Section A&lt;/h1&gt;&lt;p&gt;Scroll inside the frame or jump to Section B from the menu.&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;Section B&lt;/h2&gt;&lt;p&gt;The menu stays at the top.&lt;/p&gt;&lt;/section&gt;
 &lt;script&gt;
 const menu=document.querySelector(&#x27;details&#x27;), summary=menu.querySelector(&#x27;summary&#x27;);
 menu.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;menu.open){e.preventDefault();menu.open=false;summary.focus()}});
 menu.querySelectorAll(&#x27;a&#x27;).forEach(link=&gt;link.addEventListener(&#x27;click&#x27;,()=&gt;{menu.open=false;document.getElementById(link.hash.slice(1))?.focus({preventScroll:true})}));
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> หน้าเนื้อหายาวที่ต้องกลับมาที่เมนู<br><strong>เลี่ยงเมื่อ</strong> แถบกินพื้นที่มือถือมาก · <a href="https://www.awwwards.com/sites/garcy-studio">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/sticky-nav.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sticky navigation&lt;/title&gt;
+ <div class="notes"><strong>Use when</strong> Readers need to navigate back and forth on a long page.<br><strong>Avoid when</strong> A sticky bar takes up too much space on a small screen. · <a href="https://www.awwwards.com/sites/garcy-studio">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/sticky-nav.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Sticky navigation&lt;/title&gt;
 &lt;style&gt;
-body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 system-ui}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}
+body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;เมนูตัวอย่าง&quot;&gt;&lt;details&gt;&lt;summary&gt;เปิดเมนู&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;ส่วน A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;ส่วน B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
-&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;ส่วน A&lt;/h1&gt;&lt;p&gt;ลองเลื่อนกรอบ หรือใช้เมนูไปส่วน B&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;ส่วน B&lt;/h2&gt;&lt;p&gt;เมนูยังอยู่ข้างบน&lt;/p&gt;&lt;/section&gt;
+&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;Demo navigation&quot;&gt;&lt;details&gt;&lt;summary&gt;Open menu&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;Section A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;Section B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;Section A&lt;/h1&gt;&lt;p&gt;Scroll inside the frame or jump to Section B from the menu.&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;Section B&lt;/h2&gt;&lt;p&gt;The menu stays at the top.&lt;/p&gt;&lt;/section&gt;
 &lt;script&gt;
 const menu=document.querySelector(&#x27;details&#x27;), summary=menu.querySelector(&#x27;summary&#x27;);
 menu.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;menu.open){e.preventDefault();menu.open=false;summary.focus()}});
 menu.querySelectorAll(&#x27;a&#x27;).forEach(link=&gt;link.addEventListener(&#x27;click&#x27;,()=&gt;{menu.open=false;document.getElementById(link.hash.slice(1))?.focus({preventScroll:true})}));
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;เมนูตัวอย่าง&quot;&gt;&lt;details&gt;&lt;summary&gt;เปิดเมนู&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;ส่วน A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;ส่วน B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
-&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;ส่วน A&lt;/h1&gt;&lt;p&gt;ลองเลื่อนกรอบ หรือใช้เมนูไปส่วน B&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;ส่วน B&lt;/h2&gt;&lt;p&gt;เมนูยังอยู่ข้างบน&lt;/p&gt;&lt;/section&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 system-ui}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}</code></pre><pre data-code="js" hidden tabindex="0"><code>const menu=document.querySelector(&#x27;details&#x27;), summary=menu.querySelector(&#x27;summary&#x27;);
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;header&gt;&lt;strong&gt;FIELD / 02&lt;/strong&gt;&lt;nav aria-label=&quot;Demo navigation&quot;&gt;&lt;details&gt;&lt;summary&gt;Open menu&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#section-a&quot;&gt;Section A&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#section-b&quot;&gt;Section B&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/nav&gt;&lt;/header&gt;
+&lt;section id=&quot;section-a&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;Section A&lt;/h1&gt;&lt;p&gt;Scroll inside the frame or jump to Section B from the menu.&lt;/p&gt;&lt;/section&gt;&lt;section id=&quot;section-b&quot; tabindex=&quot;-1&quot;&gt;&lt;h2&gt;Section B&lt;/h2&gt;&lt;p&gt;The menu stays at the top.&lt;/p&gt;&lt;/section&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>body{margin:0;background:#f5e5ce;color:#2b1d0f;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;padding:.45rem .8rem;background:#3d2b18;color:white}nav{position:relative}summary,a{color:inherit}summary{align-content:center;min-height:44px;cursor:pointer}ul{position:absolute;right:0;width:10rem;margin:0;padding:.3rem;list-style:none;background:#3d2b18}a{display:flex;align-items:center;min-height:44px;padding:0 .7rem}section{min-height:200px;padding:1rem;scroll-margin-top:4rem;border-bottom:1px solid #977754}:focus-visible{outline:3px solid #a05b15;outline-offset:3px}summary:focus-visible,a:focus-visible{outline-color:#ffd693}</code></pre><pre data-code="js" hidden tabindex="0"><code>const menu=document.querySelector(&#x27;details&#x27;), summary=menu.querySelector(&#x27;summary&#x27;);
 menu.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;menu.open){e.preventDefault();menu.open=false;summary.focus()}});
 menu.querySelectorAll(&#x27;a&#x27;).forEach(link=&gt;link.addEventListener(&#x27;click&#x27;,()=&gt;{menu.open=false;document.getElementById(link.hash.slice(1))?.focus({preventScroll:true})}));</code></pre></details>
  </article>
 <article class="card" id="case-study-rail">
- <div class="intro"><p class="overline">04 / Navigation</p><h3>Case study rail</h3><p>สำรวจผลงานแนวนอนโดยไม่ดักการเลื่อนหน้า</p></div>
- <iframe title="เดโม Case study rail" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Case study rail&lt;/title&gt;
+ <div class="intro"><p class="overline">04 / Navigation</p><h3>Case study rail</h3><p>Browse projects horizontally without interrupting normal page scrolling.</p></div>
+ <iframe title="Demo: Case study rail" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Case study rail&lt;/title&gt;
 &lt;style&gt;
-*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 system-ui}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;h1&gt;เลือกผลงาน&lt;/h1&gt;&lt;p&gt;ปัดในแถบ หรือใช้ปุ่มก่อนหน้า / ถัดไป&lt;/p&gt;
-&lt;ul class=&quot;rail&quot; aria-label=&quot;รายการผลงาน&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
-&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;ผลงานก่อนหน้า&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;ผลงานถัดไป&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;เดโมไม่เปิดหน้าภายนอก&lt;/p&gt;
+&lt;h1&gt;Explore the projects&lt;/h1&gt;&lt;p&gt;Swipe the rail or use the Previous and Next buttons.&lt;/p&gt;
+&lt;ul class=&quot;rail&quot; aria-label=&quot;Project list&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;Previous project&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;Next project&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;This demo stays on the current page.&lt;/p&gt;
 &lt;script&gt;
 const rail=document.querySelector(&#x27;.rail&#x27;), items=[...rail.children], controls=document.querySelector(&#x27;.controls&#x27;), [prev,next]=controls.querySelectorAll(&#x27;button&#x27;), status=controls.querySelector(&#x27;[role=status]&#x27;);
 controls.hidden=false;
@@ -632,23 +632,23 @@ function step(dir){
  if((dir&lt;0?prev:next).getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
  const stride=items[1].offsetLeft-items[0].offsetLeft;
  rail.scrollBy({left:dir*stride,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;});
- status.textContent=dir&lt;0?&#x27;เลื่อนไปทางซ้าย&#x27;:&#x27;เลื่อนไปทางขวา&#x27;;
+ status.textContent=dir&lt;0?&#x27;Scrolled left&#x27;:&#x27;Scrolled right&#x27;;
 }
 prev.addEventListener(&#x27;click&#x27;,()=&gt;step(-1));next.addEventListener(&#x27;click&#x27;,()=&gt;step(1));
 rail.addEventListener(&#x27;scroll&#x27;,sync,{passive:true});window.addEventListener(&#x27;resize&#x27;,sync);
-for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;เลือก &#x27;+link.textContent;project.focus({preventScroll:true});});
+for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;Selected: &#x27;+link.textContent;project.focus({preventScroll:true});});
 sync();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> แสดงตัวเลือกเสริมที่เลื่อนดูได้ทั้งสัมผัสและปุ่ม<br><strong>เลี่ยงเมื่อ</strong> รายการสำคัญที่ต้องเห็นหรือเทียบพร้อมกัน · <a href="https://www.awwwards.com/sites/kiss-branding">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/case-study-rail.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Case study rail&lt;/title&gt;
+ <div class="notes"><strong>Use when</strong> Optional items can be browsed with a swipe or buttons.<br><strong>Avoid when</strong> People need to see or compare all items at once. · <a href="https://www.awwwards.com/sites/kiss-branding">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/case-study-rail.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Case study rail&lt;/title&gt;
 &lt;style&gt;
-*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 system-ui}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;h1&gt;เลือกผลงาน&lt;/h1&gt;&lt;p&gt;ปัดในแถบ หรือใช้ปุ่มก่อนหน้า / ถัดไป&lt;/p&gt;
-&lt;ul class=&quot;rail&quot; aria-label=&quot;รายการผลงาน&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
-&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;ผลงานก่อนหน้า&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;ผลงานถัดไป&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;เดโมไม่เปิดหน้าภายนอก&lt;/p&gt;
+&lt;h1&gt;Explore the projects&lt;/h1&gt;&lt;p&gt;Swipe the rail or use the Previous and Next buttons.&lt;/p&gt;
+&lt;ul class=&quot;rail&quot; aria-label=&quot;Project list&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;Previous project&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;Next project&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;This demo stays on the current page.&lt;/p&gt;
 &lt;script&gt;
 const rail=document.querySelector(&#x27;.rail&#x27;), items=[...rail.children], controls=document.querySelector(&#x27;.controls&#x27;), [prev,next]=controls.querySelectorAll(&#x27;button&#x27;), status=controls.querySelector(&#x27;[role=status]&#x27;);
 controls.hidden=false;
@@ -660,16 +660,16 @@ function step(dir){
  if((dir&lt;0?prev:next).getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
  const stride=items[1].offsetLeft-items[0].offsetLeft;
  rail.scrollBy({left:dir*stride,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;});
- status.textContent=dir&lt;0?&#x27;เลื่อนไปทางซ้าย&#x27;:&#x27;เลื่อนไปทางขวา&#x27;;
+ status.textContent=dir&lt;0?&#x27;Scrolled left&#x27;:&#x27;Scrolled right&#x27;;
 }
 prev.addEventListener(&#x27;click&#x27;,()=&gt;step(-1));next.addEventListener(&#x27;click&#x27;,()=&gt;step(1));
 rail.addEventListener(&#x27;scroll&#x27;,sync,{passive:true});window.addEventListener(&#x27;resize&#x27;,sync);
-for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;เลือก &#x27;+link.textContent;project.focus({preventScroll:true});});
+for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;Selected: &#x27;+link.textContent;project.focus({preventScroll:true});});
 sync();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;h1&gt;เลือกผลงาน&lt;/h1&gt;&lt;p&gt;ปัดในแถบ หรือใช้ปุ่มก่อนหน้า / ถัดไป&lt;/p&gt;
-&lt;ul class=&quot;rail&quot; aria-label=&quot;รายการผลงาน&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
-&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;ผลงานก่อนหน้า&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;ผลงานถัดไป&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;เดโมไม่เปิดหน้าภายนอก&lt;/p&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 system-ui}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</code></pre><pre data-code="js" hidden tabindex="0"><code>const rail=document.querySelector(&#x27;.rail&#x27;), items=[...rail.children], controls=document.querySelector(&#x27;.controls&#x27;), [prev,next]=controls.querySelectorAll(&#x27;button&#x27;), status=controls.querySelector(&#x27;[role=status]&#x27;);
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;h1&gt;Explore the projects&lt;/h1&gt;&lt;p&gt;Swipe the rail or use the Previous and Next buttons.&lt;/p&gt;
+&lt;ul class=&quot;rail&quot; aria-label=&quot;Project list&quot; tabindex=&quot;0&quot;&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;01 / Grid study&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;02 / Field notes&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#project&quot;&gt;03 / Colour atlas&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;div class=&quot;controls&quot; hidden&gt;&lt;button aria-label=&quot;Previous project&quot;&gt;←&lt;/button&gt;&lt;button aria-label=&quot;Next project&quot;&gt;→&lt;/button&gt;&lt;span class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p id=&quot;project&quot; tabindex=&quot;-1&quot;&gt;This demo stays on the current page.&lt;/p&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}body{margin:0;padding:1rem;background:#e8eee0;color:#233428;font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}h1,p{margin:.2rem 0}button{min-width:44px;min-height:44px;border:1px solid #355340;border-radius:.4rem;background:#fff;color:#223628;font:inherit;cursor:pointer}button[aria-disabled=true]{opacity:.65;cursor:default}button:focus-visible,.rail:focus-visible,a:focus-visible{outline:3px solid #22583b;outline-offset:2px}.rail{display:flex;gap:.6rem;list-style:none;margin:.65rem 0;padding:.3rem .3rem .6rem;overflow-x:auto;scroll-snap-type:x proximity}.rail li{flex:0 0 64%;scroll-snap-align:start;min-height:65px;background:#ccd9bf;border-radius:.6rem}.rail a{display:grid;align-content:center;min-height:78px;padding:.7rem;color:inherit}.controls{display:flex;align-items:center;gap:.4rem}.controls[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</code></pre><pre data-code="js" hidden tabindex="0"><code>const rail=document.querySelector(&#x27;.rail&#x27;), items=[...rail.children], controls=document.querySelector(&#x27;.controls&#x27;), [prev,next]=controls.querySelectorAll(&#x27;button&#x27;), status=controls.querySelector(&#x27;[role=status]&#x27;);
 controls.hidden=false;
 function sync(){
  prev.setAttribute(&#x27;aria-disabled&#x27;,rail.scrollLeft&lt;=2);
@@ -679,24 +679,24 @@ function step(dir){
  if((dir&lt;0?prev:next).getAttribute(&#x27;aria-disabled&#x27;)===&#x27;true&#x27;)return;
  const stride=items[1].offsetLeft-items[0].offsetLeft;
  rail.scrollBy({left:dir*stride,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;instant&#x27;:&#x27;smooth&#x27;});
- status.textContent=dir&lt;0?&#x27;เลื่อนไปทางซ้าย&#x27;:&#x27;เลื่อนไปทางขวา&#x27;;
+ status.textContent=dir&lt;0?&#x27;Scrolled left&#x27;:&#x27;Scrolled right&#x27;;
 }
 prev.addEventListener(&#x27;click&#x27;,()=&gt;step(-1));next.addEventListener(&#x27;click&#x27;,()=&gt;step(1));
 rail.addEventListener(&#x27;scroll&#x27;,sync,{passive:true});window.addEventListener(&#x27;resize&#x27;,sync);
-for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;เลือก &#x27;+link.textContent;project.focus({preventScroll:true});});
+for(const link of rail.querySelectorAll(&#x27;a&#x27;))link.addEventListener(&#x27;click&#x27;,e=&gt;{e.preventDefault();const project=document.getElementById(&#x27;project&#x27;);project.textContent=&#x27;Selected: &#x27;+link.textContent;project.focus({preventScroll:true});});
 sync();</code></pre></details>
  </article>
 <article class="card" id="archive-grid-list">
- <div class="intro"><p class="overline">06 / Navigation</p><h3>Archive Grid / List</h3><p>สลับจากดูภาพรวมเป็นไล่อ่านรายชื่อ โดยใช้ข้อมูลและลำดับเดิม</p></div>
- <iframe title="เดโม Archive Grid / List" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="intro"><p class="overline">06 / Navigation</p><h3>Archive Grid / List</h3><p>Switch between a visual overview and a scannable list without changing the items or their order.</p></div>
+ <iframe title="Demo: Archive Grid / List" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Archive Grid / List&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box}
-body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
 h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
 .eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
@@ -724,15 +724,15 @@ small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
 &lt;body&gt;
 &lt;main&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;FIELD ARCHIVE / 01–03&lt;/p&gt;
-&lt;h1&gt;สมุดภาพริมทาง&lt;/h1&gt;
+&lt;h1&gt;Roadside photo journal&lt;/h1&gt;
 &lt;fieldset&gt;
-&lt;legend&gt;รูปแบบการแสดง&lt;/legend&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;ภาพรวม&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;รายการ&lt;/label&gt;
-&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;บันทึกภาพสามชิ้น&quot;&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / แสงเช้า&lt;/small&gt;&lt;h2&gt;หน้าต่างตะวันออก&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / ทางเดิน&lt;/small&gt;&lt;h2&gt;วงน้ำในสวน&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / แสงเย็น&lt;/small&gt;&lt;h2&gt;มุมตึกอิฐ&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;legend&gt;Display mode&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;Grid&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;List&lt;/label&gt;
+&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;Three photo entries&quot;&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / Morning light&lt;/small&gt;&lt;h2&gt;East-facing window&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / Walkway&lt;/small&gt;&lt;h2&gt;Garden pool&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / Evening light&lt;/small&gt;&lt;h2&gt;Brick corner&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/fieldset&gt;
 &lt;p class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
@@ -742,22 +742,22 @@ small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
 const modes=document.querySelector(&#x27;fieldset&#x27;);
 const announcement=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
 modes.addEventListener(&#x27;change&#x27;,(event)=&gt;{
-  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;มุมมอง&#x27;+event.target.labels[0].textContent+&#x27; · 3 ชิ้น&#x27;;
+  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;View: &#x27;+event.target.labels[0].textContent+&#x27; · 3 entries&#x27;;
 });
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> คลังผลงานหรือแคตตาล็อกที่คนเลือกจากภาพและจากชื่อได้<br><strong>เลี่ยงเมื่อ</strong> ข้อมูลที่ต้องเทียบหลายคอลัมน์พร้อมกัน ควรใช้ตารางแทน · <a href="https://www.awwwards.com/sites/197-historias-ilustradas">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/archive-grid-list.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="notes"><strong>Use when</strong> People browse a collection by image or by name.<br><strong>Avoid when</strong> Readers need to compare several fields. Use a table instead. · <a href="https://www.awwwards.com/sites/197-historias-ilustradas">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/archive-grid-list.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Archive Grid / List&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box}
-body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
 h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
 .eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
@@ -785,15 +785,15 @@ small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
 &lt;body&gt;
 &lt;main&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;FIELD ARCHIVE / 01–03&lt;/p&gt;
-&lt;h1&gt;สมุดภาพริมทาง&lt;/h1&gt;
+&lt;h1&gt;Roadside photo journal&lt;/h1&gt;
 &lt;fieldset&gt;
-&lt;legend&gt;รูปแบบการแสดง&lt;/legend&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;ภาพรวม&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;รายการ&lt;/label&gt;
-&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;บันทึกภาพสามชิ้น&quot;&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / แสงเช้า&lt;/small&gt;&lt;h2&gt;หน้าต่างตะวันออก&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / ทางเดิน&lt;/small&gt;&lt;h2&gt;วงน้ำในสวน&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / แสงเย็น&lt;/small&gt;&lt;h2&gt;มุมตึกอิฐ&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;legend&gt;Display mode&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;Grid&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;List&lt;/label&gt;
+&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;Three photo entries&quot;&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / Morning light&lt;/small&gt;&lt;h2&gt;East-facing window&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / Walkway&lt;/small&gt;&lt;h2&gt;Garden pool&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / Evening light&lt;/small&gt;&lt;h2&gt;Brick corner&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/fieldset&gt;
 &lt;p class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
@@ -803,27 +803,27 @@ small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
 const modes=document.querySelector(&#x27;fieldset&#x27;);
 const announcement=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
 modes.addEventListener(&#x27;change&#x27;,(event)=&gt;{
-  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;มุมมอง&#x27;+event.target.labels[0].textContent+&#x27; · 3 ชิ้น&#x27;;
+  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;View: &#x27;+event.target.labels[0].textContent+&#x27; · 3 entries&#x27;;
 });
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;FIELD ARCHIVE / 01–03&lt;/p&gt;
-&lt;h1&gt;สมุดภาพริมทาง&lt;/h1&gt;
+&lt;h1&gt;Roadside photo journal&lt;/h1&gt;
 &lt;fieldset&gt;
-&lt;legend&gt;รูปแบบการแสดง&lt;/legend&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;ภาพรวม&lt;/label&gt;
-&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;รายการ&lt;/label&gt;
-&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;บันทึกภาพสามชิ้น&quot;&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / แสงเช้า&lt;/small&gt;&lt;h2&gt;หน้าต่างตะวันออก&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / ทางเดิน&lt;/small&gt;&lt;h2&gt;วงน้ำในสวน&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
-&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / แสงเย็น&lt;/small&gt;&lt;h2&gt;มุมตึกอิฐ&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;legend&gt;Display mode&lt;/legend&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;grid&quot; checked&gt;&lt;label for=&quot;grid&quot;&gt;Grid&lt;/label&gt;
+&lt;input type=&quot;radio&quot; name=&quot;layout&quot; id=&quot;list&quot;&gt;&lt;label for=&quot;list&quot;&gt;List&lt;/label&gt;
+&lt;ul class=&quot;archive&quot; role=&quot;list&quot; aria-label=&quot;Three photo entries&quot;&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#483878;--curve:50% 50% 0 0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;01 / Morning light&lt;/small&gt;&lt;h2&gt;East-facing window&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#195b54;--curve:50%&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;02 / Walkway&lt;/small&gt;&lt;h2&gt;Garden pool&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
+&lt;li&gt;&lt;article&gt;&lt;div class=&quot;art&quot; style=&quot;--ink:#8b3c2a;--curve:1px&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;div class=&quot;info&quot;&gt;&lt;small&gt;03 / Evening light&lt;/small&gt;&lt;h2&gt;Brick corner&lt;/h2&gt;&lt;/div&gt;&lt;/article&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/fieldset&gt;
 &lt;p class=&quot;sr&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}
-body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
 h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
 .eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
@@ -849,20 +849,20 @@ small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
 const modes=document.querySelector(&#x27;fieldset&#x27;);
 const announcement=document.querySelector(&#x27;[role=&quot;status&quot;]&#x27;);
 modes.addEventListener(&#x27;change&#x27;,(event)=&gt;{
-  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;มุมมอง&#x27;+event.target.labels[0].textContent+&#x27; · 3 ชิ้น&#x27;;
+  if(event.target.name===&#x27;layout&#x27;) announcement.textContent=&#x27;View: &#x27;+event.target.labels[0].textContent+&#x27; · 3 entries&#x27;;
 });</code></pre></details>
  </article>
 <article class="card" id="two-axis-filter">
- <div class="intro"><p class="overline">08 / Navigation</p><h3>Two-axis Filter</h3><p>กรองผลงานด้วยสองเงื่อนไข เห็นจำนวนผลและล้างได้ในครั้งเดียว</p></div>
- <iframe title="เดโม Two-axis Filter" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="intro"><p class="overline">08 / Navigation</p><h3>Two-axis Filter</h3><p>Combine two filters to narrow the results, then clear both in one step.</p></div>
+ <iframe title="Demo: Two-axis Filter" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Two-axis Filter&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
 .eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
 h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
@@ -884,22 +884,22 @@ li b,li span{display:block} li span{color:#55473d;font-size:.82rem}
 &lt;/head&gt;
 &lt;body&gt;
 &lt;main&gt;
-&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;คลังไอเดียเมือง&lt;/h1&gt;&lt;p&gt;เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์&lt;/p&gt;&lt;/header&gt;
+&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;Ideas for the city&lt;/h1&gt;&lt;p&gt;Filter by topic and format to find a project.&lt;/p&gt;&lt;/header&gt;
 &lt;div class=&quot;filters&quot; id=&quot;filters&quot; hidden&gt;
-&lt;label&gt;หัวข้อ&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกหัวข้อ&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;ธรรมชาติ&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;ชุมชน&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;วัฒนธรรม&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;label&gt;รูปแบบ&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกรูปแบบ&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;แผนที่&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;โปสเตอร์&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;เวิร์กช็อป&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;ล้างตัวกรอง&lt;/button&gt;
+&lt;label&gt;Topic&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;All topics&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;Nature&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;Community&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;Culture&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Format&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;All formats&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;Map&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;Poster&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;Workshop&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;Clear filters&lt;/button&gt;
 &lt;/div&gt;
 &lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;ul id=&quot;projects&quot;&gt;
-&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;เส้นทางใต้ร่มไม้&lt;/b&gt;&lt;span&gt;ธรรมชาติ · แผนที่&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;โต๊ะซ่อมของวันเสาร์&lt;/b&gt;&lt;span&gt;ชุมชน · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;เสียงจากโรงหนังเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;ฤดูดอกไม้ริมคลอง&lt;/b&gt;&lt;span&gt;ธรรมชาติ · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;แผนที่ตลาดเดินเท้า&lt;/b&gt;&lt;span&gt;ชุมชน · แผนที่&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;พิมพ์ลายจากตัวอักษรเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;Shaded walking trail&lt;/b&gt;&lt;span&gt;Nature · Map&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;Saturday repair table&lt;/b&gt;&lt;span&gt;Community · Workshop&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;Sounds from the old cinema&lt;/b&gt;&lt;span&gt;Culture · Poster&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;Canal-side blooms&lt;/b&gt;&lt;span&gt;Nature · Poster&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;Walkable market map&lt;/b&gt;&lt;span&gt;Community · Map&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;Printing with vintage type&lt;/b&gt;&lt;span&gt;Culture · Workshop&lt;/span&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p id=&quot;empty&quot; hidden&gt;ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง&lt;/p&gt;
+&lt;p id=&quot;empty&quot; hidden&gt;No projects match both filters. Try changing or clearing them.&lt;/p&gt;
 &lt;/main&gt;
 &lt;script&gt;
 const topic = document.querySelector(&#x27;#topic&#x27;);
@@ -917,7 +917,7 @@ function render() {
     if (match) visible++;
   }
   empty.hidden = visible !== 0;
-  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+  result.textContent = `Showing ${visible} of ${entries.length} projects`;
 }
 topic.addEventListener(&#x27;change&#x27;, render);
 format.addEventListener(&#x27;change&#x27;, render);
@@ -933,16 +933,16 @@ render();
 &lt;/body&gt;
 &lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> คลังงานที่ค้นได้จากคนละมิติ เช่น หัวข้อและรูปแบบ<br><strong>เลี่ยงเมื่อ</strong> รายการสั้นที่อ่านทั้งหมดเร็วกว่าเลือกตัวกรอง · <a href="https://www.awwwards.com/sites/fine-acts">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/two-axis-filter.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="notes"><strong>Use when</strong> A collection has more than one meaningful way to find an item.<br><strong>Avoid when</strong> The list is short enough to scan without filters. · <a href="https://www.awwwards.com/sites/fine-acts">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/two-axis-filter.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Two-axis Filter&lt;/title&gt;
 &lt;style&gt;
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
 .eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
 h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
@@ -964,22 +964,22 @@ li b,li span{display:block} li span{color:#55473d;font-size:.82rem}
 &lt;/head&gt;
 &lt;body&gt;
 &lt;main&gt;
-&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;คลังไอเดียเมือง&lt;/h1&gt;&lt;p&gt;เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์&lt;/p&gt;&lt;/header&gt;
+&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;Ideas for the city&lt;/h1&gt;&lt;p&gt;Filter by topic and format to find a project.&lt;/p&gt;&lt;/header&gt;
 &lt;div class=&quot;filters&quot; id=&quot;filters&quot; hidden&gt;
-&lt;label&gt;หัวข้อ&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกหัวข้อ&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;ธรรมชาติ&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;ชุมชน&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;วัฒนธรรม&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;label&gt;รูปแบบ&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกรูปแบบ&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;แผนที่&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;โปสเตอร์&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;เวิร์กช็อป&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;ล้างตัวกรอง&lt;/button&gt;
+&lt;label&gt;Topic&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;All topics&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;Nature&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;Community&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;Culture&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Format&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;All formats&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;Map&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;Poster&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;Workshop&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;Clear filters&lt;/button&gt;
 &lt;/div&gt;
 &lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;ul id=&quot;projects&quot;&gt;
-&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;เส้นทางใต้ร่มไม้&lt;/b&gt;&lt;span&gt;ธรรมชาติ · แผนที่&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;โต๊ะซ่อมของวันเสาร์&lt;/b&gt;&lt;span&gt;ชุมชน · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;เสียงจากโรงหนังเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;ฤดูดอกไม้ริมคลอง&lt;/b&gt;&lt;span&gt;ธรรมชาติ · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;แผนที่ตลาดเดินเท้า&lt;/b&gt;&lt;span&gt;ชุมชน · แผนที่&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;พิมพ์ลายจากตัวอักษรเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;Shaded walking trail&lt;/b&gt;&lt;span&gt;Nature · Map&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;Saturday repair table&lt;/b&gt;&lt;span&gt;Community · Workshop&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;Sounds from the old cinema&lt;/b&gt;&lt;span&gt;Culture · Poster&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;Canal-side blooms&lt;/b&gt;&lt;span&gt;Nature · Poster&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;Walkable market map&lt;/b&gt;&lt;span&gt;Community · Map&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;Printing with vintage type&lt;/b&gt;&lt;span&gt;Culture · Workshop&lt;/span&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p id=&quot;empty&quot; hidden&gt;ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง&lt;/p&gt;
+&lt;p id=&quot;empty&quot; hidden&gt;No projects match both filters. Try changing or clearing them.&lt;/p&gt;
 &lt;/main&gt;
 &lt;script&gt;
 const topic = document.querySelector(&#x27;#topic&#x27;);
@@ -997,7 +997,7 @@ function render() {
     if (match) visible++;
   }
   empty.hidden = visible !== 0;
-  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+  result.textContent = `Showing ${visible} of ${entries.length} projects`;
 }
 topic.addEventListener(&#x27;change&#x27;, render);
 format.addEventListener(&#x27;change&#x27;, render);
@@ -1013,24 +1013,24 @@ render();
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
-&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;คลังไอเดียเมือง&lt;/h1&gt;&lt;p&gt;เลือกหัวข้อและรูปแบบร่วมกันเพื่อหางานที่ตรงโจทย์&lt;/p&gt;&lt;/header&gt;
+&lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;FIELD NOTES / 01&lt;/p&gt;&lt;h1&gt;Ideas for the city&lt;/h1&gt;&lt;p&gt;Filter by topic and format to find a project.&lt;/p&gt;&lt;/header&gt;
 &lt;div class=&quot;filters&quot; id=&quot;filters&quot; hidden&gt;
-&lt;label&gt;หัวข้อ&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกหัวข้อ&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;ธรรมชาติ&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;ชุมชน&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;วัฒนธรรม&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;label&gt;รูปแบบ&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุกรูปแบบ&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;แผนที่&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;โปสเตอร์&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;เวิร์กช็อป&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;ล้างตัวกรอง&lt;/button&gt;
+&lt;label&gt;Topic&lt;select id=&quot;topic&quot;&gt;&lt;option value=&quot;&quot;&gt;All topics&lt;/option&gt;&lt;option value=&quot;nature&quot;&gt;Nature&lt;/option&gt;&lt;option value=&quot;community&quot;&gt;Community&lt;/option&gt;&lt;option value=&quot;culture&quot;&gt;Culture&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;Format&lt;select id=&quot;format&quot;&gt;&lt;option value=&quot;&quot;&gt;All formats&lt;/option&gt;&lt;option value=&quot;map&quot;&gt;Map&lt;/option&gt;&lt;option value=&quot;poster&quot;&gt;Poster&lt;/option&gt;&lt;option value=&quot;workshop&quot;&gt;Workshop&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;button id=&quot;reset&quot; type=&quot;button&quot;&gt;Clear filters&lt;/button&gt;
 &lt;/div&gt;
 &lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
 &lt;ul id=&quot;projects&quot;&gt;
-&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;เส้นทางใต้ร่มไม้&lt;/b&gt;&lt;span&gt;ธรรมชาติ · แผนที่&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;โต๊ะซ่อมของวันเสาร์&lt;/b&gt;&lt;span&gt;ชุมชน · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;เสียงจากโรงหนังเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;ฤดูดอกไม้ริมคลอง&lt;/b&gt;&lt;span&gt;ธรรมชาติ · โปสเตอร์&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;แผนที่ตลาดเดินเท้า&lt;/b&gt;&lt;span&gt;ชุมชน · แผนที่&lt;/span&gt;&lt;/li&gt;
-&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;พิมพ์ลายจากตัวอักษรเก่า&lt;/b&gt;&lt;span&gt;วัฒนธรรม · เวิร์กช็อป&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;Shaded walking trail&lt;/b&gt;&lt;span&gt;Nature · Map&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;Saturday repair table&lt;/b&gt;&lt;span&gt;Community · Workshop&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;Sounds from the old cinema&lt;/b&gt;&lt;span&gt;Culture · Poster&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;nature&quot; data-format=&quot;poster&quot;&gt;&lt;b&gt;Canal-side blooms&lt;/b&gt;&lt;span&gt;Nature · Poster&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;community&quot; data-format=&quot;map&quot;&gt;&lt;b&gt;Walkable market map&lt;/b&gt;&lt;span&gt;Community · Map&lt;/span&gt;&lt;/li&gt;
+&lt;li data-topic=&quot;culture&quot; data-format=&quot;workshop&quot;&gt;&lt;b&gt;Printing with vintage type&lt;/b&gt;&lt;span&gt;Culture · Workshop&lt;/span&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p id=&quot;empty&quot; hidden&gt;ไม่พบงานที่ตรงทั้งสองเงื่อนไข ลองเปลี่ยนหรือล้างตัวกรอง&lt;/p&gt;
+&lt;p id=&quot;empty&quot; hidden&gt;No projects match both filters. Try changing or clearing them.&lt;/p&gt;
 &lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:#f5f0e8;color:#29221e;font:16px/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:850px;margin:auto;padding:clamp(16px,4vw,34px)}
 .eyebrow{margin:0;color:#754729;font-size:.78rem;font-weight:750;letter-spacing:.14em}
 h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.045em;margin:.25em 0}
@@ -1062,7 +1062,7 @@ function render() {
     if (match) visible++;
   }
   empty.hidden = visible !== 0;
-  result.textContent = `พบ ${visible} จาก ${entries.length} งาน`;
+  result.textContent = `Showing ${visible} of ${entries.length} projects`;
 }
 topic.addEventListener(&#x27;change&#x27;, render);
 format.addEventListener(&#x27;change&#x27;, render);
@@ -1077,17 +1077,17 @@ render();</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-animation" aria-labelledby="group-animation-title">
-  <div class="collection-head"><h2 id="group-animation-title">แอนิเมชัน</h2><p>2 เดโม</p></div>
-  <ul class="jump" aria-label="เลือกเดโม"><li><a href="#scroll-reveal">Scroll reveal</a></li><li><a href="#case-palette-reveal">Case Palette Reveal</a></li></ul>
+  <div class="collection-head"><h2 id="group-animation-title">Animation</h2><p>2 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#scroll-reveal">Scroll reveal</a></li><li><a href="#case-palette-reveal">Case Palette Reveal</a></li></ul>
   <div class="grid"><article class="card" id="scroll-reveal">
- <div class="intro"><p class="overline">01 / Animation</p><h3>Scroll reveal</h3><p>เลื่อนในกรอบเพื่อให้ภาพโผล่มา แต่หัวข้ออ่านได้ทันที</p></div>
- <iframe title="เดโม Scroll reveal" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Scroll reveal&lt;/title&gt;
+ <div class="intro"><p class="overline">01 / Animation</p><h3>Scroll reveal</h3><p>Scroll inside the frame to reveal the illustration. The heading is readable from the start.</p></div>
+ <iframe title="Demo: Scroll reveal" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Scroll reveal&lt;/title&gt;
 &lt;style&gt;
-*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 system-ui}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}
+*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;เลื่อนในกรอบนี้เพื่อดูภาพด้านล่าง&lt;/p&gt;&lt;/main&gt;
-&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;ภาพประกอบขยับครั้งเดียว&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;Scroll inside the frame to reveal the illustration.&lt;/p&gt;&lt;/main&gt;
+&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The illustration animates once.&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;script&gt;
 if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) {
  const observer = new IntersectionObserver((entries, io) =&gt; {
@@ -1099,14 +1099,14 @@ if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(pre
 }
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> เน้นภาพหรือรายละเอียดประกอบ<br><strong>เลี่ยงเมื่อ</strong> เป็นข้อมูลที่ผู้ใช้ต้องเห็นทันที · <a href="https://www.awwwards.com/sites/premotio">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/scroll-reveal.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;th&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Scroll reveal&lt;/title&gt;
+ <div class="notes"><strong>Use when</strong> You want to draw attention to supporting imagery or details.<br><strong>Avoid when</strong> People need the content immediately. · <a href="https://www.awwwards.com/sites/premotio">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/scroll-reveal.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Scroll reveal&lt;/title&gt;
 &lt;style&gt;
-*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 system-ui}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}
+*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}
 &lt;/style&gt;
 &lt;body&gt;
-&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;เลื่อนในกรอบนี้เพื่อดูภาพด้านล่าง&lt;/p&gt;&lt;/main&gt;
-&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;ภาพประกอบขยับครั้งเดียว&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;Scroll inside the frame to reveal the illustration.&lt;/p&gt;&lt;/main&gt;
+&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The illustration animates once.&lt;/figcaption&gt;&lt;/figure&gt;
 &lt;script&gt;
 if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) {
  const observer = new IntersectionObserver((entries, io) =&gt; {
@@ -1117,8 +1117,8 @@ if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(pre
  document.querySelectorAll(&#x27;[data-reveal]&#x27;).forEach(node =&gt; observer.observe(node));
 }
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;เลื่อนในกรอบนี้เพื่อดูภาพด้านล่าง&lt;/p&gt;&lt;/main&gt;
-&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;ภาพประกอบขยับครั้งเดียว&lt;/figcaption&gt;&lt;/figure&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 system-ui}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}</code></pre><pre data-code="js" hidden tabindex="0"><code>if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) {
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;&lt;p&gt;01 / MOTION&lt;/p&gt;&lt;h1&gt;Scroll down ↓&lt;/h1&gt;&lt;p&gt;Scroll inside the frame to reveal the illustration.&lt;/p&gt;&lt;/main&gt;
+&lt;figure&gt;&lt;div data-reveal aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;The illustration animates once.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}body{margin:0;background:#ddefcb;color:#172619;font:1rem/1.5 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}main{min-height:105vh;padding:1rem;display:grid;align-content:center}p{margin:.3rem 0}h1{margin:0;line-height:1;font-size:clamp(2.2rem,11vw,4rem)}figure{margin:0;padding:1rem}figure div{height:10rem;border-radius:1rem;background:radial-gradient(circle at 20% 25%,#ebfc8e 0 11%,transparent 12%),repeating-linear-gradient(155deg,#335744 0 14px,#507657 15px 27px)}@media(prefers-reduced-motion:no-preference){.reveal{animation:enter .55s cubic-bezier(.16,1,.3,1) both}@keyframes enter{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:none}}}</code></pre><pre data-code="js" hidden tabindex="0"><code>if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) {
  const observer = new IntersectionObserver((entries, io) =&gt; {
   for (const entry of entries) if (entry.isIntersecting) {
    entry.target.classList.add(&#x27;reveal&#x27;); io.unobserve(entry.target);
@@ -1128,9 +1128,9 @@ if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(pre
 }</code></pre></details>
  </article>
 <article class="card" id="case-palette-reveal">
- <div class="intro"><p class="overline">09 / Animation</p><h3>Case Palette Reveal</h3><p>สลับบุคลิกด้วยชุดสีเฉพาะโปรเจกต์ โดยคงตำแหน่งตัวควบคุมและโครงเดิม</p></div>
- <iframe title="เดโม Case Palette Reveal" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="intro"><p class="overline">09 / Animation</p><h3>Case Palette Reveal</h3><p>Give each project its own palette while keeping the layout and controls in place.</p></div>
+ <iframe title="Demo: Case Palette Reveal" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -1138,7 +1138,7 @@ if (&#x27;IntersectionObserver&#x27; in window &amp;&amp; !matchMedia(&#x27;(pre
 &lt;style&gt;
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 system-ui,sans-serif}
+body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:730px;margin:auto;padding:12px clamp(12px,4vw,24px)}
 h1{font-size:1rem;margin:0 0 6px}
 fieldset{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0;margin:0 0 10px;padding:0;border:0}
@@ -1167,28 +1167,28 @@ input{accent-color:#6b36a0;margin:0}
 &lt;/head&gt;
 &lt;body&gt;
 &lt;main&gt;
-&lt;h1&gt;สมุดสีของสามโปรเจกต์&lt;/h1&gt;
+&lt;h1&gt;Three projects, three palettes&lt;/h1&gt;
 &lt;fieldset id=&quot;switcher&quot; hidden&gt;
-&lt;legend&gt;เลือกโปรเจกต์&lt;/legend&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; ป่าชุ่มน้ำ&lt;/label&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; โรงพิมพ์&lt;/label&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; วงโคจร&lt;/label&gt;
+&lt;legend&gt;Choose a project&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; Wetland&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; Print shop&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; Orbit&lt;/label&gt;
 &lt;/fieldset&gt;
 &lt;div id=&quot;cases&quot;&gt;
 &lt;section class=&quot;case&quot; id=&quot;marsh&quot; aria-labelledby=&quot;marsh-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;marsh-title&quot;&gt;ทางเดินเหนือผิวน้ำ&lt;/h2&gt;
-&lt;p&gt;เขียวใบไม้กับพื้นสีอ่อน ชวนหยุดดูรายละเอียดริมทาง&lt;/p&gt;
+&lt;h2 id=&quot;marsh-title&quot;&gt;A path above the water&lt;/h2&gt;
+&lt;p&gt;Leaf green on a pale background invites a closer look.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section class=&quot;case&quot; id=&quot;press&quot; aria-labelledby=&quot;press-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;press-title&quot;&gt;หมึกสีดิน&lt;/h2&gt;
-&lt;p&gt;แดงอิฐกับโทนกระดาษ ให้ความรู้สึกเหมือนงานพิมพ์มือ&lt;/p&gt;
+&lt;h2 id=&quot;press-title&quot;&gt;Clay-colored ink&lt;/h2&gt;
+&lt;p&gt;Brick red and warm paper tones evoke a hand-printed edition.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section class=&quot;case&quot; id=&quot;orbit&quot; aria-labelledby=&quot;orbit-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;orbit-title&quot;&gt;สัญญาณจากวงโคจร&lt;/h2&gt;
-&lt;p&gt;ม่วงเข้มบนพื้นลาเวนเดอร์ สื่อบรรยากาศของนิทรรศการแสง&lt;/p&gt;
+&lt;h2 id=&quot;orbit-title&quot;&gt;Signals from orbit&lt;/h2&gt;
+&lt;p&gt;Deep violet on lavender sets the mood for a light installation.&lt;/p&gt;
 &lt;/section&gt;
 &lt;/div&gt;
 &lt;/main&gt;
@@ -1210,9 +1210,9 @@ controls.hidden = false;
 &lt;/body&gt;
 &lt;/html&gt;
 " loading="lazy" style="--frame-height:255px"></iframe>
- <div class="notes"><strong>ใช้เมื่อ</strong> พอร์ตหรือแคตตาล็อกที่แต่ละผลงานมีสีประจำตัวและยังใช้โครงหน้าเดียวกัน<br><strong>เลี่ยงเมื่อ</strong> สีมีความหมายตายตัว เช่น สถานะผิดพลาด หรือจำเป็นต้องอ่านหลายรายการพร้อมกัน · <a href="https://www.awwwards.com/sites/https-moisez-com">เว็บอ้างอิง</a></div>
- <details class="source"><summary>ดูโค้ด</summary><div class="source-tools"><label>ภาษา <select><option value="full">HTML ครบชุด</option><option value="html">HTML เฉพาะส่วน</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>คัดลอก</button><a href="examples/case-palette-reveal.html" download>ดาวน์โหลด HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
-&lt;html lang=&quot;th&quot;&gt;
+ <div class="notes"><strong>Use when</strong> Projects in a portfolio or catalog have distinct identities.<br><strong>Avoid when</strong> Colors already carry fixed meanings, or readers need to see multiple projects at once. · <a href="https://www.awwwards.com/sites/https-moisez-com">Reference</a></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/case-palette-reveal.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -1220,7 +1220,7 @@ controls.hidden = false;
 &lt;style&gt;
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 system-ui,sans-serif}
+body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:730px;margin:auto;padding:12px clamp(12px,4vw,24px)}
 h1{font-size:1rem;margin:0 0 6px}
 fieldset{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0;margin:0 0 10px;padding:0;border:0}
@@ -1249,28 +1249,28 @@ input{accent-color:#6b36a0;margin:0}
 &lt;/head&gt;
 &lt;body&gt;
 &lt;main&gt;
-&lt;h1&gt;สมุดสีของสามโปรเจกต์&lt;/h1&gt;
+&lt;h1&gt;Three projects, three palettes&lt;/h1&gt;
 &lt;fieldset id=&quot;switcher&quot; hidden&gt;
-&lt;legend&gt;เลือกโปรเจกต์&lt;/legend&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; ป่าชุ่มน้ำ&lt;/label&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; โรงพิมพ์&lt;/label&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; วงโคจร&lt;/label&gt;
+&lt;legend&gt;Choose a project&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; Wetland&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; Print shop&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; Orbit&lt;/label&gt;
 &lt;/fieldset&gt;
 &lt;div id=&quot;cases&quot;&gt;
 &lt;section class=&quot;case&quot; id=&quot;marsh&quot; aria-labelledby=&quot;marsh-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;marsh-title&quot;&gt;ทางเดินเหนือผิวน้ำ&lt;/h2&gt;
-&lt;p&gt;เขียวใบไม้กับพื้นสีอ่อน ชวนหยุดดูรายละเอียดริมทาง&lt;/p&gt;
+&lt;h2 id=&quot;marsh-title&quot;&gt;A path above the water&lt;/h2&gt;
+&lt;p&gt;Leaf green on a pale background invites a closer look.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section class=&quot;case&quot; id=&quot;press&quot; aria-labelledby=&quot;press-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;press-title&quot;&gt;หมึกสีดิน&lt;/h2&gt;
-&lt;p&gt;แดงอิฐกับโทนกระดาษ ให้ความรู้สึกเหมือนงานพิมพ์มือ&lt;/p&gt;
+&lt;h2 id=&quot;press-title&quot;&gt;Clay-colored ink&lt;/h2&gt;
+&lt;p&gt;Brick red and warm paper tones evoke a hand-printed edition.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section class=&quot;case&quot; id=&quot;orbit&quot; aria-labelledby=&quot;orbit-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;orbit-title&quot;&gt;สัญญาณจากวงโคจร&lt;/h2&gt;
-&lt;p&gt;ม่วงเข้มบนพื้นลาเวนเดอร์ สื่อบรรยากาศของนิทรรศการแสง&lt;/p&gt;
+&lt;h2 id=&quot;orbit-title&quot;&gt;Signals from orbit&lt;/h2&gt;
+&lt;p&gt;Deep violet on lavender sets the mood for a light installation.&lt;/p&gt;
 &lt;/section&gt;
 &lt;/div&gt;
 &lt;/main&gt;
@@ -1292,33 +1292,33 @@ controls.hidden = false;
 &lt;/body&gt;
 &lt;/html&gt;
 </code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
-&lt;h1&gt;สมุดสีของสามโปรเจกต์&lt;/h1&gt;
+&lt;h1&gt;Three projects, three palettes&lt;/h1&gt;
 &lt;fieldset id=&quot;switcher&quot; hidden&gt;
-&lt;legend&gt;เลือกโปรเจกต์&lt;/legend&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; ป่าชุ่มน้ำ&lt;/label&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; โรงพิมพ์&lt;/label&gt;
-&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; วงโคจร&lt;/label&gt;
+&lt;legend&gt;Choose a project&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;marsh&quot; checked&gt; Wetland&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;press&quot;&gt; Print shop&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;case&quot; value=&quot;orbit&quot;&gt; Orbit&lt;/label&gt;
 &lt;/fieldset&gt;
 &lt;div id=&quot;cases&quot;&gt;
 &lt;section class=&quot;case&quot; id=&quot;marsh&quot; aria-labelledby=&quot;marsh-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;marsh-title&quot;&gt;ทางเดินเหนือผิวน้ำ&lt;/h2&gt;
-&lt;p&gt;เขียวใบไม้กับพื้นสีอ่อน ชวนหยุดดูรายละเอียดริมทาง&lt;/p&gt;
+&lt;h2 id=&quot;marsh-title&quot;&gt;A path above the water&lt;/h2&gt;
+&lt;p&gt;Leaf green on a pale background invites a closer look.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section class=&quot;case&quot; id=&quot;press&quot; aria-labelledby=&quot;press-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;press-title&quot;&gt;หมึกสีดิน&lt;/h2&gt;
-&lt;p&gt;แดงอิฐกับโทนกระดาษ ให้ความรู้สึกเหมือนงานพิมพ์มือ&lt;/p&gt;
+&lt;h2 id=&quot;press-title&quot;&gt;Clay-colored ink&lt;/h2&gt;
+&lt;p&gt;Brick red and warm paper tones evoke a hand-printed edition.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section class=&quot;case&quot; id=&quot;orbit&quot; aria-labelledby=&quot;orbit-title&quot;&gt;
 &lt;div class=&quot;stripes&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;h2 id=&quot;orbit-title&quot;&gt;สัญญาณจากวงโคจร&lt;/h2&gt;
-&lt;p&gt;ม่วงเข้มบนพื้นลาเวนเดอร์ สื่อบรรยากาศของนิทรรศการแสง&lt;/p&gt;
+&lt;h2 id=&quot;orbit-title&quot;&gt;Signals from orbit&lt;/h2&gt;
+&lt;p&gt;Deep violet on lavender sets the mood for a light installation.&lt;/p&gt;
 &lt;/section&gt;
 &lt;/div&gt;
 &lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>*{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 system-ui,sans-serif}
+body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
 main{max-width:730px;margin:auto;padding:12px clamp(12px,4vw,24px)}
 h1{font-size:1rem;margin:0 0 6px}
 fieldset{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0;margin:0 0 10px;padding:0;border:0}
@@ -1356,7 +1356,7 @@ controls.addEventListener(&#x27;change&#x27;, (event) =&gt; {
 });
 controls.hidden = false;</code></pre></details>
  </article></div>
- </section></main><footer>ถอดหลักจากงานอ้างอิง แล้วเขียนใหม่เป็นเดโมที่นำไปใช้ซ้ำได้</footer>
+ </section></main><footer>Studied from real websites. Rebuilt from scratch for reuse.</footer>
 <script>
 for(const box of document.querySelectorAll('.source')){
  const select=box.querySelector('select'), button=box.querySelector('button'), feedback=box.querySelector('.feedback');
@@ -1364,11 +1364,11 @@ for(const box of document.querySelectorAll('.source')){
  select.addEventListener('change',()=>{ for(const block of box.querySelectorAll('pre'))block.hidden=block.dataset.code!==select.value;feedback.textContent=''; });
  button.addEventListener('click',async()=>{
   const block=selected();
-  try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(block.textContent);feedback.textContent='คัดลอกแล้ว';}
+  try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(block.textContent);feedback.textContent='Copied to clipboard.';}
   catch{const range=document.createRange();range.selectNodeContents(block);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
    let copied=false;try{copied=document.execCommand('copy')}catch{}
    if(copied)selection.removeAllRanges();
-   feedback.textContent=copied?'คัดลอกแล้ว':'เลือกโค้ดให้แล้ว ใช้คำสั่งคัดลอกของเครื่อง หรือกดดาวน์โหลด HTML';}
+   feedback.textContent=copied?'Copied to clipboard.':'Code selected. Use your device’s copy shortcut or choose Download HTML.';}
  });
 }
 </script></body></html>

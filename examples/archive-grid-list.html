@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Archive Grid / List</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 system-ui,sans-serif}
+body{margin:0;background:#f4eddd;color:#242730;font:1rem/1.5 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
 main{max-width:52rem;margin:auto;padding:clamp(1rem,4vw,2.25rem)}
 h1{margin:0;font-size:clamp(1.65rem,5vw,2.65rem);line-height:1.15}
 .eyebrow{margin:0 0 .2rem;color:#5b584d;font:.73rem/1.6 ui-monospace,monospace;letter-spacing:.12em}
@@ -34,15 +34,15 @@ small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
 <body>
 <main>
 <p class="eyebrow">FIELD ARCHIVE / 01–03</p>
-<h1>สมุดภาพริมทาง</h1>
+<h1>Roadside photo journal</h1>
 <fieldset>
-<legend>รูปแบบการแสดง</legend>
-<input type="radio" name="layout" id="grid" checked><label for="grid">ภาพรวม</label>
-<input type="radio" name="layout" id="list"><label for="list">รายการ</label>
-<ul class="archive" role="list" aria-label="บันทึกภาพสามชิ้น">
-<li><article><div class="art" style="--ink:#483878;--curve:50% 50% 0 0" aria-hidden="true"></div><div class="info"><small>01 / แสงเช้า</small><h2>หน้าต่างตะวันออก</h2></div></article></li>
-<li><article><div class="art" style="--ink:#195b54;--curve:50%" aria-hidden="true"></div><div class="info"><small>02 / ทางเดิน</small><h2>วงน้ำในสวน</h2></div></article></li>
-<li><article><div class="art" style="--ink:#8b3c2a;--curve:1px" aria-hidden="true"></div><div class="info"><small>03 / แสงเย็น</small><h2>มุมตึกอิฐ</h2></div></article></li>
+<legend>Display mode</legend>
+<input type="radio" name="layout" id="grid" checked><label for="grid">Grid</label>
+<input type="radio" name="layout" id="list"><label for="list">List</label>
+<ul class="archive" role="list" aria-label="Three photo entries">
+<li><article><div class="art" style="--ink:#483878;--curve:50% 50% 0 0" aria-hidden="true"></div><div class="info"><small>01 / Morning light</small><h2>East-facing window</h2></div></article></li>
+<li><article><div class="art" style="--ink:#195b54;--curve:50%" aria-hidden="true"></div><div class="info"><small>02 / Walkway</small><h2>Garden pool</h2></div></article></li>
+<li><article><div class="art" style="--ink:#8b3c2a;--curve:1px" aria-hidden="true"></div><div class="info"><small>03 / Evening light</small><h2>Brick corner</h2></div></article></li>
 </ul>
 </fieldset>
 <p class="sr" role="status"></p>
@@ -52,7 +52,7 @@ small{font:.74rem/1.4 ui-monospace,monospace;color:#5b584d}
 const modes=document.querySelector('fieldset');
 const announcement=document.querySelector('[role="status"]');
 modes.addEventListener('change',(event)=>{
-  if(event.target.name==='layout') announcement.textContent='มุมมอง'+event.target.labels[0].textContent+' · 3 ชิ้น';
+  if(event.target.name==='layout') announcement.textContent='View: '+event.target.labels[0].textContent+' · 3 entries';
 });
 </script>
 </body>

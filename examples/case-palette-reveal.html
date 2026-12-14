@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 system-ui,sans-serif}
+body{margin:0;background:#f6f2e9;color:#242125;font:16px/1.43 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
 main{max-width:730px;margin:auto;padding:12px clamp(12px,4vw,24px)}
 h1{font-size:1rem;margin:0 0 6px}
 fieldset{display:flex;flex-wrap:wrap;gap:6px;min-inline-size:0;margin:0 0 10px;padding:0;border:0}
@@ -36,28 +36,28 @@ input{accent-color:#6b36a0;margin:0}
 </head>
 <body>
 <main>
-<h1>สมุดสีของสามโปรเจกต์</h1>
+<h1>Three projects, three palettes</h1>
 <fieldset id="switcher" hidden>
-<legend>เลือกโปรเจกต์</legend>
-<label><input type="radio" name="case" value="marsh" checked> ป่าชุ่มน้ำ</label>
-<label><input type="radio" name="case" value="press"> โรงพิมพ์</label>
-<label><input type="radio" name="case" value="orbit"> วงโคจร</label>
+<legend>Choose a project</legend>
+<label><input type="radio" name="case" value="marsh" checked> Wetland</label>
+<label><input type="radio" name="case" value="press"> Print shop</label>
+<label><input type="radio" name="case" value="orbit"> Orbit</label>
 </fieldset>
 <div id="cases">
 <section class="case" id="marsh" aria-labelledby="marsh-title">
 <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-<h2 id="marsh-title">ทางเดินเหนือผิวน้ำ</h2>
-<p>เขียวใบไม้กับพื้นสีอ่อน ชวนหยุดดูรายละเอียดริมทาง</p>
+<h2 id="marsh-title">A path above the water</h2>
+<p>Leaf green on a pale background invites a closer look.</p>
 </section>
 <section class="case" id="press" aria-labelledby="press-title">
 <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-<h2 id="press-title">หมึกสีดิน</h2>
-<p>แดงอิฐกับโทนกระดาษ ให้ความรู้สึกเหมือนงานพิมพ์มือ</p>
+<h2 id="press-title">Clay-colored ink</h2>
+<p>Brick red and warm paper tones evoke a hand-printed edition.</p>
 </section>
 <section class="case" id="orbit" aria-labelledby="orbit-title">
 <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-<h2 id="orbit-title">สัญญาณจากวงโคจร</h2>
-<p>ม่วงเข้มบนพื้นลาเวนเดอร์ สื่อบรรยากาศของนิทรรศการแสง</p>
+<h2 id="orbit-title">Signals from orbit</h2>
+<p>Deep violet on lavender sets the mood for a light installation.</p>
 </section>
 </div>
 </main>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Product Detail Layers</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 system-ui,sans-serif}
+body{margin:0;background:#151b19;color:#f5f2e6;font:1rem/1.55 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
 main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
 h1{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15}
 .kicker{margin:0;color:#d1ffab;font:.72rem/1.5 ui-monospace,monospace;letter-spacing:.18em}
@@ -36,12 +36,12 @@ svg{width:100%;height:auto;max-height:10rem}
 <body>
 <main>
 <p class="kicker">FIELD NOTES / 01</p>
-<h1>สำรวจชิ้นส่วนตะเกียงแคมป์</h1>
+<h1>Explore the camp lantern</h1>
 <fieldset>
-<legend>เลือกชิ้นส่วนเพื่อดูหน้าที่</legend>
-<input type="radio" name="layer" id="shade" checked><label for="shade">ฝาครอบ</label>
-<input type="radio" name="layer" id="lens"><label for="lens">เลนส์</label>
-<input type="radio" name="layer" id="base"><label for="base">ฐาน</label>
+<legend>Choose a part to see what it does</legend>
+<input type="radio" name="layer" id="shade" checked><label for="shade">Shade</label>
+<input type="radio" name="layer" id="lens"><label for="lens">Lens</label>
+<input type="radio" name="layer" id="base"><label for="base">Base</label>
 <div class="stage">
 <svg viewBox="0 0 240 160" aria-hidden="true" focusable="false">
 <path d="M120 4v152M36 29h168M36 77h168M36 127h168" stroke="#67806a" stroke-dasharray="3 5" fill="none"/>
@@ -50,9 +50,9 @@ svg{width:100%;height:auto;max-height:10rem}
 <path class="part base" d="M92 112h56l13 21-8 10H87l-8-10z"/>
 </svg>
 <div>
-<section class="note shade-note" data-note="shade"><h2>01 / ฝาครอบ</h2><p>บังแสงด้านบน ให้แสงลงไปที่โต๊ะแทนการส่องเข้าตา</p></section>
-<section class="note lens-note" data-note="lens"><h2>02 / เลนส์</h2><p>กระจายแสงรอบตัวตะเกียง ลดจุดสว่างจ้าที่แหล่งกำเนิด</p></section>
-<section class="note base-note" data-note="base"><h2>03 / ฐาน</h2><p>วางแบตเตอรี่ไว้ด้านล่างเพื่อให้ตะเกียงตั้งได้มั่นคงขึ้น</p></section>
+<section class="note shade-note" data-note="shade"><h2>01 / Shade</h2><p>Directs light toward the table and away from your eyes.</p></section>
+<section class="note lens-note" data-note="lens"><h2>02 / Lens</h2><p>Spreads light around the lantern and softens the bright spot at its source.</p></section>
+<section class="note base-note" data-note="base"><h2>03 / Base</h2><p>Holds the battery low to keep the lantern steady.</p></section>
 </div>
 </div>
 </fieldset>

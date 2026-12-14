@@ -1,5 +1,5 @@
 # Bitty Pattern Lab
-เปิด index.html เพื่อดูเดโมและโค้ดแบบออฟไลน์ หรือใช้เป็น static GitHub Pages จาก root ของ repo
-แต่ละไฟล์ examples/*.html เปิดได้เองและเป็นต้นฉบับเดียวของเดโม โค้ดที่แสดง และไฟล์ดาวน์โหลด
-เพิ่มเทคนิคใหม่: เขียนตัวอย่างที่ examples/ เพิ่มรายการ catalog.json แล้วรัน python3 tools/build.py
-เดโมเขียนใหม่ ไม่คัดลอกซอร์สหรือภาพของเว็บอ้างอิง ตรวจ keyboard, mobile และ reduced motion ก่อนนำไปใช้จริง
+Open index.html to explore demos and code offline, or serve the repository root with GitHub Pages.
+Each file in examples/ runs on its own and is the single source for the embedded demo, the code viewer, and the download.
+To add a pattern, create a standalone example in examples/, add an entry to catalog.json, then run python3 tools/build.py.
+Build original demos without copying reference code or images. Test keyboard access, narrow layouts, and reduced motion before publishing.

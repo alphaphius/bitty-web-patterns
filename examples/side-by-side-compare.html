@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Side-by-side Compare</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
-body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 system-ui,sans-serif}
+body{margin:0;background:#101c21;color:#f3fff9;font:1rem/1.45 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
 main{max-width:48rem;margin:auto;padding:clamp(.75rem,4vw,2rem)}
 .k{margin:0;color:#a9dbbd;font:700 .72rem/1.45 ui-monospace,monospace;letter-spacing:.16em}
 h1{margin:.15rem 0 .6rem;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.15}
@@ -26,19 +26,19 @@ p[role=status]{margin:.45rem 0 0;color:#b4e2ce;font-size:.78rem;min-height:1.3em
 <body>
 <main>
 <p class="k">FIELD KIT / COMPARE</p>
-<h1>เลือกกระเป๋าให้ตรงทริป</h1>
+<h1>Find the right pack for your trip</h1>
 <fieldset hidden>
-<legend>เลือกสองรุ่นที่จะเทียบ</legend>
-<label>รุ่นแรก<select id="first"><option value="city">Metro</option><option value="day">Trail</option><option value="long">Ridge</option></select></label>
-<label>รุ่นที่สอง<select id="second"><option value="city">Metro</option><option value="day" selected>Trail</option><option value="long">Ridge</option></select></label>
+<legend>Choose two packs to compare</legend>
+<label>First pack<select id="first"><option value="city">Metro</option><option value="day">Trail</option><option value="long">Ridge</option></select></label>
+<label>Second pack<select id="second"><option value="city">Metro</option><option value="day" selected>Trail</option><option value="long">Ridge</option></select></label>
 </fieldset>
 <table>
-<caption>สเปกตัวอย่าง</caption>
-<thead><tr><th scope="col">เกณฑ์</th><th scope="col" data-model="city">Metro</th><th scope="col" data-model="day">Trail</th><th scope="col" data-model="long">Ridge</th></tr></thead>
+<caption>Sample specifications</caption>
+<thead><tr><th scope="col">Specification</th><th scope="col" data-model="city">Metro</th><th scope="col" data-model="day">Trail</th><th scope="col" data-model="long">Ridge</th></tr></thead>
 <tbody>
-<tr><th scope="row">ความจุ</th><td data-model="city">12 ลิตร</td><td data-model="day">20 ลิตร</td><td data-model="long">30 ลิตร</td></tr>
-<tr><th scope="row">น้ำหนัก</th><td data-model="city">480 กรัม</td><td data-model="day">720 กรัม</td><td data-model="long">980 กรัม</td></tr>
-<tr><th scope="row">เหมาะกับ</th><td data-model="city">ไปทำงาน</td><td data-model="day">เดินป่าวันเดียว</td><td data-model="long">ค้างคืน</td></tr>
+<tr><th scope="row">Capacity</th><td data-model="city">12 L</td><td data-model="day">20 L</td><td data-model="long">30 L</td></tr>
+<tr><th scope="row">Weight</th><td data-model="city">480 g</td><td data-model="day">720 g</td><td data-model="long">980 g</td></tr>
+<tr><th scope="row">Best for</th><td data-model="city">Commuting</td><td data-model="day">Day hikes</td><td data-model="long">Overnight trips</td></tr>
 </tbody>
 </table>
 <p role="status"></p>
@@ -58,7 +58,7 @@ function render(announce = false) {
   });
   if (announce) {
     const ordered = tableHead.filter(cell => !cell.hidden).map(cell => cell.textContent);
-    status.textContent = 'กำลังเทียบ ' + ordered.join(' กับ ');
+    status.textContent = 'Comparing ' + ordered.join(' and ');
   }
 }
 for (const select of selects) select.addEventListener('change', () => render(true));
