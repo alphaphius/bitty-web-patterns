@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Press Feedback Sampler</title>
+<style>
+:root{color-scheme:light;--ink:#222241;--paper:#f3effe;--tint:#f7db78;--face:#fff4cd;--rim:#493b87}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+main{width:min(100%,29rem);padding:1rem;display:grid;gap:.55rem}
+.kicker{margin:0;font:.72rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
+h1{font-size:clamp(1.45rem,7vw,2rem);line-height:1.12;letter-spacing:-.045em;margin:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:.86rem;margin-bottom:.2rem}
+.choices{display:flex;flex-wrap:wrap;gap:.35rem}
+.choice{min-height:44px;display:inline-flex;align-items:center;gap:.28rem;padding:.2rem .44rem;border-radius:.5rem;border:1px solid #8f86af;background:#fff;color:var(--ink);font-size:.82rem;cursor:pointer}
+.choice:has(:checked){background:#e3d8ff;border-color:var(--rim)}
+.choice input{accent-color:var(--rim);margin:0}
+:focus-visible{outline:3px solid var(--rim);outline-offset:4px}
+.stage{padding:.65rem .7rem;background:#fff;border:1px solid #a59ac7;border-radius:.7rem;display:grid;gap:.45rem;justify-items:start}
+.test{position:relative;min-height:50px;min-width:132px;isolation:isolate;display:grid;place-items:center;padding:0 .65rem;border:0;border-radius:.55rem;background:none;color:var(--ink);font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+.edge,.face{position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid var(--rim)}
+.edge{z-index:-2;background:var(--rim);display:none}
+.face{z-index:-1;background:var(--face);transition:transform 150ms ease-out,background-color 150ms ease-out}
+.test:active .face{background:var(--tint);transition-duration:75ms}
+main:has(#soft:checked) .test:active .face{transform:translateY(2px);transition-duration:90ms}
+main:has(#mechanical:checked) .edge{display:block}
+main:has(#mechanical:checked) .face{bottom:4px;transition-duration:130ms}
+main:has(#mechanical:checked) .test:active .face{transform:translateY(3px);transition-duration:70ms}
+.note{display:none;margin:0;font-size:.82rem}
+main:has(#flat:checked) [data-style=flat],main:has(#soft:checked) [data-style=soft],main:has(#mechanical:checked) [data-style=mechanical]{display:block}
+#count{margin:0;font-size:.82rem}
+@media(prefers-reduced-motion:reduce){
+ .test .face{transition:none!important}
+ .test:active .face{transform:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+ <p class="kicker">BUTTON STUDIES / PRESS</p>
+ <h1>One button, three feels</h1>
+ <fieldset>
+  <legend>Choose a press style</legend>
+  <div class="choices">
+   <label class="choice"><input type="radio" name="style" id="flat" checked>Flat</label>
+   <label class="choice"><input type="radio" name="style" id="soft">Soft press</label>
+   <label class="choice"><input type="radio" name="style" id="mechanical">Mechanical</label>
+  </div>
+ </fieldset>
+ <div class="stage">
+  <button type="button" class="test"><span class="edge" aria-hidden="true"></span><span class="face" aria-hidden="true"></span>Test press</button>
+  <p class="note" data-style="flat">A fill change, with no travel.</p>
+  <p class="note" data-style="soft">The face moves down 2 px, then settles back.</p>
+  <p class="note" data-style="mechanical">The face travels 3 px into a visible base.</p>
+  <p id="count" role="status" hidden>No activations yet.</p>
+ </div>
+</main>
+<script>
+const button = document.querySelector('.test');
+const status = document.getElementById('count');
+let count = 0;
+status.hidden = false;
+// Record the native click, not pointer-down, so cancelled presses do not count.
+button.addEventListener('click', () => {
+ count += 1;
+ status.textContent = count === 1 ? '1 activation' : count + ' activations';
+});
+</script>
+</body>
+</html>

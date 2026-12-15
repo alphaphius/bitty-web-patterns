@@ -90,5 +90,16 @@
     "source": "https://www.awwwards.com/sites/premotio",
     "observation": "premotio lets visitors try the editor before signing up. The arrow and disclosure interaction in this demo were designed from scratch.",
     "frameHeight": 270
+  },
+  {
+    "slug": "press-feedback-sampler",
+    "category": "Buttons",
+    "title": "Press Feedback Sampler",
+    "description": "Try flat, soft, and mechanical feedback on the same button. The action and click target stay the same.",
+    "use": "Compare how much visual feedback a frequent control or a prominent call to action needs.",
+    "avoid": "Do not use a cosmetic press to imply that a save or purchase has succeeded.",
+    "source": "https://www.awwwards.com/sites/orchestrated",
+    "observation": "Orchestrated showcases motion-led microinteractions. The layered face borrows the visual principle of Codrops’ Pandora study; all press behavior and timing here are original.",
+    "frameHeight": 325
   }
 ]

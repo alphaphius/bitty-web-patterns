@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>4</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>5</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>4 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>5 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -573,6 +573,211 @@ details[open] .trigger .disc svg{transform:rotate(90deg)}
 details[open] .preview{animation:reveal var(--motion) both}
 @keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.disc,.disc svg{transition:none}details[open] .preview{animation:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>// No JavaScript required. The browser handles disclosure state and keyboard input.</code></pre></details>
+ </article>
+<article class="card" id="press-feedback-sampler">
+ <div class="intro"><p class="overline">11 / Buttons</p><h3>Press Feedback Sampler</h3><p>Try flat, soft, and mechanical feedback on the same button. The action and click target stay the same.</p></div>
+ <iframe title="Demo: Press Feedback Sampler" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Press Feedback Sampler&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--ink:#222241;--paper:#f3effe;--tint:#f7db78;--face:#fff4cd;--rim:#493b87}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,29rem);padding:1rem;display:grid;gap:.55rem}
+.kicker{margin:0;font:.72rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
+h1{font-size:clamp(1.45rem,7vw,2rem);line-height:1.12;letter-spacing:-.045em;margin:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:.86rem;margin-bottom:.2rem}
+.choices{display:flex;flex-wrap:wrap;gap:.35rem}
+.choice{min-height:44px;display:inline-flex;align-items:center;gap:.28rem;padding:.2rem .44rem;border-radius:.5rem;border:1px solid #8f86af;background:#fff;color:var(--ink);font-size:.82rem;cursor:pointer}
+.choice:has(:checked){background:#e3d8ff;border-color:var(--rim)}
+.choice input{accent-color:var(--rim);margin:0}
+:focus-visible{outline:3px solid var(--rim);outline-offset:4px}
+.stage{padding:.65rem .7rem;background:#fff;border:1px solid #a59ac7;border-radius:.7rem;display:grid;gap:.45rem;justify-items:start}
+.test{position:relative;min-height:50px;min-width:132px;isolation:isolate;display:grid;place-items:center;padding:0 .65rem;border:0;border-radius:.55rem;background:none;color:var(--ink);font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+.edge,.face{position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid var(--rim)}
+.edge{z-index:-2;background:var(--rim);display:none}
+.face{z-index:-1;background:var(--face);transition:transform 150ms ease-out,background-color 150ms ease-out}
+.test:active .face{background:var(--tint);transition-duration:75ms}
+main:has(#soft:checked) .test:active .face{transform:translateY(2px);transition-duration:90ms}
+main:has(#mechanical:checked) .edge{display:block}
+main:has(#mechanical:checked) .face{bottom:4px;transition-duration:130ms}
+main:has(#mechanical:checked) .test:active .face{transform:translateY(3px);transition-duration:70ms}
+.note{display:none;margin:0;font-size:.82rem}
+main:has(#flat:checked) [data-style=flat],main:has(#soft:checked) [data-style=soft],main:has(#mechanical:checked) [data-style=mechanical]{display:block}
+#count{margin:0;font-size:.82rem}
+@media(prefers-reduced-motion:reduce){
+ .test .face{transition:none!important}
+ .test:active .face{transform:none!important}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+ &lt;p class=&quot;kicker&quot;&gt;BUTTON STUDIES / PRESS&lt;/p&gt;
+ &lt;h1&gt;One button, three feels&lt;/h1&gt;
+ &lt;fieldset&gt;
+  &lt;legend&gt;Choose a press style&lt;/legend&gt;
+  &lt;div class=&quot;choices&quot;&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;flat&quot; checked&gt;Flat&lt;/label&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;soft&quot;&gt;Soft press&lt;/label&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;mechanical&quot;&gt;Mechanical&lt;/label&gt;
+  &lt;/div&gt;
+ &lt;/fieldset&gt;
+ &lt;div class=&quot;stage&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;test&quot;&gt;&lt;span class=&quot;edge&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;face&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Test press&lt;/button&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;flat&quot;&gt;A fill change, with no travel.&lt;/p&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;soft&quot;&gt;The face moves down 2 px, then settles back.&lt;/p&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;mechanical&quot;&gt;The face travels 3 px into a visible base.&lt;/p&gt;
+  &lt;p id=&quot;count&quot; role=&quot;status&quot; hidden&gt;No activations yet.&lt;/p&gt;
+ &lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const button = document.querySelector(&#x27;.test&#x27;);
+const status = document.getElementById(&#x27;count&#x27;);
+let count = 0;
+status.hidden = false;
+// Record the native click, not pointer-down, so cancelled presses do not count.
+button.addEventListener(&#x27;click&#x27;, () =&gt; {
+ count += 1;
+ status.textContent = count === 1 ? &#x27;1 activation&#x27; : count + &#x27; activations&#x27;;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" style="--frame-height:325px"></iframe>
+ <div class="notes"><strong>Use when</strong> Compare how much visual feedback a frequent control or a prominent call to action needs.<br><strong>Avoid when</strong> Do not use a cosmetic press to imply that a save or purchase has succeeded. · <a href="https://www.awwwards.com/sites/orchestrated">Reference</a><p class='observation'><strong>Source observation</strong> Orchestrated showcases motion-led microinteractions. The layered face borrows the visual principle of Codrops’ Pandora study; all press behavior and timing here are original.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/press-feedback-sampler.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Press Feedback Sampler&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--ink:#222241;--paper:#f3effe;--tint:#f7db78;--face:#fff4cd;--rim:#493b87}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,29rem);padding:1rem;display:grid;gap:.55rem}
+.kicker{margin:0;font:.72rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
+h1{font-size:clamp(1.45rem,7vw,2rem);line-height:1.12;letter-spacing:-.045em;margin:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:.86rem;margin-bottom:.2rem}
+.choices{display:flex;flex-wrap:wrap;gap:.35rem}
+.choice{min-height:44px;display:inline-flex;align-items:center;gap:.28rem;padding:.2rem .44rem;border-radius:.5rem;border:1px solid #8f86af;background:#fff;color:var(--ink);font-size:.82rem;cursor:pointer}
+.choice:has(:checked){background:#e3d8ff;border-color:var(--rim)}
+.choice input{accent-color:var(--rim);margin:0}
+:focus-visible{outline:3px solid var(--rim);outline-offset:4px}
+.stage{padding:.65rem .7rem;background:#fff;border:1px solid #a59ac7;border-radius:.7rem;display:grid;gap:.45rem;justify-items:start}
+.test{position:relative;min-height:50px;min-width:132px;isolation:isolate;display:grid;place-items:center;padding:0 .65rem;border:0;border-radius:.55rem;background:none;color:var(--ink);font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+.edge,.face{position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid var(--rim)}
+.edge{z-index:-2;background:var(--rim);display:none}
+.face{z-index:-1;background:var(--face);transition:transform 150ms ease-out,background-color 150ms ease-out}
+.test:active .face{background:var(--tint);transition-duration:75ms}
+main:has(#soft:checked) .test:active .face{transform:translateY(2px);transition-duration:90ms}
+main:has(#mechanical:checked) .edge{display:block}
+main:has(#mechanical:checked) .face{bottom:4px;transition-duration:130ms}
+main:has(#mechanical:checked) .test:active .face{transform:translateY(3px);transition-duration:70ms}
+.note{display:none;margin:0;font-size:.82rem}
+main:has(#flat:checked) [data-style=flat],main:has(#soft:checked) [data-style=soft],main:has(#mechanical:checked) [data-style=mechanical]{display:block}
+#count{margin:0;font-size:.82rem}
+@media(prefers-reduced-motion:reduce){
+ .test .face{transition:none!important}
+ .test:active .face{transform:none!important}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+ &lt;p class=&quot;kicker&quot;&gt;BUTTON STUDIES / PRESS&lt;/p&gt;
+ &lt;h1&gt;One button, three feels&lt;/h1&gt;
+ &lt;fieldset&gt;
+  &lt;legend&gt;Choose a press style&lt;/legend&gt;
+  &lt;div class=&quot;choices&quot;&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;flat&quot; checked&gt;Flat&lt;/label&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;soft&quot;&gt;Soft press&lt;/label&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;mechanical&quot;&gt;Mechanical&lt;/label&gt;
+  &lt;/div&gt;
+ &lt;/fieldset&gt;
+ &lt;div class=&quot;stage&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;test&quot;&gt;&lt;span class=&quot;edge&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;face&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Test press&lt;/button&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;flat&quot;&gt;A fill change, with no travel.&lt;/p&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;soft&quot;&gt;The face moves down 2 px, then settles back.&lt;/p&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;mechanical&quot;&gt;The face travels 3 px into a visible base.&lt;/p&gt;
+  &lt;p id=&quot;count&quot; role=&quot;status&quot; hidden&gt;No activations yet.&lt;/p&gt;
+ &lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const button = document.querySelector(&#x27;.test&#x27;);
+const status = document.getElementById(&#x27;count&#x27;);
+let count = 0;
+status.hidden = false;
+// Record the native click, not pointer-down, so cancelled presses do not count.
+button.addEventListener(&#x27;click&#x27;, () =&gt; {
+ count += 1;
+ status.textContent = count === 1 ? &#x27;1 activation&#x27; : count + &#x27; activations&#x27;;
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+ &lt;p class=&quot;kicker&quot;&gt;BUTTON STUDIES / PRESS&lt;/p&gt;
+ &lt;h1&gt;One button, three feels&lt;/h1&gt;
+ &lt;fieldset&gt;
+  &lt;legend&gt;Choose a press style&lt;/legend&gt;
+  &lt;div class=&quot;choices&quot;&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;flat&quot; checked&gt;Flat&lt;/label&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;soft&quot;&gt;Soft press&lt;/label&gt;
+   &lt;label class=&quot;choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;style&quot; id=&quot;mechanical&quot;&gt;Mechanical&lt;/label&gt;
+  &lt;/div&gt;
+ &lt;/fieldset&gt;
+ &lt;div class=&quot;stage&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;test&quot;&gt;&lt;span class=&quot;edge&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;face&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Test press&lt;/button&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;flat&quot;&gt;A fill change, with no travel.&lt;/p&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;soft&quot;&gt;The face moves down 2 px, then settles back.&lt;/p&gt;
+  &lt;p class=&quot;note&quot; data-style=&quot;mechanical&quot;&gt;The face travels 3 px into a visible base.&lt;/p&gt;
+  &lt;p id=&quot;count&quot; role=&quot;status&quot; hidden&gt;No activations yet.&lt;/p&gt;
+ &lt;/div&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>:root{color-scheme:light;--ink:#222241;--paper:#f3effe;--tint:#f7db78;--face:#fff4cd;--rim:#493b87}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,29rem);padding:1rem;display:grid;gap:.55rem}
+.kicker{margin:0;font:.72rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
+h1{font-size:clamp(1.45rem,7vw,2rem);line-height:1.12;letter-spacing:-.045em;margin:0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:.86rem;margin-bottom:.2rem}
+.choices{display:flex;flex-wrap:wrap;gap:.35rem}
+.choice{min-height:44px;display:inline-flex;align-items:center;gap:.28rem;padding:.2rem .44rem;border-radius:.5rem;border:1px solid #8f86af;background:#fff;color:var(--ink);font-size:.82rem;cursor:pointer}
+.choice:has(:checked){background:#e3d8ff;border-color:var(--rim)}
+.choice input{accent-color:var(--rim);margin:0}
+:focus-visible{outline:3px solid var(--rim);outline-offset:4px}
+.stage{padding:.65rem .7rem;background:#fff;border:1px solid #a59ac7;border-radius:.7rem;display:grid;gap:.45rem;justify-items:start}
+.test{position:relative;min-height:50px;min-width:132px;isolation:isolate;display:grid;place-items:center;padding:0 .65rem;border:0;border-radius:.55rem;background:none;color:var(--ink);font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+.edge,.face{position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid var(--rim)}
+.edge{z-index:-2;background:var(--rim);display:none}
+.face{z-index:-1;background:var(--face);transition:transform 150ms ease-out,background-color 150ms ease-out}
+.test:active .face{background:var(--tint);transition-duration:75ms}
+main:has(#soft:checked) .test:active .face{transform:translateY(2px);transition-duration:90ms}
+main:has(#mechanical:checked) .edge{display:block}
+main:has(#mechanical:checked) .face{bottom:4px;transition-duration:130ms}
+main:has(#mechanical:checked) .test:active .face{transform:translateY(3px);transition-duration:70ms}
+.note{display:none;margin:0;font-size:.82rem}
+main:has(#flat:checked) [data-style=flat],main:has(#soft:checked) [data-style=soft],main:has(#mechanical:checked) [data-style=mechanical]{display:block}
+#count{margin:0;font-size:.82rem}
+@media(prefers-reduced-motion:reduce){
+ .test .face{transition:none!important}
+ .test:active .face{transform:none!important}
+}</code></pre><pre data-code="js" hidden tabindex="0"><code>const button = document.querySelector(&#x27;.test&#x27;);
+const status = document.getElementById(&#x27;count&#x27;);
+let count = 0;
+status.hidden = false;
+// Record the native click, not pointer-down, so cancelled presses do not count.
+button.addEventListener(&#x27;click&#x27;, () =&gt; {
+ count += 1;
+ status.textContent = count === 1 ? &#x27;1 activation&#x27; : count + &#x27; activations&#x27;;
+});</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">
