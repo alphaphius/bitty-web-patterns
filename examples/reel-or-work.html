@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel or Work</title>
+<style>
+:root{color-scheme:light;--paper:#f4f0e6;--ink:#202a24;--accent:#e1ff73;--rim:#536357}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+main{max-width:39rem;margin:auto;padding:1.35rem 1.2rem 1rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1;letter-spacing:-.065em}
+.tag{font-size:.72rem;letter-spacing:.14em;font-weight:750;text-transform:uppercase}
+.lead{margin:.55rem 0 .9rem}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.control{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.45rem .85rem;border:1px solid var(--rim);border-radius:.5rem;background:white;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--accent)}
+.primary svg{width:1.05rem;height:1.05rem;transition:transform 160ms ease-out}
+.primary:focus-visible svg,.primary:hover svg{transform:translateX(3px)}
+:focus-visible,#work:focus{outline:3px solid #325a42;outline-offset:3px}
+#work{margin-top:1.05rem;padding:.65rem .75rem;border:1px solid #9ba99d;border-radius:.45rem}
+#work h2{font-size:1rem}
+#work p{font-size:.88rem}
+#work:target{background:white}
+dialog{width:min(29rem,calc(100% - 2rem));max-height:calc(100% - 1.5rem);border:1px solid var(--rim);border-radius:.75rem;padding:.85rem;background:var(--paper);color:var(--ink)}
+dialog[open]{animation:arrive 190ms ease-out}
+dialog::backdrop{background:rgb(26 39 30 / 65%)}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.head h2{font-size:1.1rem}
+.art{height:clamp(63px,27dvh,114px);border-radius:.4rem;background:#233e35;overflow:hidden;position:relative;isolation:isolate}
+.art::before,.art::after{content:"";position:absolute;inset:11% 28%;border-radius:50%;background:#e1ff73;transform:skew(-26deg) translateX(-29%);transition:transform 240ms ease-out,background-color 240ms ease-out}
+.art::after{background:#71cfaa;transform:skew(-20deg) translateX(32%);mix-blend-mode:screen}
+.art[data-frame="1"]::before{transform:translateX(-26%) scale(.8);background:#efb790}
+.art[data-frame="1"]::after{transform:translateX(26%) rotate(30deg) scale(.9);background:#4b9178}
+.art[data-frame="2"]::before{transform:skew(27deg) scale(.8);background:#d0c9ff}
+.art[data-frame="2"]::after{transform:skew(-27deg) scale(.74);background:#438ead}
+.caption{margin:.45rem 0}
+.scenes{display:flex;gap:.35rem;flex-wrap:wrap}
+.scenes button[aria-pressed="true"]{background:var(--accent);border-color:#233e35}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.primary:hover svg,.primary:focus-visible svg{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="tag">Sample studio · Two routes</p>
+<h1>Work in motion.</h1>
+<p class="lead">Preview three design frames, or jump straight to the projects.</p>
+<div class="actions">
+<button type="button" class="control primary" id="launch" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4v16l12-8z"/></svg>Preview reel</button>
+<a class="control" id="browse" href="#work">Browse projects</a>
+</div>
+<section id="work" tabindex="-1" aria-labelledby="work-title"><h2 id="work-title">Selected projects</h2><p>Northline identity · Field Notes editorial · Sunroom launch</p></section>
+</main>
+<dialog id="reel" aria-labelledby="reel-title">
+<div class="head"><h2 id="reel-title">Sample reel</h2><form method="dialog"><button class="control" autofocus>Close</button></form></div>
+<div class="art" data-frame="0" aria-hidden="true"></div>
+<p id="caption" class="caption" role="status">Frame 1 of 3: Opening mark</p>
+<div class="scenes" role="group" aria-label="Reel frames">
+<button type="button" class="control" data-scene="0" aria-pressed="true">Frame 1</button>
+<button type="button" class="control" data-scene="1" aria-pressed="false">Frame 2</button>
+<button type="button" class="control" data-scene="2" aria-pressed="false">Frame 3</button>
+</div>
+</dialog>
+<script>
+const launch=document.querySelector('#launch');
+const reel=document.querySelector('#reel');
+const art=reel.querySelector('.art');
+const caption=reel.querySelector('#caption');
+const scenes=[...reel.querySelectorAll('[data-scene]')];
+const names=['Opening mark','Color study','End frame'];
+launch.addEventListener('click',()=>{if(!reel.open) reel.showModal()});
+reel.addEventListener('close',()=>launch.focus());
+document.querySelector('#browse').addEventListener('click',()=>document.querySelector('#work').focus({preventScroll:true}));
+scenes.forEach(btn=>btn.addEventListener('click',()=>{
+  const i=Number(btn.dataset.scene);
+  if(art.dataset.frame===String(i)) return;
+  art.dataset.frame=String(i);
+  scenes.forEach((scene,j)=>scene.setAttribute('aria-pressed',String(i===j)));
+  caption.textContent='Frame '+(i+1)+' of 3: '+names[i];
+}));
+</script>
+</body>
+</html>

@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>5</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>6</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>5 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>6 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -778,6 +778,250 @@ button.addEventListener(&#x27;click&#x27;, () =&gt; {
  count += 1;
  status.textContent = count === 1 ? &#x27;1 activation&#x27; : count + &#x27; activations&#x27;;
 });</code></pre></details>
+ </article>
+<article class="card" id="reel-or-work">
+ <div class="intro"><p class="overline">12 / Buttons</p><h3>Reel or Work</h3><p>Open an optional reel without interrupting the direct route to projects.</p></div>
+ <iframe title="Demo: Reel or Work" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Reel or Work&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--paper:#f4f0e6;--ink:#202a24;--accent:#e1ff73;--rim:#536357}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{max-width:39rem;margin:auto;padding:1.35rem 1.2rem 1rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1;letter-spacing:-.065em}
+.tag{font-size:.72rem;letter-spacing:.14em;font-weight:750;text-transform:uppercase}
+.lead{margin:.55rem 0 .9rem}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.control{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.45rem .85rem;border:1px solid var(--rim);border-radius:.5rem;background:white;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--accent)}
+.primary svg{width:1.05rem;height:1.05rem;transition:transform 160ms ease-out}
+.primary:focus-visible svg,.primary:hover svg{transform:translateX(3px)}
+:focus-visible,#work:focus{outline:3px solid #325a42;outline-offset:3px}
+#work{margin-top:1.05rem;padding:.65rem .75rem;border:1px solid #9ba99d;border-radius:.45rem}
+#work h2{font-size:1rem}
+#work p{font-size:.88rem}
+#work:target{background:white}
+dialog{width:min(29rem,calc(100% - 2rem));max-height:calc(100% - 1.5rem);border:1px solid var(--rim);border-radius:.75rem;padding:.85rem;background:var(--paper);color:var(--ink)}
+dialog[open]{animation:arrive 190ms ease-out}
+dialog::backdrop{background:rgb(26 39 30 / 65%)}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.head h2{font-size:1.1rem}
+.art{height:clamp(63px,27dvh,114px);border-radius:.4rem;background:#233e35;overflow:hidden;position:relative;isolation:isolate}
+.art::before,.art::after{content:&quot;&quot;;position:absolute;inset:11% 28%;border-radius:50%;background:#e1ff73;transform:skew(-26deg) translateX(-29%);transition:transform 240ms ease-out,background-color 240ms ease-out}
+.art::after{background:#71cfaa;transform:skew(-20deg) translateX(32%);mix-blend-mode:screen}
+.art[data-frame=&quot;1&quot;]::before{transform:translateX(-26%) scale(.8);background:#efb790}
+.art[data-frame=&quot;1&quot;]::after{transform:translateX(26%) rotate(30deg) scale(.9);background:#4b9178}
+.art[data-frame=&quot;2&quot;]::before{transform:skew(27deg) scale(.8);background:#d0c9ff}
+.art[data-frame=&quot;2&quot;]::after{transform:skew(-27deg) scale(.74);background:#438ead}
+.caption{margin:.45rem 0}
+.scenes{display:flex;gap:.35rem;flex-wrap:wrap}
+.scenes button[aria-pressed=&quot;true&quot;]{background:var(--accent);border-color:#233e35}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.primary:hover svg,.primary:focus-visible svg{transform:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;tag&quot;&gt;Sample studio · Two routes&lt;/p&gt;
+&lt;h1&gt;Work in motion.&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;Preview three design frames, or jump straight to the projects.&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;control primary&quot; id=&quot;launch&quot; aria-haspopup=&quot;dialog&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M8 4v16l12-8z&quot;/&gt;&lt;/svg&gt;Preview reel&lt;/button&gt;
+&lt;a class=&quot;control&quot; id=&quot;browse&quot; href=&quot;#work&quot;&gt;Browse projects&lt;/a&gt;
+&lt;/div&gt;
+&lt;section id=&quot;work&quot; tabindex=&quot;-1&quot; aria-labelledby=&quot;work-title&quot;&gt;&lt;h2 id=&quot;work-title&quot;&gt;Selected projects&lt;/h2&gt;&lt;p&gt;Northline identity · Field Notes editorial · Sunroom launch&lt;/p&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;dialog id=&quot;reel&quot; aria-labelledby=&quot;reel-title&quot;&gt;
+&lt;div class=&quot;head&quot;&gt;&lt;h2 id=&quot;reel-title&quot;&gt;Sample reel&lt;/h2&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button class=&quot;control&quot; autofocus&gt;Close&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;
+&lt;div class=&quot;art&quot; data-frame=&quot;0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;caption&quot; class=&quot;caption&quot; role=&quot;status&quot;&gt;Frame 1 of 3: Opening mark&lt;/p&gt;
+&lt;div class=&quot;scenes&quot; role=&quot;group&quot; aria-label=&quot;Reel frames&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;0&quot; aria-pressed=&quot;true&quot;&gt;Frame 1&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;1&quot; aria-pressed=&quot;false&quot;&gt;Frame 2&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;Frame 3&lt;/button&gt;
+&lt;/div&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+const launch=document.querySelector(&#x27;#launch&#x27;);
+const reel=document.querySelector(&#x27;#reel&#x27;);
+const art=reel.querySelector(&#x27;.art&#x27;);
+const caption=reel.querySelector(&#x27;#caption&#x27;);
+const scenes=[...reel.querySelectorAll(&#x27;[data-scene]&#x27;)];
+const names=[&#x27;Opening mark&#x27;,&#x27;Color study&#x27;,&#x27;End frame&#x27;];
+launch.addEventListener(&#x27;click&#x27;,()=&gt;{if(!reel.open) reel.showModal()});
+reel.addEventListener(&#x27;close&#x27;,()=&gt;launch.focus());
+document.querySelector(&#x27;#browse&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;document.querySelector(&#x27;#work&#x27;).focus({preventScroll:true}));
+scenes.forEach(btn=&gt;btn.addEventListener(&#x27;click&#x27;,()=&gt;{
+  const i=Number(btn.dataset.scene);
+  if(art.dataset.frame===String(i)) return;
+  art.dataset.frame=String(i);
+  scenes.forEach((scene,j)=&gt;scene.setAttribute(&#x27;aria-pressed&#x27;,String(i===j)));
+  caption.textContent=&#x27;Frame &#x27;+(i+1)+&#x27; of 3: &#x27;+names[i];
+}));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" style="--frame-height:355px"></iframe>
+ <div class="notes"><strong>Use when</strong> A visual preview helps some visitors, while others want to browse immediately.<br><strong>Avoid when</strong> Essential product details exist only inside the preview. · <a href="https://www.awwwards.com/sites/supersweet-motion-pictures-r">Reference</a><p class='observation'><strong>Source observation</strong> Supersweet combines a reel-led opening with separate Portfolio and project links. The modal, artwork and frame controls are original to this example.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/reel-or-work.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Reel or Work&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--paper:#f4f0e6;--ink:#202a24;--accent:#e1ff73;--rim:#536357}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{max-width:39rem;margin:auto;padding:1.35rem 1.2rem 1rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1;letter-spacing:-.065em}
+.tag{font-size:.72rem;letter-spacing:.14em;font-weight:750;text-transform:uppercase}
+.lead{margin:.55rem 0 .9rem}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.control{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.45rem .85rem;border:1px solid var(--rim);border-radius:.5rem;background:white;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--accent)}
+.primary svg{width:1.05rem;height:1.05rem;transition:transform 160ms ease-out}
+.primary:focus-visible svg,.primary:hover svg{transform:translateX(3px)}
+:focus-visible,#work:focus{outline:3px solid #325a42;outline-offset:3px}
+#work{margin-top:1.05rem;padding:.65rem .75rem;border:1px solid #9ba99d;border-radius:.45rem}
+#work h2{font-size:1rem}
+#work p{font-size:.88rem}
+#work:target{background:white}
+dialog{width:min(29rem,calc(100% - 2rem));max-height:calc(100% - 1.5rem);border:1px solid var(--rim);border-radius:.75rem;padding:.85rem;background:var(--paper);color:var(--ink)}
+dialog[open]{animation:arrive 190ms ease-out}
+dialog::backdrop{background:rgb(26 39 30 / 65%)}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.head h2{font-size:1.1rem}
+.art{height:clamp(63px,27dvh,114px);border-radius:.4rem;background:#233e35;overflow:hidden;position:relative;isolation:isolate}
+.art::before,.art::after{content:&quot;&quot;;position:absolute;inset:11% 28%;border-radius:50%;background:#e1ff73;transform:skew(-26deg) translateX(-29%);transition:transform 240ms ease-out,background-color 240ms ease-out}
+.art::after{background:#71cfaa;transform:skew(-20deg) translateX(32%);mix-blend-mode:screen}
+.art[data-frame=&quot;1&quot;]::before{transform:translateX(-26%) scale(.8);background:#efb790}
+.art[data-frame=&quot;1&quot;]::after{transform:translateX(26%) rotate(30deg) scale(.9);background:#4b9178}
+.art[data-frame=&quot;2&quot;]::before{transform:skew(27deg) scale(.8);background:#d0c9ff}
+.art[data-frame=&quot;2&quot;]::after{transform:skew(-27deg) scale(.74);background:#438ead}
+.caption{margin:.45rem 0}
+.scenes{display:flex;gap:.35rem;flex-wrap:wrap}
+.scenes button[aria-pressed=&quot;true&quot;]{background:var(--accent);border-color:#233e35}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.primary:hover svg,.primary:focus-visible svg{transform:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;tag&quot;&gt;Sample studio · Two routes&lt;/p&gt;
+&lt;h1&gt;Work in motion.&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;Preview three design frames, or jump straight to the projects.&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;control primary&quot; id=&quot;launch&quot; aria-haspopup=&quot;dialog&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M8 4v16l12-8z&quot;/&gt;&lt;/svg&gt;Preview reel&lt;/button&gt;
+&lt;a class=&quot;control&quot; id=&quot;browse&quot; href=&quot;#work&quot;&gt;Browse projects&lt;/a&gt;
+&lt;/div&gt;
+&lt;section id=&quot;work&quot; tabindex=&quot;-1&quot; aria-labelledby=&quot;work-title&quot;&gt;&lt;h2 id=&quot;work-title&quot;&gt;Selected projects&lt;/h2&gt;&lt;p&gt;Northline identity · Field Notes editorial · Sunroom launch&lt;/p&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;dialog id=&quot;reel&quot; aria-labelledby=&quot;reel-title&quot;&gt;
+&lt;div class=&quot;head&quot;&gt;&lt;h2 id=&quot;reel-title&quot;&gt;Sample reel&lt;/h2&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button class=&quot;control&quot; autofocus&gt;Close&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;
+&lt;div class=&quot;art&quot; data-frame=&quot;0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;caption&quot; class=&quot;caption&quot; role=&quot;status&quot;&gt;Frame 1 of 3: Opening mark&lt;/p&gt;
+&lt;div class=&quot;scenes&quot; role=&quot;group&quot; aria-label=&quot;Reel frames&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;0&quot; aria-pressed=&quot;true&quot;&gt;Frame 1&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;1&quot; aria-pressed=&quot;false&quot;&gt;Frame 2&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;Frame 3&lt;/button&gt;
+&lt;/div&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+const launch=document.querySelector(&#x27;#launch&#x27;);
+const reel=document.querySelector(&#x27;#reel&#x27;);
+const art=reel.querySelector(&#x27;.art&#x27;);
+const caption=reel.querySelector(&#x27;#caption&#x27;);
+const scenes=[...reel.querySelectorAll(&#x27;[data-scene]&#x27;)];
+const names=[&#x27;Opening mark&#x27;,&#x27;Color study&#x27;,&#x27;End frame&#x27;];
+launch.addEventListener(&#x27;click&#x27;,()=&gt;{if(!reel.open) reel.showModal()});
+reel.addEventListener(&#x27;close&#x27;,()=&gt;launch.focus());
+document.querySelector(&#x27;#browse&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;document.querySelector(&#x27;#work&#x27;).focus({preventScroll:true}));
+scenes.forEach(btn=&gt;btn.addEventListener(&#x27;click&#x27;,()=&gt;{
+  const i=Number(btn.dataset.scene);
+  if(art.dataset.frame===String(i)) return;
+  art.dataset.frame=String(i);
+  scenes.forEach((scene,j)=&gt;scene.setAttribute(&#x27;aria-pressed&#x27;,String(i===j)));
+  caption.textContent=&#x27;Frame &#x27;+(i+1)+&#x27; of 3: &#x27;+names[i];
+}));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;p class=&quot;tag&quot;&gt;Sample studio · Two routes&lt;/p&gt;
+&lt;h1&gt;Work in motion.&lt;/h1&gt;
+&lt;p class=&quot;lead&quot;&gt;Preview three design frames, or jump straight to the projects.&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;control primary&quot; id=&quot;launch&quot; aria-haspopup=&quot;dialog&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot; fill=&quot;currentColor&quot;&gt;&lt;path d=&quot;M8 4v16l12-8z&quot;/&gt;&lt;/svg&gt;Preview reel&lt;/button&gt;
+&lt;a class=&quot;control&quot; id=&quot;browse&quot; href=&quot;#work&quot;&gt;Browse projects&lt;/a&gt;
+&lt;/div&gt;
+&lt;section id=&quot;work&quot; tabindex=&quot;-1&quot; aria-labelledby=&quot;work-title&quot;&gt;&lt;h2 id=&quot;work-title&quot;&gt;Selected projects&lt;/h2&gt;&lt;p&gt;Northline identity · Field Notes editorial · Sunroom launch&lt;/p&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;dialog id=&quot;reel&quot; aria-labelledby=&quot;reel-title&quot;&gt;
+&lt;div class=&quot;head&quot;&gt;&lt;h2 id=&quot;reel-title&quot;&gt;Sample reel&lt;/h2&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button class=&quot;control&quot; autofocus&gt;Close&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;
+&lt;div class=&quot;art&quot; data-frame=&quot;0&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;caption&quot; class=&quot;caption&quot; role=&quot;status&quot;&gt;Frame 1 of 3: Opening mark&lt;/p&gt;
+&lt;div class=&quot;scenes&quot; role=&quot;group&quot; aria-label=&quot;Reel frames&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;0&quot; aria-pressed=&quot;true&quot;&gt;Frame 1&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;1&quot; aria-pressed=&quot;false&quot;&gt;Frame 2&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;control&quot; data-scene=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;Frame 3&lt;/button&gt;
+&lt;/div&gt;
+&lt;/dialog&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>:root{color-scheme:light;--paper:#f4f0e6;--ink:#202a24;--accent:#e1ff73;--rim:#536357}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{max-width:39rem;margin:auto;padding:1.35rem 1.2rem 1rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1;letter-spacing:-.065em}
+.tag{font-size:.72rem;letter-spacing:.14em;font-weight:750;text-transform:uppercase}
+.lead{margin:.55rem 0 .9rem}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.control{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.45rem .85rem;border:1px solid var(--rim);border-radius:.5rem;background:white;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--accent)}
+.primary svg{width:1.05rem;height:1.05rem;transition:transform 160ms ease-out}
+.primary:focus-visible svg,.primary:hover svg{transform:translateX(3px)}
+:focus-visible,#work:focus{outline:3px solid #325a42;outline-offset:3px}
+#work{margin-top:1.05rem;padding:.65rem .75rem;border:1px solid #9ba99d;border-radius:.45rem}
+#work h2{font-size:1rem}
+#work p{font-size:.88rem}
+#work:target{background:white}
+dialog{width:min(29rem,calc(100% - 2rem));max-height:calc(100% - 1.5rem);border:1px solid var(--rim);border-radius:.75rem;padding:.85rem;background:var(--paper);color:var(--ink)}
+dialog[open]{animation:arrive 190ms ease-out}
+dialog::backdrop{background:rgb(26 39 30 / 65%)}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+.head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.head h2{font-size:1.1rem}
+.art{height:clamp(63px,27dvh,114px);border-radius:.4rem;background:#233e35;overflow:hidden;position:relative;isolation:isolate}
+.art::before,.art::after{content:&quot;&quot;;position:absolute;inset:11% 28%;border-radius:50%;background:#e1ff73;transform:skew(-26deg) translateX(-29%);transition:transform 240ms ease-out,background-color 240ms ease-out}
+.art::after{background:#71cfaa;transform:skew(-20deg) translateX(32%);mix-blend-mode:screen}
+.art[data-frame=&quot;1&quot;]::before{transform:translateX(-26%) scale(.8);background:#efb790}
+.art[data-frame=&quot;1&quot;]::after{transform:translateX(26%) rotate(30deg) scale(.9);background:#4b9178}
+.art[data-frame=&quot;2&quot;]::before{transform:skew(27deg) scale(.8);background:#d0c9ff}
+.art[data-frame=&quot;2&quot;]::after{transform:skew(-27deg) scale(.74);background:#438ead}
+.caption{margin:.45rem 0}
+.scenes{display:flex;gap:.35rem;flex-wrap:wrap}
+.scenes button[aria-pressed=&quot;true&quot;]{background:var(--accent);border-color:#233e35}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.primary:hover svg,.primary:focus-visible svg{transform:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>const launch=document.querySelector(&#x27;#launch&#x27;);
+const reel=document.querySelector(&#x27;#reel&#x27;);
+const art=reel.querySelector(&#x27;.art&#x27;);
+const caption=reel.querySelector(&#x27;#caption&#x27;);
+const scenes=[...reel.querySelectorAll(&#x27;[data-scene]&#x27;)];
+const names=[&#x27;Opening mark&#x27;,&#x27;Color study&#x27;,&#x27;End frame&#x27;];
+launch.addEventListener(&#x27;click&#x27;,()=&gt;{if(!reel.open) reel.showModal()});
+reel.addEventListener(&#x27;close&#x27;,()=&gt;launch.focus());
+document.querySelector(&#x27;#browse&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;document.querySelector(&#x27;#work&#x27;).focus({preventScroll:true}));
+scenes.forEach(btn=&gt;btn.addEventListener(&#x27;click&#x27;,()=&gt;{
+  const i=Number(btn.dataset.scene);
+  if(art.dataset.frame===String(i)) return;
+  art.dataset.frame=String(i);
+  scenes.forEach((scene,j)=&gt;scene.setAttribute(&#x27;aria-pressed&#x27;,String(i===j)));
+  caption.textContent=&#x27;Frame &#x27;+(i+1)+&#x27; of 3: &#x27;+names[i];
+}));</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">

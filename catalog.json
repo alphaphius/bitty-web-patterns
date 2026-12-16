@@ -101,5 +101,16 @@
     "source": "https://www.awwwards.com/sites/orchestrated",
     "observation": "Orchestrated showcases motion-led microinteractions. The layered face borrows the visual principle of Codrops’ Pandora study; all press behavior and timing here are original.",
     "frameHeight": 325
+  },
+  {
+    "slug": "reel-or-work",
+    "category": "Buttons",
+    "title": "Reel or Work",
+    "description": "Open an optional reel without interrupting the direct route to projects.",
+    "use": "A visual preview helps some visitors, while others want to browse immediately.",
+    "avoid": "Essential product details exist only inside the preview.",
+    "source": "https://www.awwwards.com/sites/supersweet-motion-pictures-r",
+    "observation": "Supersweet combines a reel-led opening with separate Portfolio and project links. The modal, artwork and frame controls are original to this example.",
+    "frameHeight": 355
   }
 ]
