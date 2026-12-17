@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Preview Button</title>
+<style>
+:root{color-scheme:dark;--bg:#151422;--ink:#f3edf9;--quiet:#c1b5cc;--accent:#ffe0a1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:1rem/1.45 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+main{width:min(100%,32rem);padding:1rem 1.2rem}
+.kicker,h1,p{margin:0}
+.kicker{font-size:.72rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.18rem 0 .45rem;font-size:clamp(1.5rem,7vw,2.35rem);letter-spacing:-.05em;line-height:1.1}
+.hint,#status{font-size:.88rem;color:var(--quiet)}
+button{min-width:10.5rem;min-height:48px;margin:.85rem 0 .55rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.45rem .85rem;border:1px solid var(--accent);border-radius:.45rem;background:var(--accent);color:#24192a;font:inherit;font-weight:750;cursor:pointer}
+button[data-state="playing"]{background:#3a2c42;color:var(--ink)}
+button:focus-visible{outline:3px solid #d7bbff;outline-offset:4px}
+button[aria-disabled="true"]{cursor:wait}
+.meter{display:flex;gap:2px;align-items:center;justify-content:center;width:1.1rem;height:1.1rem}
+.meter span{width:2px;height:10px;background:currentColor;border-radius:3px;transform:scaleY(.4)}
+.meter span:nth-child(2){transform:scaleY(.7)}
+button[data-state="playing"] .meter span{animation:pulse .46s ease-in-out 2 alternate;transform:scaleY(1)}
+button[data-state="playing"] .meter span:nth-child(2){animation-delay:.09s}
+button[data-state="playing"] .meter span:nth-child(3){animation-delay:.17s}
+@keyframes pulse{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){button[data-state="playing"] .meter span{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Listening room</p>
+<h1>Give sound a clear start.</h1>
+<p class="hint" id="hint">Optional preview: a quiet, one-second tone. Nothing plays on page load.</p>
+<button type="button" aria-describedby="hint" id="preview" data-state="idle"><span class="meter" aria-hidden="true"><span></span><span></span><span></span></span><span id="label">Play tone</span></button>
+<p id="status" role="status">Sound is off.</p>
+</main>
+<script>
+const button=document.querySelector('#preview');
+const label=document.querySelector('#label');
+const status=document.querySelector('#status');
+let ctx, current, state='idle', generation=0;
+
+function show(next,text){
+  state=next;
+  button.dataset.state=next;
+  button.setAttribute('aria-disabled',String(next==='starting'));
+  label.textContent=next==='playing'?'Stop tone':next==='starting'?'Starting sound':'Play tone';
+  status.textContent=text;
+}
+
+function stop(text){
+  generation++;
+  if(current){const run=current;current=null;try{run.stop()}catch{}}
+  show('idle',text);
+}
+
+button.addEventListener('click',async()=>{
+  if(state==='starting')return;
+  if(state==='playing'){stop('Preview stopped.');return}
+  const mine=++generation;
+  show('starting','Preparing the preview.');
+  try{
+    ctx??=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state!=='running')await ctx.resume();
+    if(mine!==generation)return;
+    const start=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(330,start);
+    osc.frequency.setValueAtTime(440,start+.34);
+    osc.frequency.setValueAtTime(392,start+.63);
+    gain.gain.setValueAtTime(0,start);
+    gain.gain.linearRampToValueAtTime(.035,start+.08);
+    gain.gain.linearRampToValueAtTime(.028,start+.78);
+    gain.gain.linearRampToValueAtTime(0,start+1.02);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    current=osc;
+    osc.onended=()=>{
+      osc.disconnect();gain.disconnect();
+      if(current!==osc)return;
+      current=null;
+      show('idle','Preview finished. Sound is off.');
+    };
+    osc.start(start);osc.stop(start+1.03);
+    show('playing','Playing the sound preview.');
+  }catch{
+    if(mine===generation)stop('Audio could not start in this browser.');
+  }
+});
+window.addEventListener('pagehide',()=>{if(state!=='idle')stop('Sound is off.')});
+</script>
+</body>
+</html>

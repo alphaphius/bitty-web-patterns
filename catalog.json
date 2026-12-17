@@ -112,5 +112,16 @@
     "source": "https://www.awwwards.com/sites/supersweet-motion-pictures-r",
     "observation": "Supersweet combines a reel-led opening with separate Portfolio and project links. The modal, artwork and frame controls are original to this example.",
     "frameHeight": 355
+  },
+  {
+    "slug": "sound-preview-button",
+    "category": "Buttons",
+    "title": "Sound Preview Button",
+    "description": "Keep the page silent until someone starts a short sound. Give playback a clear stop and a visible status.",
+    "use": "Sound is an optional sample in a music, product, or portfolio experience.",
+    "avoid": "Important content is available only in audio, or the preview interrupts another task.",
+    "source": "https://www.awwwards.com/sites/openstate",
+    "observation": "OPENSTATE_ exposes named sound controls alongside its music experience. The demo adapts that idea with an original quiet tone, no autoplay, and explicit playback feedback.",
+    "frameHeight": 255
   }
 ]

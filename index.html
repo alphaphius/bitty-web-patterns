@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>6</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>7</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>6 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>7 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -1022,6 +1022,277 @@ scenes.forEach(btn=&gt;btn.addEventListener(&#x27;click&#x27;,()=&gt;{
   scenes.forEach((scene,j)=&gt;scene.setAttribute(&#x27;aria-pressed&#x27;,String(i===j)));
   caption.textContent=&#x27;Frame &#x27;+(i+1)+&#x27; of 3: &#x27;+names[i];
 }));</code></pre></details>
+ </article>
+<article class="card" id="sound-preview-button">
+ <div class="intro"><p class="overline">13 / Buttons</p><h3>Sound Preview Button</h3><p>Keep the page silent until someone starts a short sound. Give playback a clear stop and a visible status.</p></div>
+ <iframe title="Demo: Sound Preview Button" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Sound Preview Button&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:dark;--bg:#151422;--ink:#f3edf9;--quiet:#c1b5cc;--accent:#ffe0a1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,32rem);padding:1rem 1.2rem}
+.kicker,h1,p{margin:0}
+.kicker{font-size:.72rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.18rem 0 .45rem;font-size:clamp(1.5rem,7vw,2.35rem);letter-spacing:-.05em;line-height:1.1}
+.hint,#status{font-size:.88rem;color:var(--quiet)}
+button{min-width:10.5rem;min-height:48px;margin:.85rem 0 .55rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.45rem .85rem;border:1px solid var(--accent);border-radius:.45rem;background:var(--accent);color:#24192a;font:inherit;font-weight:750;cursor:pointer}
+button[data-state=&quot;playing&quot;]{background:#3a2c42;color:var(--ink)}
+button:focus-visible{outline:3px solid #d7bbff;outline-offset:4px}
+button[aria-disabled=&quot;true&quot;]{cursor:wait}
+.meter{display:flex;gap:2px;align-items:center;justify-content:center;width:1.1rem;height:1.1rem}
+.meter span{width:2px;height:10px;background:currentColor;border-radius:3px;transform:scaleY(.4)}
+.meter span:nth-child(2){transform:scaleY(.7)}
+button[data-state=&quot;playing&quot;] .meter span{animation:pulse .46s ease-in-out 2 alternate;transform:scaleY(1)}
+button[data-state=&quot;playing&quot;] .meter span:nth-child(2){animation-delay:.09s}
+button[data-state=&quot;playing&quot;] .meter span:nth-child(3){animation-delay:.17s}
+@keyframes pulse{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){button[data-state=&quot;playing&quot;] .meter span{animation:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;kicker&quot;&gt;Listening room&lt;/p&gt;
+&lt;h1&gt;Give sound a clear start.&lt;/h1&gt;
+&lt;p class=&quot;hint&quot; id=&quot;hint&quot;&gt;Optional preview: a quiet, one-second tone. Nothing plays on page load.&lt;/p&gt;
+&lt;button type=&quot;button&quot; aria-describedby=&quot;hint&quot; id=&quot;preview&quot; data-state=&quot;idle&quot;&gt;&lt;span class=&quot;meter&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span id=&quot;label&quot;&gt;Play tone&lt;/span&gt;&lt;/button&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;Sound is off.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const button=document.querySelector(&#x27;#preview&#x27;);
+const label=document.querySelector(&#x27;#label&#x27;);
+const status=document.querySelector(&#x27;#status&#x27;);
+let ctx, current, state=&#x27;idle&#x27;, generation=0;
+
+function show(next,text){
+  state=next;
+  button.dataset.state=next;
+  button.setAttribute(&#x27;aria-disabled&#x27;,String(next===&#x27;starting&#x27;));
+  label.textContent=next===&#x27;playing&#x27;?&#x27;Stop tone&#x27;:next===&#x27;starting&#x27;?&#x27;Starting sound&#x27;:&#x27;Play tone&#x27;;
+  status.textContent=text;
+}
+
+function stop(text){
+  generation++;
+  if(current){const run=current;current=null;try{run.stop()}catch{}}
+  show(&#x27;idle&#x27;,text);
+}
+
+button.addEventListener(&#x27;click&#x27;,async()=&gt;{
+  if(state===&#x27;starting&#x27;)return;
+  if(state===&#x27;playing&#x27;){stop(&#x27;Preview stopped.&#x27;);return}
+  const mine=++generation;
+  show(&#x27;starting&#x27;,&#x27;Preparing the preview.&#x27;);
+  try{
+    ctx??=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state!==&#x27;running&#x27;)await ctx.resume();
+    if(mine!==generation)return;
+    const start=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.type=&#x27;sine&#x27;;
+    osc.frequency.setValueAtTime(330,start);
+    osc.frequency.setValueAtTime(440,start+.34);
+    osc.frequency.setValueAtTime(392,start+.63);
+    gain.gain.setValueAtTime(0,start);
+    gain.gain.linearRampToValueAtTime(.035,start+.08);
+    gain.gain.linearRampToValueAtTime(.028,start+.78);
+    gain.gain.linearRampToValueAtTime(0,start+1.02);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    current=osc;
+    osc.onended=()=&gt;{
+      osc.disconnect();gain.disconnect();
+      if(current!==osc)return;
+      current=null;
+      show(&#x27;idle&#x27;,&#x27;Preview finished. Sound is off.&#x27;);
+    };
+    osc.start(start);osc.stop(start+1.03);
+    show(&#x27;playing&#x27;,&#x27;Playing the sound preview.&#x27;);
+  }catch{
+    if(mine===generation)stop(&#x27;Audio could not start in this browser.&#x27;);
+  }
+});
+window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(state!==&#x27;idle&#x27;)stop(&#x27;Sound is off.&#x27;)});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" style="--frame-height:255px"></iframe>
+ <div class="notes"><strong>Use when</strong> Sound is an optional sample in a music, product, or portfolio experience.<br><strong>Avoid when</strong> Important content is available only in audio, or the preview interrupts another task. · <a href="https://www.awwwards.com/sites/openstate">Reference</a><p class='observation'><strong>Source observation</strong> OPENSTATE_ exposes named sound controls alongside its music experience. The demo adapts that idea with an original quiet tone, no autoplay, and explicit playback feedback.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/sound-preview-button.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Sound Preview Button&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:dark;--bg:#151422;--ink:#f3edf9;--quiet:#c1b5cc;--accent:#ffe0a1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,32rem);padding:1rem 1.2rem}
+.kicker,h1,p{margin:0}
+.kicker{font-size:.72rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.18rem 0 .45rem;font-size:clamp(1.5rem,7vw,2.35rem);letter-spacing:-.05em;line-height:1.1}
+.hint,#status{font-size:.88rem;color:var(--quiet)}
+button{min-width:10.5rem;min-height:48px;margin:.85rem 0 .55rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.45rem .85rem;border:1px solid var(--accent);border-radius:.45rem;background:var(--accent);color:#24192a;font:inherit;font-weight:750;cursor:pointer}
+button[data-state=&quot;playing&quot;]{background:#3a2c42;color:var(--ink)}
+button:focus-visible{outline:3px solid #d7bbff;outline-offset:4px}
+button[aria-disabled=&quot;true&quot;]{cursor:wait}
+.meter{display:flex;gap:2px;align-items:center;justify-content:center;width:1.1rem;height:1.1rem}
+.meter span{width:2px;height:10px;background:currentColor;border-radius:3px;transform:scaleY(.4)}
+.meter span:nth-child(2){transform:scaleY(.7)}
+button[data-state=&quot;playing&quot;] .meter span{animation:pulse .46s ease-in-out 2 alternate;transform:scaleY(1)}
+button[data-state=&quot;playing&quot;] .meter span:nth-child(2){animation-delay:.09s}
+button[data-state=&quot;playing&quot;] .meter span:nth-child(3){animation-delay:.17s}
+@keyframes pulse{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){button[data-state=&quot;playing&quot;] .meter span{animation:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;kicker&quot;&gt;Listening room&lt;/p&gt;
+&lt;h1&gt;Give sound a clear start.&lt;/h1&gt;
+&lt;p class=&quot;hint&quot; id=&quot;hint&quot;&gt;Optional preview: a quiet, one-second tone. Nothing plays on page load.&lt;/p&gt;
+&lt;button type=&quot;button&quot; aria-describedby=&quot;hint&quot; id=&quot;preview&quot; data-state=&quot;idle&quot;&gt;&lt;span class=&quot;meter&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span id=&quot;label&quot;&gt;Play tone&lt;/span&gt;&lt;/button&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;Sound is off.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const button=document.querySelector(&#x27;#preview&#x27;);
+const label=document.querySelector(&#x27;#label&#x27;);
+const status=document.querySelector(&#x27;#status&#x27;);
+let ctx, current, state=&#x27;idle&#x27;, generation=0;
+
+function show(next,text){
+  state=next;
+  button.dataset.state=next;
+  button.setAttribute(&#x27;aria-disabled&#x27;,String(next===&#x27;starting&#x27;));
+  label.textContent=next===&#x27;playing&#x27;?&#x27;Stop tone&#x27;:next===&#x27;starting&#x27;?&#x27;Starting sound&#x27;:&#x27;Play tone&#x27;;
+  status.textContent=text;
+}
+
+function stop(text){
+  generation++;
+  if(current){const run=current;current=null;try{run.stop()}catch{}}
+  show(&#x27;idle&#x27;,text);
+}
+
+button.addEventListener(&#x27;click&#x27;,async()=&gt;{
+  if(state===&#x27;starting&#x27;)return;
+  if(state===&#x27;playing&#x27;){stop(&#x27;Preview stopped.&#x27;);return}
+  const mine=++generation;
+  show(&#x27;starting&#x27;,&#x27;Preparing the preview.&#x27;);
+  try{
+    ctx??=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state!==&#x27;running&#x27;)await ctx.resume();
+    if(mine!==generation)return;
+    const start=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.type=&#x27;sine&#x27;;
+    osc.frequency.setValueAtTime(330,start);
+    osc.frequency.setValueAtTime(440,start+.34);
+    osc.frequency.setValueAtTime(392,start+.63);
+    gain.gain.setValueAtTime(0,start);
+    gain.gain.linearRampToValueAtTime(.035,start+.08);
+    gain.gain.linearRampToValueAtTime(.028,start+.78);
+    gain.gain.linearRampToValueAtTime(0,start+1.02);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    current=osc;
+    osc.onended=()=&gt;{
+      osc.disconnect();gain.disconnect();
+      if(current!==osc)return;
+      current=null;
+      show(&#x27;idle&#x27;,&#x27;Preview finished. Sound is off.&#x27;);
+    };
+    osc.start(start);osc.stop(start+1.03);
+    show(&#x27;playing&#x27;,&#x27;Playing the sound preview.&#x27;);
+  }catch{
+    if(mine===generation)stop(&#x27;Audio could not start in this browser.&#x27;);
+  }
+});
+window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(state!==&#x27;idle&#x27;)stop(&#x27;Sound is off.&#x27;)});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;p class=&quot;kicker&quot;&gt;Listening room&lt;/p&gt;
+&lt;h1&gt;Give sound a clear start.&lt;/h1&gt;
+&lt;p class=&quot;hint&quot; id=&quot;hint&quot;&gt;Optional preview: a quiet, one-second tone. Nothing plays on page load.&lt;/p&gt;
+&lt;button type=&quot;button&quot; aria-describedby=&quot;hint&quot; id=&quot;preview&quot; data-state=&quot;idle&quot;&gt;&lt;span class=&quot;meter&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span id=&quot;label&quot;&gt;Play tone&lt;/span&gt;&lt;/button&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;Sound is off.&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>:root{color-scheme:dark;--bg:#151422;--ink:#f3edf9;--quiet:#c1b5cc;--accent:#ffe0a1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,32rem);padding:1rem 1.2rem}
+.kicker,h1,p{margin:0}
+.kicker{font-size:.72rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.18rem 0 .45rem;font-size:clamp(1.5rem,7vw,2.35rem);letter-spacing:-.05em;line-height:1.1}
+.hint,#status{font-size:.88rem;color:var(--quiet)}
+button{min-width:10.5rem;min-height:48px;margin:.85rem 0 .55rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.45rem .85rem;border:1px solid var(--accent);border-radius:.45rem;background:var(--accent);color:#24192a;font:inherit;font-weight:750;cursor:pointer}
+button[data-state=&quot;playing&quot;]{background:#3a2c42;color:var(--ink)}
+button:focus-visible{outline:3px solid #d7bbff;outline-offset:4px}
+button[aria-disabled=&quot;true&quot;]{cursor:wait}
+.meter{display:flex;gap:2px;align-items:center;justify-content:center;width:1.1rem;height:1.1rem}
+.meter span{width:2px;height:10px;background:currentColor;border-radius:3px;transform:scaleY(.4)}
+.meter span:nth-child(2){transform:scaleY(.7)}
+button[data-state=&quot;playing&quot;] .meter span{animation:pulse .46s ease-in-out 2 alternate;transform:scaleY(1)}
+button[data-state=&quot;playing&quot;] .meter span:nth-child(2){animation-delay:.09s}
+button[data-state=&quot;playing&quot;] .meter span:nth-child(3){animation-delay:.17s}
+@keyframes pulse{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){button[data-state=&quot;playing&quot;] .meter span{animation:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>const button=document.querySelector(&#x27;#preview&#x27;);
+const label=document.querySelector(&#x27;#label&#x27;);
+const status=document.querySelector(&#x27;#status&#x27;);
+let ctx, current, state=&#x27;idle&#x27;, generation=0;
+
+function show(next,text){
+  state=next;
+  button.dataset.state=next;
+  button.setAttribute(&#x27;aria-disabled&#x27;,String(next===&#x27;starting&#x27;));
+  label.textContent=next===&#x27;playing&#x27;?&#x27;Stop tone&#x27;:next===&#x27;starting&#x27;?&#x27;Starting sound&#x27;:&#x27;Play tone&#x27;;
+  status.textContent=text;
+}
+
+function stop(text){
+  generation++;
+  if(current){const run=current;current=null;try{run.stop()}catch{}}
+  show(&#x27;idle&#x27;,text);
+}
+
+button.addEventListener(&#x27;click&#x27;,async()=&gt;{
+  if(state===&#x27;starting&#x27;)return;
+  if(state===&#x27;playing&#x27;){stop(&#x27;Preview stopped.&#x27;);return}
+  const mine=++generation;
+  show(&#x27;starting&#x27;,&#x27;Preparing the preview.&#x27;);
+  try{
+    ctx??=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state!==&#x27;running&#x27;)await ctx.resume();
+    if(mine!==generation)return;
+    const start=ctx.currentTime, osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.type=&#x27;sine&#x27;;
+    osc.frequency.setValueAtTime(330,start);
+    osc.frequency.setValueAtTime(440,start+.34);
+    osc.frequency.setValueAtTime(392,start+.63);
+    gain.gain.setValueAtTime(0,start);
+    gain.gain.linearRampToValueAtTime(.035,start+.08);
+    gain.gain.linearRampToValueAtTime(.028,start+.78);
+    gain.gain.linearRampToValueAtTime(0,start+1.02);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    current=osc;
+    osc.onended=()=&gt;{
+      osc.disconnect();gain.disconnect();
+      if(current!==osc)return;
+      current=null;
+      show(&#x27;idle&#x27;,&#x27;Preview finished. Sound is off.&#x27;);
+    };
+    osc.start(start);osc.stop(start+1.03);
+    show(&#x27;playing&#x27;,&#x27;Playing the sound preview.&#x27;);
+  }catch{
+    if(mine===generation)stop(&#x27;Audio could not start in this browser.&#x27;);
+  }
+});
+window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(state!==&#x27;idle&#x27;)stop(&#x27;Sound is off.&#x27;)});</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">
