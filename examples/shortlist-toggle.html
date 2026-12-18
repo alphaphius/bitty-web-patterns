@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shortlist Toggle</title>
+<style>
+:root{color-scheme:light;--paper:#f5f0e5;--ink:#302b24;--accent:#164738;--line:#ab9a80;--mint:#d7edde}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+main{width:min(100%,38rem);margin:auto;padding:1rem}
+h1,h2,p{margin:0}
+.eyebrow{color:var(--accent);font-weight:750;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);letter-spacing:-.05em;line-height:1.12;margin:.25rem 0 .35rem}
+.options{display:grid;gap:.4rem;margin:.65rem 0}
+.option{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.28rem .65rem;background:#fffdf8;border:1px solid var(--line);padding:.3rem .55rem;border-radius:.55rem}
+.option h2,.summary h2{font-size:.94rem}
+button{min-width:6.8rem;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:.38rem;border:1px solid var(--accent);border-radius:.4rem;background:#fff;color:var(--accent);font:inherit;font-size:.88rem;font-weight:750;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #943a12;outline-offset:3px}
+button[aria-pressed="true"]{background:var(--mint)}
+button svg{width:16px;height:16px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed="true"] svg{fill:currentColor;animation:stamp 210ms ease-out}
+@keyframes stamp{45%{transform:scale(1.23)}}
+.summary{border-top:1px solid var(--line);padding-top:.45rem}
+.summary ul{margin:.25rem 0 .3rem;padding-left:1.25rem;font-size:.86rem}
+.summary ul[hidden]{display:none}
+#status{min-height:1.4em;font-size:.85rem;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){button[aria-pressed="true"] svg{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Trip planner · Reversible action</p>
+<h1>Save ideas for later.</h1>
+<p>Save only the stops you want to compare. Press again to remove one.</p>
+<div class="options">
+<div class="option"><h2>Lake walk</h2><button type="button" aria-label="Save Lake walk" aria-pressed="false" data-id="lake"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z"/></svg><span aria-hidden="true">Save</span></button></div>
+<div class="option"><h2>Hill market</h2><button type="button" aria-label="Save Hill market" aria-pressed="false" data-id="hill"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.8-4 2.8z"/></svg><span aria-hidden="true">Save</span></button></div>
+</div>
+<section class="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Shortlist <span id="count">(0)</span></h2>
+<ul id="items" hidden></ul>
+<p id="status" role="status">No stops saved yet.</p>
+</section>
+</main>
+<script>
+const names={lake:'Lake walk',hill:'Hill market'};
+const selected=new Set();
+const count=document.querySelector('#count');
+const list=document.querySelector('#items');
+const status=document.querySelector('#status');
+const buttons=[...document.querySelectorAll('button[data-id]')];
+for(const button of buttons){
+  button.addEventListener('click',()=>{
+    const id=button.dataset.id;
+    const adding=!selected.has(id);
+    if(adding)selected.add(id);else selected.delete(id);
+    button.setAttribute('aria-pressed',String(adding));
+    button.querySelector('span').textContent=adding?'Saved':'Save';
+    list.replaceChildren(...[...selected].map(key=>{
+      const item=document.createElement('li');
+      item.textContent=names[key];
+      return item;
+    }));
+    list.hidden=selected.size===0;
+    count.textContent='('+selected.size+')';
+    status.textContent=names[id]+(adding?' added.':' removed.')+' '+selected.size+' saved.';
+  });
+}
+</script>
+</body>
+</html>

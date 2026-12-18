@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>7</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>8</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>7 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>8 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -1293,6 +1293,211 @@ button.addEventListener(&#x27;click&#x27;,async()=&gt;{
   }
 });
 window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(state!==&#x27;idle&#x27;)stop(&#x27;Sound is off.&#x27;)});</code></pre></details>
+ </article>
+<article class="card" id="shortlist-toggle">
+ <div class="intro"><p class="overline">14 / Buttons</p><h3>Shortlist Toggle</h3><p>Save or remove a choice in place, without leaving the list. The count, list, and message agree.</p></div>
+ <iframe title="Demo: Shortlist Toggle" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Shortlist Toggle&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--paper:#f5f0e5;--ink:#302b24;--accent:#164738;--line:#ab9a80;--mint:#d7edde}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,38rem);margin:auto;padding:1rem}
+h1,h2,p{margin:0}
+.eyebrow{color:var(--accent);font-weight:750;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);letter-spacing:-.05em;line-height:1.12;margin:.25rem 0 .35rem}
+.options{display:grid;gap:.4rem;margin:.65rem 0}
+.option{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.28rem .65rem;background:#fffdf8;border:1px solid var(--line);padding:.3rem .55rem;border-radius:.55rem}
+.option h2,.summary h2{font-size:.94rem}
+button{min-width:6.8rem;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:.38rem;border:1px solid var(--accent);border-radius:.4rem;background:#fff;color:var(--accent);font:inherit;font-size:.88rem;font-weight:750;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #943a12;outline-offset:3px}
+button[aria-pressed=&quot;true&quot;]{background:var(--mint)}
+button svg{width:16px;height:16px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed=&quot;true&quot;] svg{fill:currentColor;animation:stamp 210ms ease-out}
+@keyframes stamp{45%{transform:scale(1.23)}}
+.summary{border-top:1px solid var(--line);padding-top:.45rem}
+.summary ul{margin:.25rem 0 .3rem;padding-left:1.25rem;font-size:.86rem}
+.summary ul[hidden]{display:none}
+#status{min-height:1.4em;font-size:.85rem;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){button[aria-pressed=&quot;true&quot;] svg{animation:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;eyebrow&quot;&gt;Trip planner · Reversible action&lt;/p&gt;
+&lt;h1&gt;Save ideas for later.&lt;/h1&gt;
+&lt;p&gt;Save only the stops you want to compare. Press again to remove one.&lt;/p&gt;
+&lt;div class=&quot;options&quot;&gt;
+&lt;div class=&quot;option&quot;&gt;&lt;h2&gt;Lake walk&lt;/h2&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Save Lake walk&quot; aria-pressed=&quot;false&quot; data-id=&quot;lake&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2.5h8v11l-4-2.8-4 2.8z&quot;/&gt;&lt;/svg&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;option&quot;&gt;&lt;h2&gt;Hill market&lt;/h2&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Save Hill market&quot; aria-pressed=&quot;false&quot; data-id=&quot;hill&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2.5h8v11l-4-2.8-4 2.8z&quot;/&gt;&lt;/svg&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;section class=&quot;summary&quot; aria-labelledby=&quot;summary-title&quot;&gt;
+&lt;h2 id=&quot;summary-title&quot;&gt;Shortlist &lt;span id=&quot;count&quot;&gt;(0)&lt;/span&gt;&lt;/h2&gt;
+&lt;ul id=&quot;items&quot; hidden&gt;&lt;/ul&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;No stops saved yet.&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const names={lake:&#x27;Lake walk&#x27;,hill:&#x27;Hill market&#x27;};
+const selected=new Set();
+const count=document.querySelector(&#x27;#count&#x27;);
+const list=document.querySelector(&#x27;#items&#x27;);
+const status=document.querySelector(&#x27;#status&#x27;);
+const buttons=[...document.querySelectorAll(&#x27;button[data-id]&#x27;)];
+for(const button of buttons){
+  button.addEventListener(&#x27;click&#x27;,()=&gt;{
+    const id=button.dataset.id;
+    const adding=!selected.has(id);
+    if(adding)selected.add(id);else selected.delete(id);
+    button.setAttribute(&#x27;aria-pressed&#x27;,String(adding));
+    button.querySelector(&#x27;span&#x27;).textContent=adding?&#x27;Saved&#x27;:&#x27;Save&#x27;;
+    list.replaceChildren(...[...selected].map(key=&gt;{
+      const item=document.createElement(&#x27;li&#x27;);
+      item.textContent=names[key];
+      return item;
+    }));
+    list.hidden=selected.size===0;
+    count.textContent=&#x27;(&#x27;+selected.size+&#x27;)&#x27;;
+    status.textContent=names[id]+(adding?&#x27; added.&#x27;:&#x27; removed.&#x27;)+&#x27; &#x27;+selected.size+&#x27; saved.&#x27;;
+  });
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" style="--frame-height:370px"></iframe>
+ <div class="notes"><strong>Use when</strong> People are gathering candidates before making a decision.<br><strong>Avoid when</strong> The first press places a booking or makes another irreversible change. · <a href="https://www.awwwards.com/sites/red-dot-tours">Reference</a><p class='observation'><strong>Source observation</strong> Red Dot Tours showcases saving favorite experiences and hotels to curate a trip. The control, motion and live feedback here are an original implementation.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/shortlist-toggle.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Shortlist Toggle&lt;/title&gt;
+&lt;style&gt;
+:root{color-scheme:light;--paper:#f5f0e5;--ink:#302b24;--accent:#164738;--line:#ab9a80;--mint:#d7edde}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,38rem);margin:auto;padding:1rem}
+h1,h2,p{margin:0}
+.eyebrow{color:var(--accent);font-weight:750;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);letter-spacing:-.05em;line-height:1.12;margin:.25rem 0 .35rem}
+.options{display:grid;gap:.4rem;margin:.65rem 0}
+.option{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.28rem .65rem;background:#fffdf8;border:1px solid var(--line);padding:.3rem .55rem;border-radius:.55rem}
+.option h2,.summary h2{font-size:.94rem}
+button{min-width:6.8rem;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:.38rem;border:1px solid var(--accent);border-radius:.4rem;background:#fff;color:var(--accent);font:inherit;font-size:.88rem;font-weight:750;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #943a12;outline-offset:3px}
+button[aria-pressed=&quot;true&quot;]{background:var(--mint)}
+button svg{width:16px;height:16px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed=&quot;true&quot;] svg{fill:currentColor;animation:stamp 210ms ease-out}
+@keyframes stamp{45%{transform:scale(1.23)}}
+.summary{border-top:1px solid var(--line);padding-top:.45rem}
+.summary ul{margin:.25rem 0 .3rem;padding-left:1.25rem;font-size:.86rem}
+.summary ul[hidden]{display:none}
+#status{min-height:1.4em;font-size:.85rem;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){button[aria-pressed=&quot;true&quot;] svg{animation:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;p class=&quot;eyebrow&quot;&gt;Trip planner · Reversible action&lt;/p&gt;
+&lt;h1&gt;Save ideas for later.&lt;/h1&gt;
+&lt;p&gt;Save only the stops you want to compare. Press again to remove one.&lt;/p&gt;
+&lt;div class=&quot;options&quot;&gt;
+&lt;div class=&quot;option&quot;&gt;&lt;h2&gt;Lake walk&lt;/h2&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Save Lake walk&quot; aria-pressed=&quot;false&quot; data-id=&quot;lake&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2.5h8v11l-4-2.8-4 2.8z&quot;/&gt;&lt;/svg&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;option&quot;&gt;&lt;h2&gt;Hill market&lt;/h2&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Save Hill market&quot; aria-pressed=&quot;false&quot; data-id=&quot;hill&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2.5h8v11l-4-2.8-4 2.8z&quot;/&gt;&lt;/svg&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;section class=&quot;summary&quot; aria-labelledby=&quot;summary-title&quot;&gt;
+&lt;h2 id=&quot;summary-title&quot;&gt;Shortlist &lt;span id=&quot;count&quot;&gt;(0)&lt;/span&gt;&lt;/h2&gt;
+&lt;ul id=&quot;items&quot; hidden&gt;&lt;/ul&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;No stops saved yet.&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const names={lake:&#x27;Lake walk&#x27;,hill:&#x27;Hill market&#x27;};
+const selected=new Set();
+const count=document.querySelector(&#x27;#count&#x27;);
+const list=document.querySelector(&#x27;#items&#x27;);
+const status=document.querySelector(&#x27;#status&#x27;);
+const buttons=[...document.querySelectorAll(&#x27;button[data-id]&#x27;)];
+for(const button of buttons){
+  button.addEventListener(&#x27;click&#x27;,()=&gt;{
+    const id=button.dataset.id;
+    const adding=!selected.has(id);
+    if(adding)selected.add(id);else selected.delete(id);
+    button.setAttribute(&#x27;aria-pressed&#x27;,String(adding));
+    button.querySelector(&#x27;span&#x27;).textContent=adding?&#x27;Saved&#x27;:&#x27;Save&#x27;;
+    list.replaceChildren(...[...selected].map(key=&gt;{
+      const item=document.createElement(&#x27;li&#x27;);
+      item.textContent=names[key];
+      return item;
+    }));
+    list.hidden=selected.size===0;
+    count.textContent=&#x27;(&#x27;+selected.size+&#x27;)&#x27;;
+    status.textContent=names[id]+(adding?&#x27; added.&#x27;:&#x27; removed.&#x27;)+&#x27; &#x27;+selected.size+&#x27; saved.&#x27;;
+  });
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;p class=&quot;eyebrow&quot;&gt;Trip planner · Reversible action&lt;/p&gt;
+&lt;h1&gt;Save ideas for later.&lt;/h1&gt;
+&lt;p&gt;Save only the stops you want to compare. Press again to remove one.&lt;/p&gt;
+&lt;div class=&quot;options&quot;&gt;
+&lt;div class=&quot;option&quot;&gt;&lt;h2&gt;Lake walk&lt;/h2&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Save Lake walk&quot; aria-pressed=&quot;false&quot; data-id=&quot;lake&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2.5h8v11l-4-2.8-4 2.8z&quot;/&gt;&lt;/svg&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;option&quot;&gt;&lt;h2&gt;Hill market&lt;/h2&gt;&lt;button type=&quot;button&quot; aria-label=&quot;Save Hill market&quot; aria-pressed=&quot;false&quot; data-id=&quot;hill&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 2.5h8v11l-4-2.8-4 2.8z&quot;/&gt;&lt;/svg&gt;&lt;span aria-hidden=&quot;true&quot;&gt;Save&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;section class=&quot;summary&quot; aria-labelledby=&quot;summary-title&quot;&gt;
+&lt;h2 id=&quot;summary-title&quot;&gt;Shortlist &lt;span id=&quot;count&quot;&gt;(0)&lt;/span&gt;&lt;/h2&gt;
+&lt;ul id=&quot;items&quot; hidden&gt;&lt;/ul&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;No stops saved yet.&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>:root{color-scheme:light;--paper:#f5f0e5;--ink:#302b24;--accent:#164738;--line:#ab9a80;--mint:#d7edde}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 &quot;Avenir Next&quot;,&quot;Segoe UI Variable&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif}
+main{width:min(100%,38rem);margin:auto;padding:1rem}
+h1,h2,p{margin:0}
+.eyebrow{color:var(--accent);font-weight:750;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);letter-spacing:-.05em;line-height:1.12;margin:.25rem 0 .35rem}
+.options{display:grid;gap:.4rem;margin:.65rem 0}
+.option{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.28rem .65rem;background:#fffdf8;border:1px solid var(--line);padding:.3rem .55rem;border-radius:.55rem}
+.option h2,.summary h2{font-size:.94rem}
+button{min-width:6.8rem;min-height:44px;display:inline-flex;justify-content:center;align-items:center;gap:.38rem;border:1px solid var(--accent);border-radius:.4rem;background:#fff;color:var(--accent);font:inherit;font-size:.88rem;font-weight:750;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #943a12;outline-offset:3px}
+button[aria-pressed=&quot;true&quot;]{background:var(--mint)}
+button svg{width:16px;height:16px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed=&quot;true&quot;] svg{fill:currentColor;animation:stamp 210ms ease-out}
+@keyframes stamp{45%{transform:scale(1.23)}}
+.summary{border-top:1px solid var(--line);padding-top:.45rem}
+.summary ul{margin:.25rem 0 .3rem;padding-left:1.25rem;font-size:.86rem}
+.summary ul[hidden]{display:none}
+#status{min-height:1.4em;font-size:.85rem;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){button[aria-pressed=&quot;true&quot;] svg{animation:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>const names={lake:&#x27;Lake walk&#x27;,hill:&#x27;Hill market&#x27;};
+const selected=new Set();
+const count=document.querySelector(&#x27;#count&#x27;);
+const list=document.querySelector(&#x27;#items&#x27;);
+const status=document.querySelector(&#x27;#status&#x27;);
+const buttons=[...document.querySelectorAll(&#x27;button[data-id]&#x27;)];
+for(const button of buttons){
+  button.addEventListener(&#x27;click&#x27;,()=&gt;{
+    const id=button.dataset.id;
+    const adding=!selected.has(id);
+    if(adding)selected.add(id);else selected.delete(id);
+    button.setAttribute(&#x27;aria-pressed&#x27;,String(adding));
+    button.querySelector(&#x27;span&#x27;).textContent=adding?&#x27;Saved&#x27;:&#x27;Save&#x27;;
+    list.replaceChildren(...[...selected].map(key=&gt;{
+      const item=document.createElement(&#x27;li&#x27;);
+      item.textContent=names[key];
+      return item;
+    }));
+    list.hidden=selected.size===0;
+    count.textContent=&#x27;(&#x27;+selected.size+&#x27;)&#x27;;
+    status.textContent=names[id]+(adding?&#x27; added.&#x27;:&#x27; removed.&#x27;)+&#x27; &#x27;+selected.size+&#x27; saved.&#x27;;
+  });
+}</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">

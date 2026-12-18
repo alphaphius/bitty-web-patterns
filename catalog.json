@@ -123,5 +123,16 @@
     "source": "https://www.awwwards.com/sites/openstate",
     "observation": "OPENSTATE_ exposes named sound controls alongside its music experience. The demo adapts that idea with an original quiet tone, no autoplay, and explicit playback feedback.",
     "frameHeight": 255
+  },
+  {
+    "slug": "shortlist-toggle",
+    "category": "Buttons",
+    "title": "Shortlist Toggle",
+    "description": "Save or remove a choice in place, without leaving the list. The count, list, and message agree.",
+    "use": "People are gathering candidates before making a decision.",
+    "avoid": "The first press places a booking or makes another irreversible change.",
+    "source": "https://www.awwwards.com/sites/red-dot-tours",
+    "observation": "Red Dot Tours showcases saving favorite experiences and hotels to curate a trip. The control, motion and live feedback here are an original implementation.",
+    "frameHeight": 370
   }
 ]
