@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>8</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>9</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>8 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>9 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li><li><a href="#skip-the-opening">Skip the Opening</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -1498,6 +1498,292 @@ for(const button of buttons){
     status.textContent=names[id]+(adding?&#x27; added.&#x27;:&#x27; removed.&#x27;)+&#x27; &#x27;+selected.size+&#x27; saved.&#x27;;
   });
 }</code></pre></details>
+ </article>
+<article class="card" id="skip-the-opening">
+ <div class="intro"><p class="overline">15 / Buttons</p><h3>Skip the Opening</h3><p>Make the collection available immediately. Let visitors play an optional title sequence and leave it at any moment.</p></div>
+ <iframe title="Demo: Skip the Opening" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Skip the Opening&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: clamp(.65rem, 3vw, 1.4rem); color: #efece5; background: #192423; font: 1rem/1.45 &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; }
+main { max-width: 52rem; margin: auto; border: 1px solid #5a6c65; background: #233431; }
+.stage { position: relative; display: grid; align-items: center; min-block-size: 12rem; padding: clamp(1rem, 4vw, 2.4rem); isolation: isolate; overflow: hidden; }
+.stage::after { content: &quot;&quot;; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(123deg, transparent 0 26px, #a4e5bd18 27px 28px); mask-image: linear-gradient(90deg, transparent 25%, black); }
+.stage[data-playing]::after { animation: sweep 2.4s ease-out 1; }
+.stage[data-playing] #opening { animation: appear .45s ease-out 1; }
+@keyframes sweep { from { transform: translateX(12%); opacity: .18; } to { transform: none; opacity: 1; } }
+@keyframes appear { from { transform: translateY(.35rem); opacity: .5; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-playing]::after, .stage[data-playing] #opening { animation: none; }
+}
+.tag { display: block; color: #b9eacb; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+.title, h1 { display: block; margin: .2rem 0; font-size: clamp(1.75rem, 6vw, 3rem); line-height: 1.06; letter-spacing: -.04em; font-weight: 750; }
+p { margin: .55rem 0 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; padding: .75rem; background: #192423; border-top: 1px solid #5a6c65; }
+button, .direct { min-height: 44px; padding: .55rem .85rem; border: 1px solid #87a196; border-radius: .35rem; background: transparent; color: #efece5; font: inherit; font-weight: 700; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+.direct { background: #c2ebad; border-color: #c2ebad; color: #18241a; }
+@media (hover: hover) { button:hover { background: #2d4540; } .direct:hover { background: #d9f6c9; } }
+:focus-visible, h1:focus { outline: 2px solid #fbe58b; outline-offset: 3px; }
+.status { min-height: 1.45em; margin: 0; padding: 0 .85rem .6rem; background: #192423; color: #cfddd4; font-size: .82rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;
+    &lt;div id=&quot;opening&quot; hidden&gt;
+      &lt;span class=&quot;tag&quot;&gt;Field Notes / Volume 04&lt;/span&gt;
+      &lt;strong class=&quot;title&quot;&gt;After the Rain&lt;/strong&gt;
+      &lt;p&gt;A short opening for a fictional collection.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;section id=&quot;collection&quot; aria-labelledby=&quot;collection-title&quot;&gt;
+      &lt;span class=&quot;tag&quot;&gt;Field Notes / Collection&lt;/span&gt;
+      &lt;h1 id=&quot;collection-title&quot; tabindex=&quot;-1&quot;&gt;After the Rain&lt;/h1&gt;
+      &lt;p&gt;Explore three studies: River, Canopy, and Mist.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;a href=&quot;#collection-title&quot; class=&quot;direct&quot; id=&quot;direct&quot;&gt;Go to collection&lt;/a&gt;
+    &lt;button type=&quot;button&quot; id=&quot;play&quot; hidden&gt;Play opening&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;status&quot; id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const stage = document.querySelector(&#x27;#stage&#x27;);
+const opening = document.querySelector(&#x27;#opening&#x27;);
+const collection = document.querySelector(&#x27;#collection&#x27;);
+const title = document.querySelector(&#x27;#collection-title&#x27;);
+const direct = document.querySelector(&#x27;#direct&#x27;);
+const play = document.querySelector(&#x27;#play&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const reduced = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let timer = null;
+
+function showCollection(message, moveFocus = false) {
+  clearTimeout(timer);
+  timer = null;
+  delete stage.dataset.playing;
+  opening.hidden = true;
+  collection.hidden = false;
+  direct.textContent = &#x27;Go to collection&#x27;;
+  if (moveFocus) title.focus();
+  status.textContent = message;
+}
+
+direct.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  event.preventDefault();
+  showCollection(timer === null ? &#x27;&#x27; : &#x27;Opening skipped.&#x27;, true);
+});
+
+play.hidden = false;
+play.addEventListener(&#x27;click&#x27;, () =&gt; {
+  if (reduced.matches) {
+    showCollection(&#x27;Motion reduced. Collection shown.&#x27;);
+    return;
+  }
+  if (timer !== null) return;
+  opening.hidden = false;
+  collection.hidden = true;
+  stage.dataset.playing = &#x27;&#x27;;
+  direct.textContent = &#x27;Skip to collection&#x27;;
+  status.textContent = &#x27;Opening playing.&#x27;;
+  timer = setTimeout(() =&gt; showCollection(&#x27;Opening ended.&#x27;), 2400);
+});
+
+reduced.addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  if (event.matches &amp;&amp; timer !== null) showCollection(&#x27;Motion reduced. Collection shown.&#x27;);
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" style="--frame-height:365px"></iframe>
+ <div class="notes"><strong>Use when</strong> A portfolio, exhibition, or campaign benefits from a short introduction, but visitors have a task they can start immediately.<br><strong>Avoid when</strong> The opening contains instructions people need to complete the main task. · <a href="https://www.awwwards.com/sites/the-sugar-coated-cult">Reference</a><p class='observation'><strong>Source observation</strong> The live Sugar Coated Cult homepage exposes a Skip the titles control and a direct route to its objects. This demo uses original artwork and makes playing the intro optional; it does not reproduce the original timing.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/skip-the-opening.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Skip the Opening&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: clamp(.65rem, 3vw, 1.4rem); color: #efece5; background: #192423; font: 1rem/1.45 &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; }
+main { max-width: 52rem; margin: auto; border: 1px solid #5a6c65; background: #233431; }
+.stage { position: relative; display: grid; align-items: center; min-block-size: 12rem; padding: clamp(1rem, 4vw, 2.4rem); isolation: isolate; overflow: hidden; }
+.stage::after { content: &quot;&quot;; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(123deg, transparent 0 26px, #a4e5bd18 27px 28px); mask-image: linear-gradient(90deg, transparent 25%, black); }
+.stage[data-playing]::after { animation: sweep 2.4s ease-out 1; }
+.stage[data-playing] #opening { animation: appear .45s ease-out 1; }
+@keyframes sweep { from { transform: translateX(12%); opacity: .18; } to { transform: none; opacity: 1; } }
+@keyframes appear { from { transform: translateY(.35rem); opacity: .5; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-playing]::after, .stage[data-playing] #opening { animation: none; }
+}
+.tag { display: block; color: #b9eacb; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+.title, h1 { display: block; margin: .2rem 0; font-size: clamp(1.75rem, 6vw, 3rem); line-height: 1.06; letter-spacing: -.04em; font-weight: 750; }
+p { margin: .55rem 0 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; padding: .75rem; background: #192423; border-top: 1px solid #5a6c65; }
+button, .direct { min-height: 44px; padding: .55rem .85rem; border: 1px solid #87a196; border-radius: .35rem; background: transparent; color: #efece5; font: inherit; font-weight: 700; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+.direct { background: #c2ebad; border-color: #c2ebad; color: #18241a; }
+@media (hover: hover) { button:hover { background: #2d4540; } .direct:hover { background: #d9f6c9; } }
+:focus-visible, h1:focus { outline: 2px solid #fbe58b; outline-offset: 3px; }
+.status { min-height: 1.45em; margin: 0; padding: 0 .85rem .6rem; background: #192423; color: #cfddd4; font-size: .82rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;
+    &lt;div id=&quot;opening&quot; hidden&gt;
+      &lt;span class=&quot;tag&quot;&gt;Field Notes / Volume 04&lt;/span&gt;
+      &lt;strong class=&quot;title&quot;&gt;After the Rain&lt;/strong&gt;
+      &lt;p&gt;A short opening for a fictional collection.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;section id=&quot;collection&quot; aria-labelledby=&quot;collection-title&quot;&gt;
+      &lt;span class=&quot;tag&quot;&gt;Field Notes / Collection&lt;/span&gt;
+      &lt;h1 id=&quot;collection-title&quot; tabindex=&quot;-1&quot;&gt;After the Rain&lt;/h1&gt;
+      &lt;p&gt;Explore three studies: River, Canopy, and Mist.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;a href=&quot;#collection-title&quot; class=&quot;direct&quot; id=&quot;direct&quot;&gt;Go to collection&lt;/a&gt;
+    &lt;button type=&quot;button&quot; id=&quot;play&quot; hidden&gt;Play opening&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;status&quot; id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const stage = document.querySelector(&#x27;#stage&#x27;);
+const opening = document.querySelector(&#x27;#opening&#x27;);
+const collection = document.querySelector(&#x27;#collection&#x27;);
+const title = document.querySelector(&#x27;#collection-title&#x27;);
+const direct = document.querySelector(&#x27;#direct&#x27;);
+const play = document.querySelector(&#x27;#play&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const reduced = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let timer = null;
+
+function showCollection(message, moveFocus = false) {
+  clearTimeout(timer);
+  timer = null;
+  delete stage.dataset.playing;
+  opening.hidden = true;
+  collection.hidden = false;
+  direct.textContent = &#x27;Go to collection&#x27;;
+  if (moveFocus) title.focus();
+  status.textContent = message;
+}
+
+direct.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  event.preventDefault();
+  showCollection(timer === null ? &#x27;&#x27; : &#x27;Opening skipped.&#x27;, true);
+});
+
+play.hidden = false;
+play.addEventListener(&#x27;click&#x27;, () =&gt; {
+  if (reduced.matches) {
+    showCollection(&#x27;Motion reduced. Collection shown.&#x27;);
+    return;
+  }
+  if (timer !== null) return;
+  opening.hidden = false;
+  collection.hidden = true;
+  stage.dataset.playing = &#x27;&#x27;;
+  direct.textContent = &#x27;Skip to collection&#x27;;
+  status.textContent = &#x27;Opening playing.&#x27;;
+  timer = setTimeout(() =&gt; showCollection(&#x27;Opening ended.&#x27;), 2400);
+});
+
+reduced.addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  if (event.matches &amp;&amp; timer !== null) showCollection(&#x27;Motion reduced. Collection shown.&#x27;);
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+  &lt;div class=&quot;stage&quot; id=&quot;stage&quot;&gt;
+    &lt;div id=&quot;opening&quot; hidden&gt;
+      &lt;span class=&quot;tag&quot;&gt;Field Notes / Volume 04&lt;/span&gt;
+      &lt;strong class=&quot;title&quot;&gt;After the Rain&lt;/strong&gt;
+      &lt;p&gt;A short opening for a fictional collection.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;section id=&quot;collection&quot; aria-labelledby=&quot;collection-title&quot;&gt;
+      &lt;span class=&quot;tag&quot;&gt;Field Notes / Collection&lt;/span&gt;
+      &lt;h1 id=&quot;collection-title&quot; tabindex=&quot;-1&quot;&gt;After the Rain&lt;/h1&gt;
+      &lt;p&gt;Explore three studies: River, Canopy, and Mist.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;a href=&quot;#collection-title&quot; class=&quot;direct&quot; id=&quot;direct&quot;&gt;Go to collection&lt;/a&gt;
+    &lt;button type=&quot;button&quot; id=&quot;play&quot; hidden&gt;Play opening&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;status&quot; id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: clamp(.65rem, 3vw, 1.4rem); color: #efece5; background: #192423; font: 1rem/1.45 &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; }
+main { max-width: 52rem; margin: auto; border: 1px solid #5a6c65; background: #233431; }
+.stage { position: relative; display: grid; align-items: center; min-block-size: 12rem; padding: clamp(1rem, 4vw, 2.4rem); isolation: isolate; overflow: hidden; }
+.stage::after { content: &quot;&quot;; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(123deg, transparent 0 26px, #a4e5bd18 27px 28px); mask-image: linear-gradient(90deg, transparent 25%, black); }
+.stage[data-playing]::after { animation: sweep 2.4s ease-out 1; }
+.stage[data-playing] #opening { animation: appear .45s ease-out 1; }
+@keyframes sweep { from { transform: translateX(12%); opacity: .18; } to { transform: none; opacity: 1; } }
+@keyframes appear { from { transform: translateY(.35rem); opacity: .5; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-playing]::after, .stage[data-playing] #opening { animation: none; }
+}
+.tag { display: block; color: #b9eacb; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+.title, h1 { display: block; margin: .2rem 0; font-size: clamp(1.75rem, 6vw, 3rem); line-height: 1.06; letter-spacing: -.04em; font-weight: 750; }
+p { margin: .55rem 0 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; padding: .75rem; background: #192423; border-top: 1px solid #5a6c65; }
+button, .direct { min-height: 44px; padding: .55rem .85rem; border: 1px solid #87a196; border-radius: .35rem; background: transparent; color: #efece5; font: inherit; font-weight: 700; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+.direct { background: #c2ebad; border-color: #c2ebad; color: #18241a; }
+@media (hover: hover) { button:hover { background: #2d4540; } .direct:hover { background: #d9f6c9; } }
+:focus-visible, h1:focus { outline: 2px solid #fbe58b; outline-offset: 3px; }
+.status { min-height: 1.45em; margin: 0; padding: 0 .85rem .6rem; background: #192423; color: #cfddd4; font-size: .82rem; }</code></pre><pre data-code="js" hidden tabindex="0"><code>const stage = document.querySelector(&#x27;#stage&#x27;);
+const opening = document.querySelector(&#x27;#opening&#x27;);
+const collection = document.querySelector(&#x27;#collection&#x27;);
+const title = document.querySelector(&#x27;#collection-title&#x27;);
+const direct = document.querySelector(&#x27;#direct&#x27;);
+const play = document.querySelector(&#x27;#play&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const reduced = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let timer = null;
+
+function showCollection(message, moveFocus = false) {
+  clearTimeout(timer);
+  timer = null;
+  delete stage.dataset.playing;
+  opening.hidden = true;
+  collection.hidden = false;
+  direct.textContent = &#x27;Go to collection&#x27;;
+  if (moveFocus) title.focus();
+  status.textContent = message;
+}
+
+direct.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  event.preventDefault();
+  showCollection(timer === null ? &#x27;&#x27; : &#x27;Opening skipped.&#x27;, true);
+});
+
+play.hidden = false;
+play.addEventListener(&#x27;click&#x27;, () =&gt; {
+  if (reduced.matches) {
+    showCollection(&#x27;Motion reduced. Collection shown.&#x27;);
+    return;
+  }
+  if (timer !== null) return;
+  opening.hidden = false;
+  collection.hidden = true;
+  stage.dataset.playing = &#x27;&#x27;;
+  direct.textContent = &#x27;Skip to collection&#x27;;
+  status.textContent = &#x27;Opening playing.&#x27;;
+  timer = setTimeout(() =&gt; showCollection(&#x27;Opening ended.&#x27;), 2400);
+});
+
+reduced.addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  if (event.matches &amp;&amp; timer !== null) showCollection(&#x27;Motion reduced. Collection shown.&#x27;);
+});</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">

@@ -134,5 +134,16 @@
     "source": "https://www.awwwards.com/sites/red-dot-tours",
     "observation": "Red Dot Tours showcases saving favorite experiences and hotels to curate a trip. The control, motion and live feedback here are an original implementation.",
     "frameHeight": 370
+  },
+  {
+    "slug": "skip-the-opening",
+    "category": "Buttons",
+    "title": "Skip the Opening",
+    "description": "Make the collection available immediately. Let visitors play an optional title sequence and leave it at any moment.",
+    "use": "A portfolio, exhibition, or campaign benefits from a short introduction, but visitors have a task they can start immediately.",
+    "avoid": "The opening contains instructions people need to complete the main task.",
+    "source": "https://www.awwwards.com/sites/the-sugar-coated-cult",
+    "observation": "The live Sugar Coated Cult homepage exposes a Skip the titles control and a direct route to its objects. This demo uses original artwork and makes playing the intro optional; it does not reproduce the original timing.",
+    "frameHeight": 365
   }
 ]
