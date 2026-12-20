@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme Override</title>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: #1a3028; background: #e0e5db; padding: clamp(.65rem, 3vw, 1.25rem); font: 1rem/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.sample { color-scheme: light; --bg:#faf6eb; --ink:#28332d; --quiet:#4c5c53; --line:#63746a; --accent:#cae3c2; --button-text:#192d24; --focus:#27553c; }
+@media (prefers-color-scheme: dark) {
+  .sample:not([data-theme]) { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+}
+.sample[data-theme="dark"] { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+.sample { max-width: 51rem; margin: auto; padding: clamp(1rem, 5vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--bg); }
+.eyebrow { font-size: .74rem; letter-spacing: .14em; font-weight: 750; text-transform: uppercase; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.55rem); line-height: 1.05; margin: .35rem 0; letter-spacing: -.04em; }
+p { color:var(--quiet); margin: .45rem 0 0; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+button { min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--button-text); }
+.toggle { display: inline-flex; align-items:center; gap: .55rem; }
+.track { width:2rem; height:1.12rem; border:1px solid currentColor; border-radius:1rem; display:grid; align-items:center; padding-inline:.16rem; flex:none; direction:ltr; }
+.knob { width:.7rem; height:.7rem; border-radius: 50%; background:currentColor; transition:transform 160ms ease-out; }
+button[aria-pressed="true"] .knob { transform:translateX(.78rem); }
+@media (prefers-reduced-motion: reduce) { .knob { transition:none; } }
+#status { min-height: 1.45em; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main class="sample" id="sample">
+  <span class="eyebrow">Field Notes / Reading room</span>
+  <h1>Light for the page</h1>
+  <p>Change the palette without moving the text or controls.</p>
+  <div class="actions" id="actions" hidden>
+    <button class="toggle" id="toggle" type="button" aria-pressed="false"><span class="track" aria-hidden="true"><span class="knob"></span></span>Dark theme</button>
+    <button id="auto" type="button">Use device setting</button>
+  </div>
+  <p id="status" role="status"></p>
+</main>
+<script>
+const sample = document.querySelector('#sample');
+const toggle = document.querySelector('#toggle');
+const auto = document.querySelector('#auto');
+const status = document.querySelector('#status');
+const preference = matchMedia('(prefers-color-scheme: dark)');
+let override = null;
+
+function render() {
+  const dark = override ?? preference.matches;
+  if (override === null) delete sample.dataset.theme;
+  else sample.dataset.theme = dark ? 'dark' : 'light';
+  toggle.setAttribute('aria-pressed', String(dark));
+  status.textContent = (dark ? 'Dark theme' : 'Light theme') +
+    (override === null ? ' · Following device setting.' : ' · Chosen for this visit.');
+}
+
+toggle.addEventListener('click', () => {
+  override = !(override ?? preference.matches);
+  render();
+});
+auto.addEventListener('click', () => {
+  override = null;
+  render();
+});
+preference.addEventListener('change', () => {
+  if (override === null) render();
+});
+render();
+document.querySelector('#actions').hidden = false;
+</script>
+</body>
+</html>

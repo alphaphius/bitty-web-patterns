@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>9</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>10</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>9 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li><li><a href="#skip-the-opening">Skip the Opening</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>10 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li><li><a href="#skip-the-opening">Skip the Opening</a></li><li><a href="#theme-override">Theme Override</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -1784,6 +1784,220 @@ play.addEventListener(&#x27;click&#x27;, () =&gt; {
 reduced.addEventListener(&#x27;change&#x27;, (event) =&gt; {
   if (event.matches &amp;&amp; timer !== null) showCollection(&#x27;Motion reduced. Collection shown.&#x27;);
 });</code></pre></details>
+ </article>
+<article class="card" id="theme-override">
+ <div class="intro"><p class="overline">16 / Buttons</p><h3>Theme Override</h3><p>Start with the device palette, then choose dark or light or return to automatic.</p></div>
+ <iframe title="Demo: Theme Override" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Theme Override&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: #1a3028; background: #e0e5db; padding: clamp(.65rem, 3vw, 1.25rem); font: 1rem/1.45 &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; }
+.sample { color-scheme: light; --bg:#faf6eb; --ink:#28332d; --quiet:#4c5c53; --line:#63746a; --accent:#cae3c2; --button-text:#192d24; --focus:#27553c; }
+@media (prefers-color-scheme: dark) {
+  .sample:not([data-theme]) { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+}
+.sample[data-theme=&quot;dark&quot;] { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+.sample { max-width: 51rem; margin: auto; padding: clamp(1rem, 5vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--bg); }
+.eyebrow { font-size: .74rem; letter-spacing: .14em; font-weight: 750; text-transform: uppercase; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.55rem); line-height: 1.05; margin: .35rem 0; letter-spacing: -.04em; }
+p { color:var(--quiet); margin: .45rem 0 0; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+button { min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button[aria-pressed=&quot;true&quot;] { background: var(--accent); color: var(--button-text); }
+.toggle { display: inline-flex; align-items:center; gap: .55rem; }
+.track { width:2rem; height:1.12rem; border:1px solid currentColor; border-radius:1rem; display:grid; align-items:center; padding-inline:.16rem; flex:none; direction:ltr; }
+.knob { width:.7rem; height:.7rem; border-radius: 50%; background:currentColor; transition:transform 160ms ease-out; }
+button[aria-pressed=&quot;true&quot;] .knob { transform:translateX(.78rem); }
+@media (prefers-reduced-motion: reduce) { .knob { transition:none; } }
+#status { min-height: 1.45em; font-size:.9rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;sample&quot; id=&quot;sample&quot;&gt;
+  &lt;span class=&quot;eyebrow&quot;&gt;Field Notes / Reading room&lt;/span&gt;
+  &lt;h1&gt;Light for the page&lt;/h1&gt;
+  &lt;p&gt;Change the palette without moving the text or controls.&lt;/p&gt;
+  &lt;div class=&quot;actions&quot; id=&quot;actions&quot; hidden&gt;
+    &lt;button class=&quot;toggle&quot; id=&quot;toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;knob&quot;&gt;&lt;/span&gt;&lt;/span&gt;Dark theme&lt;/button&gt;
+    &lt;button id=&quot;auto&quot; type=&quot;button&quot;&gt;Use device setting&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const sample = document.querySelector(&#x27;#sample&#x27;);
+const toggle = document.querySelector(&#x27;#toggle&#x27;);
+const auto = document.querySelector(&#x27;#auto&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const preference = matchMedia(&#x27;(prefers-color-scheme: dark)&#x27;);
+let override = null;
+
+function render() {
+  const dark = override ?? preference.matches;
+  if (override === null) delete sample.dataset.theme;
+  else sample.dataset.theme = dark ? &#x27;dark&#x27; : &#x27;light&#x27;;
+  toggle.setAttribute(&#x27;aria-pressed&#x27;, String(dark));
+  status.textContent = (dark ? &#x27;Dark theme&#x27; : &#x27;Light theme&#x27;) +
+    (override === null ? &#x27; · Following device setting.&#x27; : &#x27; · Chosen for this visit.&#x27;);
+}
+
+toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+  override = !(override ?? preference.matches);
+  render();
+});
+auto.addEventListener(&#x27;click&#x27;, () =&gt; {
+  override = null;
+  render();
+});
+preference.addEventListener(&#x27;change&#x27;, () =&gt; {
+  if (override === null) render();
+});
+render();
+document.querySelector(&#x27;#actions&#x27;).hidden = false;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" style="--frame-height:345px"></iframe>
+ <div class="notes"><strong>Use when</strong> A reading or portfolio surface can support two carefully designed palettes without changing its layout.<br><strong>Avoid when</strong> An inverted palette makes essential graphics or status colors harder to read. · <a href="https://www.awwwards.com/sites/santal">Reference</a><p class='observation'><strong>Source observation</strong> The live Santal homepage exposes an Invert color button. Device preference, the reset control and the independently chosen palettes in this demo are original adaptations.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/theme-override.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Theme Override&lt;/title&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: #1a3028; background: #e0e5db; padding: clamp(.65rem, 3vw, 1.25rem); font: 1rem/1.45 &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; }
+.sample { color-scheme: light; --bg:#faf6eb; --ink:#28332d; --quiet:#4c5c53; --line:#63746a; --accent:#cae3c2; --button-text:#192d24; --focus:#27553c; }
+@media (prefers-color-scheme: dark) {
+  .sample:not([data-theme]) { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+}
+.sample[data-theme=&quot;dark&quot;] { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+.sample { max-width: 51rem; margin: auto; padding: clamp(1rem, 5vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--bg); }
+.eyebrow { font-size: .74rem; letter-spacing: .14em; font-weight: 750; text-transform: uppercase; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.55rem); line-height: 1.05; margin: .35rem 0; letter-spacing: -.04em; }
+p { color:var(--quiet); margin: .45rem 0 0; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+button { min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button[aria-pressed=&quot;true&quot;] { background: var(--accent); color: var(--button-text); }
+.toggle { display: inline-flex; align-items:center; gap: .55rem; }
+.track { width:2rem; height:1.12rem; border:1px solid currentColor; border-radius:1rem; display:grid; align-items:center; padding-inline:.16rem; flex:none; direction:ltr; }
+.knob { width:.7rem; height:.7rem; border-radius: 50%; background:currentColor; transition:transform 160ms ease-out; }
+button[aria-pressed=&quot;true&quot;] .knob { transform:translateX(.78rem); }
+@media (prefers-reduced-motion: reduce) { .knob { transition:none; } }
+#status { min-height: 1.45em; font-size:.9rem; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;sample&quot; id=&quot;sample&quot;&gt;
+  &lt;span class=&quot;eyebrow&quot;&gt;Field Notes / Reading room&lt;/span&gt;
+  &lt;h1&gt;Light for the page&lt;/h1&gt;
+  &lt;p&gt;Change the palette without moving the text or controls.&lt;/p&gt;
+  &lt;div class=&quot;actions&quot; id=&quot;actions&quot; hidden&gt;
+    &lt;button class=&quot;toggle&quot; id=&quot;toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;knob&quot;&gt;&lt;/span&gt;&lt;/span&gt;Dark theme&lt;/button&gt;
+    &lt;button id=&quot;auto&quot; type=&quot;button&quot;&gt;Use device setting&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const sample = document.querySelector(&#x27;#sample&#x27;);
+const toggle = document.querySelector(&#x27;#toggle&#x27;);
+const auto = document.querySelector(&#x27;#auto&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const preference = matchMedia(&#x27;(prefers-color-scheme: dark)&#x27;);
+let override = null;
+
+function render() {
+  const dark = override ?? preference.matches;
+  if (override === null) delete sample.dataset.theme;
+  else sample.dataset.theme = dark ? &#x27;dark&#x27; : &#x27;light&#x27;;
+  toggle.setAttribute(&#x27;aria-pressed&#x27;, String(dark));
+  status.textContent = (dark ? &#x27;Dark theme&#x27; : &#x27;Light theme&#x27;) +
+    (override === null ? &#x27; · Following device setting.&#x27; : &#x27; · Chosen for this visit.&#x27;);
+}
+
+toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+  override = !(override ?? preference.matches);
+  render();
+});
+auto.addEventListener(&#x27;click&#x27;, () =&gt; {
+  override = null;
+  render();
+});
+preference.addEventListener(&#x27;change&#x27;, () =&gt; {
+  if (override === null) render();
+});
+render();
+document.querySelector(&#x27;#actions&#x27;).hidden = false;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main class=&quot;sample&quot; id=&quot;sample&quot;&gt;
+  &lt;span class=&quot;eyebrow&quot;&gt;Field Notes / Reading room&lt;/span&gt;
+  &lt;h1&gt;Light for the page&lt;/h1&gt;
+  &lt;p&gt;Change the palette without moving the text or controls.&lt;/p&gt;
+  &lt;div class=&quot;actions&quot; id=&quot;actions&quot; hidden&gt;
+    &lt;button class=&quot;toggle&quot; id=&quot;toggle&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;knob&quot;&gt;&lt;/span&gt;&lt;/span&gt;Dark theme&lt;/button&gt;
+    &lt;button id=&quot;auto&quot; type=&quot;button&quot;&gt;Use device setting&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: #1a3028; background: #e0e5db; padding: clamp(.65rem, 3vw, 1.25rem); font: 1rem/1.45 &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; }
+.sample { color-scheme: light; --bg:#faf6eb; --ink:#28332d; --quiet:#4c5c53; --line:#63746a; --accent:#cae3c2; --button-text:#192d24; --focus:#27553c; }
+@media (prefers-color-scheme: dark) {
+  .sample:not([data-theme]) { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+}
+.sample[data-theme=&quot;dark&quot;] { color-scheme: dark; --bg:#172621; --ink:#f5f0de; --quiet:#c7d7cb; --line:#94a99b; --accent:#bdedaa; --button-text:#172819; --focus:#f8db83; }
+.sample { max-width: 51rem; margin: auto; padding: clamp(1rem, 5vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--bg); }
+.eyebrow { font-size: .74rem; letter-spacing: .14em; font-weight: 750; text-transform: uppercase; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.55rem); line-height: 1.05; margin: .35rem 0; letter-spacing: -.04em; }
+p { color:var(--quiet); margin: .45rem 0 0; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
+button { min-height: 44px; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button[aria-pressed=&quot;true&quot;] { background: var(--accent); color: var(--button-text); }
+.toggle { display: inline-flex; align-items:center; gap: .55rem; }
+.track { width:2rem; height:1.12rem; border:1px solid currentColor; border-radius:1rem; display:grid; align-items:center; padding-inline:.16rem; flex:none; direction:ltr; }
+.knob { width:.7rem; height:.7rem; border-radius: 50%; background:currentColor; transition:transform 160ms ease-out; }
+button[aria-pressed=&quot;true&quot;] .knob { transform:translateX(.78rem); }
+@media (prefers-reduced-motion: reduce) { .knob { transition:none; } }
+#status { min-height: 1.45em; font-size:.9rem; }</code></pre><pre data-code="js" hidden tabindex="0"><code>const sample = document.querySelector(&#x27;#sample&#x27;);
+const toggle = document.querySelector(&#x27;#toggle&#x27;);
+const auto = document.querySelector(&#x27;#auto&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const preference = matchMedia(&#x27;(prefers-color-scheme: dark)&#x27;);
+let override = null;
+
+function render() {
+  const dark = override ?? preference.matches;
+  if (override === null) delete sample.dataset.theme;
+  else sample.dataset.theme = dark ? &#x27;dark&#x27; : &#x27;light&#x27;;
+  toggle.setAttribute(&#x27;aria-pressed&#x27;, String(dark));
+  status.textContent = (dark ? &#x27;Dark theme&#x27; : &#x27;Light theme&#x27;) +
+    (override === null ? &#x27; · Following device setting.&#x27; : &#x27; · Chosen for this visit.&#x27;);
+}
+
+toggle.addEventListener(&#x27;click&#x27;, () =&gt; {
+  override = !(override ?? preference.matches);
+  render();
+});
+auto.addEventListener(&#x27;click&#x27;, () =&gt; {
+  override = null;
+  render();
+});
+preference.addEventListener(&#x27;change&#x27;, () =&gt; {
+  if (override === null) render();
+});
+render();
+document.querySelector(&#x27;#actions&#x27;).hidden = false;</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">

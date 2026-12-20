@@ -145,5 +145,16 @@
     "source": "https://www.awwwards.com/sites/the-sugar-coated-cult",
     "observation": "The live Sugar Coated Cult homepage exposes a Skip the titles control and a direct route to its objects. This demo uses original artwork and makes playing the intro optional; it does not reproduce the original timing.",
     "frameHeight": 365
+  },
+  {
+    "slug": "theme-override",
+    "category": "Buttons",
+    "title": "Theme Override",
+    "description": "Start with the device palette, then choose dark or light or return to automatic.",
+    "use": "A reading or portfolio surface can support two carefully designed palettes without changing its layout.",
+    "avoid": "An inverted palette makes essential graphics or status colors harder to read.",
+    "source": "https://www.awwwards.com/sites/santal",
+    "observation": "The live Santal homepage exposes an Invert color button. Device preference, the reset control and the independently chosen palettes in this demo are original adaptations.",
+    "frameHeight": 345
   }
 ]
