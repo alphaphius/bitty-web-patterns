@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Position Controls</title>
+<style>
+:root { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: #132839; background: #eaf1f5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(12px, 3vw, 24px); }
+main { width: min(100%, 760px); margin-inline: auto; }
+h1 { font-size: 1.28rem; margin: 0 0 5px; }
+p { margin: 0; }
+.workspace { position: relative; margin-block: 14px 10px; height: 110px; border: 1px solid #abc1cc; border-radius: 12px; overflow: hidden; background: radial-gradient(#aec3cc 1px, transparent 1px) 0 0 / 12px 12px, #f4f9fb; }
+.panel { position: absolute; inset: 8px 0; width: 58%; translate: var(--dock, 36.2069%) 0; transition: translate 220ms ease-out; border: 1px solid #123548; border-radius: 9px; background: #123548; color: #fff; display: grid; align-content: center; padding: 10px; box-shadow: 0 5px 10px #12354833; }
+.panel[data-position="left"] { --dock: 0%; }
+.panel[data-position="right"] { --dock: 72.4138%; }
+.panel span { display: block; margin-top: 4px; font-size: .79rem; color: #d1eaf2; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 44px; min-width: 44px; padding: 6px 11px; border-radius: 8px; border: 1px solid #496b7f; background: #fff; color: #173648; font-family: inherit; font-size: .875rem; font-weight: 650; cursor: pointer; }
+button span { display: inline-block; transition: translate 130ms ease-out; }
+button:active span { translate: 0 2px; }
+button[aria-pressed="true"] { color: #fff; background: #165a73; border-color: #165a73; }
+button:focus-visible { outline: 3px solid #a04408; outline-offset: 2px; }
+.status { margin-top: 12px; font-size: .875rem; }
+@media (prefers-reduced-motion: reduce) { .panel, button span { transition: none; } button:active span { translate: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Panel Position Controls</h1>
+  <p>Move a floating note with buttons instead of dragging.</p>
+  <div class="workspace">
+    <div class="panel" id="preview" data-position="center"><b>Field notes</b><span>Sample number: 014</span></div>
+  </div>
+  <div class="controls" role="group" aria-label="Panel position">
+    <button type="button" data-position="left" aria-pressed="false"><span>Left</span></button>
+    <button type="button" data-position="center" aria-pressed="true"><span>Center</span></button>
+    <button type="button" data-position="right" aria-pressed="false"><span>Right</span></button>
+    <button type="button" id="reset"><span>Reset position</span></button>
+  </div>
+  <p class="status" role="status" id="status">Panel centered.</p>
+</main>
+<script>
+const panel = document.querySelector('#preview');
+const status = document.querySelector('#status');
+const buttons = [...document.querySelectorAll('button[data-position]')];
+const messages = { left: 'Panel aligned left.', center: 'Panel centered.', right: 'Panel aligned right.' };
+
+function showPosition(position, reset = false) {
+  panel.dataset.position = position;
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button.dataset.position === position));
+  }
+  const message = reset ? 'Position reset. Panel centered.' : messages[position];
+  if (status.textContent !== message) status.textContent = message;
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => showPosition(button.dataset.position));
+}
+document.querySelector('#reset').addEventListener('click', () => showPosition('center', true));
+</script>
+</body>
+</html>

@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>10</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>11</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>10 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li><li><a href="#skip-the-opening">Skip the Opening</a></li><li><a href="#theme-override">Theme Override</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>11 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li><li><a href="#skip-the-opening">Skip the Opening</a></li><li><a href="#theme-override">Theme Override</a></li><li><a href="#panel-position-controls">Panel Position Controls</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -1998,6 +1998,190 @@ preference.addEventListener(&#x27;change&#x27;, () =&gt; {
 });
 render();
 document.querySelector(&#x27;#actions&#x27;).hidden = false;</code></pre></details>
+ </article>
+<article class="card" id="panel-position-controls">
+ <div class="intro"><p class="overline">17 / Buttons</p><h3>Panel Position Controls</h3><p>Place a floating note left, center, or right with named buttons. Reset it without dragging.</p></div>
+ <iframe title="Demo: Panel Position Controls" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Panel Position Controls&lt;/title&gt;
+&lt;style&gt;
+:root { font-family: &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; color: #132839; background: #eaf1f5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(12px, 3vw, 24px); }
+main { width: min(100%, 760px); margin-inline: auto; }
+h1 { font-size: 1.28rem; margin: 0 0 5px; }
+p { margin: 0; }
+.workspace { position: relative; margin-block: 14px 10px; height: 110px; border: 1px solid #abc1cc; border-radius: 12px; overflow: hidden; background: radial-gradient(#aec3cc 1px, transparent 1px) 0 0 / 12px 12px, #f4f9fb; }
+.panel { position: absolute; inset: 8px 0; width: 58%; translate: var(--dock, 36.2069%) 0; transition: translate 220ms ease-out; border: 1px solid #123548; border-radius: 9px; background: #123548; color: #fff; display: grid; align-content: center; padding: 10px; box-shadow: 0 5px 10px #12354833; }
+.panel[data-position=&quot;left&quot;] { --dock: 0%; }
+.panel[data-position=&quot;right&quot;] { --dock: 72.4138%; }
+.panel span { display: block; margin-top: 4px; font-size: .79rem; color: #d1eaf2; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 44px; min-width: 44px; padding: 6px 11px; border-radius: 8px; border: 1px solid #496b7f; background: #fff; color: #173648; font-family: inherit; font-size: .875rem; font-weight: 650; cursor: pointer; }
+button span { display: inline-block; transition: translate 130ms ease-out; }
+button:active span { translate: 0 2px; }
+button[aria-pressed=&quot;true&quot;] { color: #fff; background: #165a73; border-color: #165a73; }
+button:focus-visible { outline: 3px solid #a04408; outline-offset: 2px; }
+.status { margin-top: 12px; font-size: .875rem; }
+@media (prefers-reduced-motion: reduce) { .panel, button span { transition: none; } button:active span { translate: none; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Panel Position Controls&lt;/h1&gt;
+  &lt;p&gt;Move a floating note with buttons instead of dragging.&lt;/p&gt;
+  &lt;div class=&quot;workspace&quot;&gt;
+    &lt;div class=&quot;panel&quot; id=&quot;preview&quot; data-position=&quot;center&quot;&gt;&lt;b&gt;Field notes&lt;/b&gt;&lt;span&gt;Sample number: 014&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;controls&quot; role=&quot;group&quot; aria-label=&quot;Panel position&quot;&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;left&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;Left&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;center&quot; aria-pressed=&quot;true&quot;&gt;&lt;span&gt;Center&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;right&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;Right&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;&lt;span&gt;Reset position&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;status&quot; role=&quot;status&quot; id=&quot;status&quot;&gt;Panel centered.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const panel = document.querySelector(&#x27;#preview&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const buttons = [...document.querySelectorAll(&#x27;button[data-position]&#x27;)];
+const messages = { left: &#x27;Panel aligned left.&#x27;, center: &#x27;Panel centered.&#x27;, right: &#x27;Panel aligned right.&#x27; };
+
+function showPosition(position, reset = false) {
+  panel.dataset.position = position;
+  for (const button of buttons) {
+    button.setAttribute(&#x27;aria-pressed&#x27;, String(button.dataset.position === position));
+  }
+  const message = reset ? &#x27;Position reset. Panel centered.&#x27; : messages[position];
+  if (status.textContent !== message) status.textContent = message;
+}
+
+for (const button of buttons) {
+  button.addEventListener(&#x27;click&#x27;, () =&gt; showPosition(button.dataset.position));
+}
+document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; showPosition(&#x27;center&#x27;, true));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" loading="lazy" style="--frame-height:330px"></iframe>
+ <div class="notes"><strong>Use when</strong> A movable workspace panel benefits from predictable positions and a one-step return to its default.<br><strong>Avoid when</strong> Moving an essential control makes it harder to find, or the same layout can work without moving anything. · <a href="https://www.awwwards.com/sites/mg-museum-of-curiosities">Reference</a><p class='observation'><strong>Source observation</strong> Matthis Garnier’s live portfolio exposes named Move and Reset position and size controls on its windows. This demo adapts the recovery idea with three original fixed positions; it does not reproduce window dragging or the reference design.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/panel-position-controls.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Panel Position Controls&lt;/title&gt;
+&lt;style&gt;
+:root { font-family: &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; color: #132839; background: #eaf1f5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(12px, 3vw, 24px); }
+main { width: min(100%, 760px); margin-inline: auto; }
+h1 { font-size: 1.28rem; margin: 0 0 5px; }
+p { margin: 0; }
+.workspace { position: relative; margin-block: 14px 10px; height: 110px; border: 1px solid #abc1cc; border-radius: 12px; overflow: hidden; background: radial-gradient(#aec3cc 1px, transparent 1px) 0 0 / 12px 12px, #f4f9fb; }
+.panel { position: absolute; inset: 8px 0; width: 58%; translate: var(--dock, 36.2069%) 0; transition: translate 220ms ease-out; border: 1px solid #123548; border-radius: 9px; background: #123548; color: #fff; display: grid; align-content: center; padding: 10px; box-shadow: 0 5px 10px #12354833; }
+.panel[data-position=&quot;left&quot;] { --dock: 0%; }
+.panel[data-position=&quot;right&quot;] { --dock: 72.4138%; }
+.panel span { display: block; margin-top: 4px; font-size: .79rem; color: #d1eaf2; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 44px; min-width: 44px; padding: 6px 11px; border-radius: 8px; border: 1px solid #496b7f; background: #fff; color: #173648; font-family: inherit; font-size: .875rem; font-weight: 650; cursor: pointer; }
+button span { display: inline-block; transition: translate 130ms ease-out; }
+button:active span { translate: 0 2px; }
+button[aria-pressed=&quot;true&quot;] { color: #fff; background: #165a73; border-color: #165a73; }
+button:focus-visible { outline: 3px solid #a04408; outline-offset: 2px; }
+.status { margin-top: 12px; font-size: .875rem; }
+@media (prefers-reduced-motion: reduce) { .panel, button span { transition: none; } button:active span { translate: none; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Panel Position Controls&lt;/h1&gt;
+  &lt;p&gt;Move a floating note with buttons instead of dragging.&lt;/p&gt;
+  &lt;div class=&quot;workspace&quot;&gt;
+    &lt;div class=&quot;panel&quot; id=&quot;preview&quot; data-position=&quot;center&quot;&gt;&lt;b&gt;Field notes&lt;/b&gt;&lt;span&gt;Sample number: 014&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;controls&quot; role=&quot;group&quot; aria-label=&quot;Panel position&quot;&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;left&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;Left&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;center&quot; aria-pressed=&quot;true&quot;&gt;&lt;span&gt;Center&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;right&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;Right&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;&lt;span&gt;Reset position&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;status&quot; role=&quot;status&quot; id=&quot;status&quot;&gt;Panel centered.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const panel = document.querySelector(&#x27;#preview&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const buttons = [...document.querySelectorAll(&#x27;button[data-position]&#x27;)];
+const messages = { left: &#x27;Panel aligned left.&#x27;, center: &#x27;Panel centered.&#x27;, right: &#x27;Panel aligned right.&#x27; };
+
+function showPosition(position, reset = false) {
+  panel.dataset.position = position;
+  for (const button of buttons) {
+    button.setAttribute(&#x27;aria-pressed&#x27;, String(button.dataset.position === position));
+  }
+  const message = reset ? &#x27;Position reset. Panel centered.&#x27; : messages[position];
+  if (status.textContent !== message) status.textContent = message;
+}
+
+for (const button of buttons) {
+  button.addEventListener(&#x27;click&#x27;, () =&gt; showPosition(button.dataset.position));
+}
+document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; showPosition(&#x27;center&#x27;, true));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+  &lt;h1&gt;Panel Position Controls&lt;/h1&gt;
+  &lt;p&gt;Move a floating note with buttons instead of dragging.&lt;/p&gt;
+  &lt;div class=&quot;workspace&quot;&gt;
+    &lt;div class=&quot;panel&quot; id=&quot;preview&quot; data-position=&quot;center&quot;&gt;&lt;b&gt;Field notes&lt;/b&gt;&lt;span&gt;Sample number: 014&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;controls&quot; role=&quot;group&quot; aria-label=&quot;Panel position&quot;&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;left&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;Left&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;center&quot; aria-pressed=&quot;true&quot;&gt;&lt;span&gt;Center&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-position=&quot;right&quot; aria-pressed=&quot;false&quot;&gt;&lt;span&gt;Right&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;&lt;span&gt;Reset position&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;status&quot; role=&quot;status&quot; id=&quot;status&quot;&gt;Panel centered.&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>:root { font-family: &quot;Avenir Next&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif; color: #132839; background: #eaf1f5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(12px, 3vw, 24px); }
+main { width: min(100%, 760px); margin-inline: auto; }
+h1 { font-size: 1.28rem; margin: 0 0 5px; }
+p { margin: 0; }
+.workspace { position: relative; margin-block: 14px 10px; height: 110px; border: 1px solid #abc1cc; border-radius: 12px; overflow: hidden; background: radial-gradient(#aec3cc 1px, transparent 1px) 0 0 / 12px 12px, #f4f9fb; }
+.panel { position: absolute; inset: 8px 0; width: 58%; translate: var(--dock, 36.2069%) 0; transition: translate 220ms ease-out; border: 1px solid #123548; border-radius: 9px; background: #123548; color: #fff; display: grid; align-content: center; padding: 10px; box-shadow: 0 5px 10px #12354833; }
+.panel[data-position=&quot;left&quot;] { --dock: 0%; }
+.panel[data-position=&quot;right&quot;] { --dock: 72.4138%; }
+.panel span { display: block; margin-top: 4px; font-size: .79rem; color: #d1eaf2; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 44px; min-width: 44px; padding: 6px 11px; border-radius: 8px; border: 1px solid #496b7f; background: #fff; color: #173648; font-family: inherit; font-size: .875rem; font-weight: 650; cursor: pointer; }
+button span { display: inline-block; transition: translate 130ms ease-out; }
+button:active span { translate: 0 2px; }
+button[aria-pressed=&quot;true&quot;] { color: #fff; background: #165a73; border-color: #165a73; }
+button:focus-visible { outline: 3px solid #a04408; outline-offset: 2px; }
+.status { margin-top: 12px; font-size: .875rem; }
+@media (prefers-reduced-motion: reduce) { .panel, button span { transition: none; } button:active span { translate: none; } }</code></pre><pre data-code="js" hidden tabindex="0"><code>const panel = document.querySelector(&#x27;#preview&#x27;);
+const status = document.querySelector(&#x27;#status&#x27;);
+const buttons = [...document.querySelectorAll(&#x27;button[data-position]&#x27;)];
+const messages = { left: &#x27;Panel aligned left.&#x27;, center: &#x27;Panel centered.&#x27;, right: &#x27;Panel aligned right.&#x27; };
+
+function showPosition(position, reset = false) {
+  panel.dataset.position = position;
+  for (const button of buttons) {
+    button.setAttribute(&#x27;aria-pressed&#x27;, String(button.dataset.position === position));
+  }
+  const message = reset ? &#x27;Position reset. Panel centered.&#x27; : messages[position];
+  if (status.textContent !== message) status.textContent = message;
+}
+
+for (const button of buttons) {
+  button.addEventListener(&#x27;click&#x27;, () =&gt; showPosition(button.dataset.position));
+}
+document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; showPosition(&#x27;center&#x27;, true));</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">

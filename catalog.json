@@ -156,5 +156,16 @@
     "source": "https://www.awwwards.com/sites/santal",
     "observation": "The live Santal homepage exposes an Invert color button. Device preference, the reset control and the independently chosen palettes in this demo are original adaptations.",
     "frameHeight": 345
+  },
+  {
+    "slug": "panel-position-controls",
+    "category": "Buttons",
+    "title": "Panel Position Controls",
+    "description": "Place a floating note left, center, or right with named buttons. Reset it without dragging.",
+    "use": "A movable workspace panel benefits from predictable positions and a one-step return to its default.",
+    "avoid": "Moving an essential control makes it harder to find, or the same layout can work without moving anything.",
+    "source": "https://www.awwwards.com/sites/mg-museum-of-curiosities",
+    "observation": "Matthis Garnier’s live portfolio exposes named Move and Reset position and size controls on its windows. This demo adapts the recovery idea with three original fixed positions; it does not reproduce window dragging or the reference design.",
+    "frameHeight": 330
   }
 ]
