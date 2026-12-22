@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Easing Preview</title>
+<style>
+:root{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;color:#192d40;background:#eef2f8}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,24px)}main{max-width:730px;margin:auto}h1{font-size:1.23rem;margin:0 0 5px}p{margin:0;font-size:.88rem}fieldset{display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;margin:14px 0}legend{font-size:.82rem;font-weight:650;margin:0 0 6px}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 10px;background:#fff;border:1px solid #778da4;border-radius:10px;cursor:pointer}label:has(input:checked){border:2px solid #2458a9;padding:6px 9px;background:#dce8fb}input{accent-color:#2458a9}label:focus-within,button:focus-visible{outline:3px solid #8b4712;outline-offset:2px}button{min-height:44px;background:#163d80;color:white;border:1px solid #163d80;border-radius:10px;padding:6px 16px;font:inherit;font-weight:650;cursor:pointer}button span{display:inline-block;transition:translate 110ms ease}button:active span{translate:0 2px}button:active{background:#2458a9}.track{height:60px;position:relative;overflow:hidden;border-radius:10px;border:1px solid #b7c5d4;margin:12px 0;background:#fff;display:flex;align-items:center;padding:8px}.track::after{content:"";position:absolute;right:18px;top:10px;bottom:10px;border-right:2px dashed #90a0b4}.lane{position:relative;width:100%;height:38px}.sample{position:absolute;top:0;left:0;width:38px;height:38px;display:grid;place-content:center;border-radius:9px;background:#2458a9;color:white;font-weight:700;transition:left 600ms var(--easing,linear);z-index:1}.sample.arrived{left:calc(100% - 38px)}.sample.no-transition{transition:none}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.status{color:#354c64;margin:10px 0 0;min-height:22px}@media(prefers-reduced-motion:reduce){.sample,button span{transition:none}button:active span{translate:none}}
+</style></head>
+<body><main>
+<h1>Easing Preview</h1><p>Compare how the same distance and duration feel with different timing.</p>
+<fieldset><legend>Choose an easing curve</legend>
+<label><input type="radio" name="curve" value="linear" checked>Linear</label>
+<label><input type="radio" name="curve" value="ease-out">Decelerate</label>
+<label><input type="radio" name="curve" value="ease-in-out">Accelerate then slow</label>
+</fieldset>
+<div class="track" aria-hidden="true"><div class="lane"><div id="sample" class="sample">→</div></div></div>
+<div class="actions"><button type="button" id="play"><span>Play preview</span></button><button type="button" id="reset"><span>Reset</span></button><p>Duration: 600 ms</p></div>
+<p id="status" class="status" role="status">Linear selected. Ready to preview.</p>
+</main>
+<script>
+const labels={linear:'Linear','ease-out':'Decelerate','ease-in-out':'Accelerate then slow'};
+const sample=document.querySelector('#sample'),status=document.querySelector('#status'),play=document.querySelector('#play');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let selected='linear',job=0;
+function reset(message){
+  clearTimeout(job);job=0;sample.classList.add('no-transition');sample.classList.remove('arrived');play.removeAttribute('aria-busy');
+  status.textContent=message;
+}
+document.querySelectorAll('input[name="curve"]').forEach(input=>input.addEventListener('change',()=>{
+ selected=input.value;reset(labels[selected]+' selected. Ready to preview.');
+}));
+play.addEventListener('click',()=>{
+ if(job)return;
+ reset('');sample.style.setProperty('--easing',selected);void sample.offsetWidth;sample.classList.remove('no-transition');void sample.offsetWidth;
+ sample.classList.add('arrived');
+ if(reduced.matches){status.textContent=labels[selected]+': end position shown without motion.';return}
+ play.setAttribute('aria-busy','true');status.textContent=labels[selected]+': preview playing.';
+ job=setTimeout(()=>{job=0;play.removeAttribute('aria-busy');status.textContent=labels[selected]+': preview complete.'},600);
+});
+document.querySelector('#reset').addEventListener('click',()=>reset(labels[selected]+' selected. Preview reset.'));
+reduced.addEventListener?.('change',()=>reset(labels[selected]+' selected. Motion preference updated.'));
+</script></body></html>

@@ -9,10 +9,10 @@ main{padding-block:1.6rem 2.4rem}.collection{scroll-margin-top:1rem}.collection+
 nav a:hover,.jump a:hover{box-shadow:inset 0 0 0 1px currentColor}
 .grid{display:grid;gap:1.15rem;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:65rem){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:45rem){.grid{grid-template-columns:minmax(0,1fr)}}.card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#172219;overflow:hidden;align-self:start;scroll-margin:1rem}.intro,.notes,.source{padding:1rem 1.15rem}.intro h3{margin:.15rem 0;font-size:1.65rem;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}.intro p:not(.overline),.notes,.feedback,footer{color:var(--soft)}.intro p:last-child{margin-bottom:0}.intro .overline{margin-top:0}iframe{display:block;width:100%;height:var(--frame-height,255px);border:0;background:#d9eccf}.notes{font-size:.9rem}.observation{margin:.55rem 0 0;border-inline-start:2px solid var(--line);padding-inline-start:.6rem}.card:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.source{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-weight:750}.source-tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.source-tools a{padding:.6rem .25rem}.source-tools select,.source-tools button{min-height:44px;max-width:100%;font:inherit;background:#101712;color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.25rem .5rem}.source-tools button{cursor:pointer}.feedback{font-size:.85rem;margin:.35rem 0}pre{overflow:auto;max-height:23rem;border-radius:.5rem;background:#0d130f;padding:.8rem;font: .82rem/1.55 ui-monospace,"SFMono-Regular",Consolas,monospace;tab-size:2}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}
 </style></head><body>
-<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>11</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
+<header><p class="overline">Bitty / Web interaction archive</p><h1>Pattern Lab<span style="color:var(--accent)">.</span></h1><p class="lead">A hands-on library of buttons, navigation, and motion. Try a pattern, then copy the code or download the complete HTML file.</p><nav aria-label="Pattern categories"><a href="#group-buttons">Buttons <span>12</span></a><a href="#group-navigation">Navigation <span>4</span></a><a href="#group-animation">Animation <span>2</span></a></nav></header>
 <main><section class="collection" id="group-buttons" aria-labelledby="group-buttons-title">
-  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>11 patterns</p></div>
-  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li><li><a href="#skip-the-opening">Skip the Opening</a></li><li><a href="#theme-override">Theme Override</a></li><li><a href="#panel-position-controls">Panel Position Controls</a></li></ul>
+  <div class="collection-head"><h2 id="group-buttons-title">Buttons</h2><p>12 patterns</p></div>
+  <ul class="jump" aria-label="Jump to a pattern"><li><a href="#button-states">Button feedback</a></li><li><a href="#product-detail-layers">Product Detail Layers</a></li><li><a href="#side-by-side-compare">Side-by-side Compare</a></li><li><a href="#cta-arrow-reveal">Arrow Reveal Button</a></li><li><a href="#press-feedback-sampler">Press Feedback Sampler</a></li><li><a href="#reel-or-work">Reel or Work</a></li><li><a href="#sound-preview-button">Sound Preview Button</a></li><li><a href="#shortlist-toggle">Shortlist Toggle</a></li><li><a href="#skip-the-opening">Skip the Opening</a></li><li><a href="#theme-override">Theme Override</a></li><li><a href="#panel-position-controls">Panel Position Controls</a></li><li><a href="#easing-preview">Easing Preview</a></li></ul>
   <div class="grid"><article class="card" id="button-states">
  <div class="intro"><p class="overline">03 / Buttons</p><h3>Button feedback</h3><p>Try saving, then try clicking again while the demo is busy.</p></div>
  <iframe title="Demo: Button feedback" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Button feedback&lt;/title&gt;
@@ -2182,6 +2182,122 @@ for (const button of buttons) {
   button.addEventListener(&#x27;click&#x27;, () =&gt; showPosition(button.dataset.position));
 }
 document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; showPosition(&#x27;center&#x27;, true));</code></pre></details>
+ </article>
+<article class="card" id="easing-preview">
+ <div class="intro"><p class="overline">18 / Buttons</p><h3>Easing Preview</h3><p>Choose a timing curve, then play the same motion at a fixed duration and distance.</p></div>
+ <iframe title="Demo: Easing Preview" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Easing Preview&lt;/title&gt;
+&lt;style&gt;
+:root{font-family:&quot;Avenir Next&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif;color:#192d40;background:#eef2f8}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,24px)}main{max-width:730px;margin:auto}h1{font-size:1.23rem;margin:0 0 5px}p{margin:0;font-size:.88rem}fieldset{display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;margin:14px 0}legend{font-size:.82rem;font-weight:650;margin:0 0 6px}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 10px;background:#fff;border:1px solid #778da4;border-radius:10px;cursor:pointer}label:has(input:checked){border:2px solid #2458a9;padding:6px 9px;background:#dce8fb}input{accent-color:#2458a9}label:focus-within,button:focus-visible{outline:3px solid #8b4712;outline-offset:2px}button{min-height:44px;background:#163d80;color:white;border:1px solid #163d80;border-radius:10px;padding:6px 16px;font:inherit;font-weight:650;cursor:pointer}button span{display:inline-block;transition:translate 110ms ease}button:active span{translate:0 2px}button:active{background:#2458a9}.track{height:60px;position:relative;overflow:hidden;border-radius:10px;border:1px solid #b7c5d4;margin:12px 0;background:#fff;display:flex;align-items:center;padding:8px}.track::after{content:&quot;&quot;;position:absolute;right:18px;top:10px;bottom:10px;border-right:2px dashed #90a0b4}.lane{position:relative;width:100%;height:38px}.sample{position:absolute;top:0;left:0;width:38px;height:38px;display:grid;place-content:center;border-radius:9px;background:#2458a9;color:white;font-weight:700;transition:left 600ms var(--easing,linear);z-index:1}.sample.arrived{left:calc(100% - 38px)}.sample.no-transition{transition:none}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.status{color:#354c64;margin:10px 0 0;min-height:22px}@media(prefers-reduced-motion:reduce){.sample,button span{transition:none}button:active span{translate:none}}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;h1&gt;Easing Preview&lt;/h1&gt;&lt;p&gt;Compare how the same distance and duration feel with different timing.&lt;/p&gt;
+&lt;fieldset&gt;&lt;legend&gt;Choose an easing curve&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;linear&quot; checked&gt;Linear&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;ease-out&quot;&gt;Decelerate&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;ease-in-out&quot;&gt;Accelerate then slow&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;lane&quot;&gt;&lt;div id=&quot;sample&quot; class=&quot;sample&quot;&gt;→&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot;&gt;&lt;span&gt;Play preview&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;&lt;span&gt;Reset&lt;/span&gt;&lt;/button&gt;&lt;p&gt;Duration: 600 ms&lt;/p&gt;&lt;/div&gt;
+&lt;p id=&quot;status&quot; class=&quot;status&quot; role=&quot;status&quot;&gt;Linear selected. Ready to preview.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const labels={linear:&#x27;Linear&#x27;,&#x27;ease-out&#x27;:&#x27;Decelerate&#x27;,&#x27;ease-in-out&#x27;:&#x27;Accelerate then slow&#x27;};
+const sample=document.querySelector(&#x27;#sample&#x27;),status=document.querySelector(&#x27;#status&#x27;),play=document.querySelector(&#x27;#play&#x27;);
+const reduced=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let selected=&#x27;linear&#x27;,job=0;
+function reset(message){
+  clearTimeout(job);job=0;sample.classList.add(&#x27;no-transition&#x27;);sample.classList.remove(&#x27;arrived&#x27;);play.removeAttribute(&#x27;aria-busy&#x27;);
+  status.textContent=message;
+}
+document.querySelectorAll(&#x27;input[name=&quot;curve&quot;]&#x27;).forEach(input=&gt;input.addEventListener(&#x27;change&#x27;,()=&gt;{
+ selected=input.value;reset(labels[selected]+&#x27; selected. Ready to preview.&#x27;);
+}));
+play.addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(job)return;
+ reset(&#x27;&#x27;);sample.style.setProperty(&#x27;--easing&#x27;,selected);void sample.offsetWidth;sample.classList.remove(&#x27;no-transition&#x27;);void sample.offsetWidth;
+ sample.classList.add(&#x27;arrived&#x27;);
+ if(reduced.matches){status.textContent=labels[selected]+&#x27;: end position shown without motion.&#x27;;return}
+ play.setAttribute(&#x27;aria-busy&#x27;,&#x27;true&#x27;);status.textContent=labels[selected]+&#x27;: preview playing.&#x27;;
+ job=setTimeout(()=&gt;{job=0;play.removeAttribute(&#x27;aria-busy&#x27;);status.textContent=labels[selected]+&#x27;: preview complete.&#x27;},600);
+});
+document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;reset(labels[selected]+&#x27; selected. Preview reset.&#x27;));
+reduced.addEventListener?.(&#x27;change&#x27;,()=&gt;reset(labels[selected]+&#x27; selected. Motion preference updated.&#x27;));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" loading="lazy" style="--frame-height:330px"></iframe>
+ <div class="notes"><strong>Use when</strong> A design tool needs to demonstrate the effect of a timing choice before committing it.<br><strong>Avoid when</strong> The preview delays a real task or implies that something has saved. · <a href="https://www.awwwards.com/sites/hyperiux-vault">Reference</a><p class='observation'><strong>Source observation</strong> The live Hyperiux Vault homepage exposes named curve controls including Expo, Smooth, Back and Elastic. This original comparison uses CSS standard easing values and an explicitly triggered preview; its duration and design are not measured from the source.</p></div>
+ <details class="source"><summary>View code</summary><div class="source-tools"><label>Language <select><option value="full">Full HTML file</option><option value="html">HTML markup</option><option value="css">CSS</option><option value="js">JavaScript</option></select></label><button type="button" data-copy>Copy code</button><a href="examples/easing-preview.html" download>Download HTML</a></div><p role="status" class="feedback"></p><pre data-code="full" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Easing Preview&lt;/title&gt;
+&lt;style&gt;
+:root{font-family:&quot;Avenir Next&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif;color:#192d40;background:#eef2f8}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,24px)}main{max-width:730px;margin:auto}h1{font-size:1.23rem;margin:0 0 5px}p{margin:0;font-size:.88rem}fieldset{display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;margin:14px 0}legend{font-size:.82rem;font-weight:650;margin:0 0 6px}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 10px;background:#fff;border:1px solid #778da4;border-radius:10px;cursor:pointer}label:has(input:checked){border:2px solid #2458a9;padding:6px 9px;background:#dce8fb}input{accent-color:#2458a9}label:focus-within,button:focus-visible{outline:3px solid #8b4712;outline-offset:2px}button{min-height:44px;background:#163d80;color:white;border:1px solid #163d80;border-radius:10px;padding:6px 16px;font:inherit;font-weight:650;cursor:pointer}button span{display:inline-block;transition:translate 110ms ease}button:active span{translate:0 2px}button:active{background:#2458a9}.track{height:60px;position:relative;overflow:hidden;border-radius:10px;border:1px solid #b7c5d4;margin:12px 0;background:#fff;display:flex;align-items:center;padding:8px}.track::after{content:&quot;&quot;;position:absolute;right:18px;top:10px;bottom:10px;border-right:2px dashed #90a0b4}.lane{position:relative;width:100%;height:38px}.sample{position:absolute;top:0;left:0;width:38px;height:38px;display:grid;place-content:center;border-radius:9px;background:#2458a9;color:white;font-weight:700;transition:left 600ms var(--easing,linear);z-index:1}.sample.arrived{left:calc(100% - 38px)}.sample.no-transition{transition:none}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.status{color:#354c64;margin:10px 0 0;min-height:22px}@media(prefers-reduced-motion:reduce){.sample,button span{transition:none}button:active span{translate:none}}
+&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;
+&lt;h1&gt;Easing Preview&lt;/h1&gt;&lt;p&gt;Compare how the same distance and duration feel with different timing.&lt;/p&gt;
+&lt;fieldset&gt;&lt;legend&gt;Choose an easing curve&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;linear&quot; checked&gt;Linear&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;ease-out&quot;&gt;Decelerate&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;ease-in-out&quot;&gt;Accelerate then slow&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;lane&quot;&gt;&lt;div id=&quot;sample&quot; class=&quot;sample&quot;&gt;→&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot;&gt;&lt;span&gt;Play preview&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;&lt;span&gt;Reset&lt;/span&gt;&lt;/button&gt;&lt;p&gt;Duration: 600 ms&lt;/p&gt;&lt;/div&gt;
+&lt;p id=&quot;status&quot; class=&quot;status&quot; role=&quot;status&quot;&gt;Linear selected. Ready to preview.&lt;/p&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const labels={linear:&#x27;Linear&#x27;,&#x27;ease-out&#x27;:&#x27;Decelerate&#x27;,&#x27;ease-in-out&#x27;:&#x27;Accelerate then slow&#x27;};
+const sample=document.querySelector(&#x27;#sample&#x27;),status=document.querySelector(&#x27;#status&#x27;),play=document.querySelector(&#x27;#play&#x27;);
+const reduced=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let selected=&#x27;linear&#x27;,job=0;
+function reset(message){
+  clearTimeout(job);job=0;sample.classList.add(&#x27;no-transition&#x27;);sample.classList.remove(&#x27;arrived&#x27;);play.removeAttribute(&#x27;aria-busy&#x27;);
+  status.textContent=message;
+}
+document.querySelectorAll(&#x27;input[name=&quot;curve&quot;]&#x27;).forEach(input=&gt;input.addEventListener(&#x27;change&#x27;,()=&gt;{
+ selected=input.value;reset(labels[selected]+&#x27; selected. Ready to preview.&#x27;);
+}));
+play.addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(job)return;
+ reset(&#x27;&#x27;);sample.style.setProperty(&#x27;--easing&#x27;,selected);void sample.offsetWidth;sample.classList.remove(&#x27;no-transition&#x27;);void sample.offsetWidth;
+ sample.classList.add(&#x27;arrived&#x27;);
+ if(reduced.matches){status.textContent=labels[selected]+&#x27;: end position shown without motion.&#x27;;return}
+ play.setAttribute(&#x27;aria-busy&#x27;,&#x27;true&#x27;);status.textContent=labels[selected]+&#x27;: preview playing.&#x27;;
+ job=setTimeout(()=&gt;{job=0;play.removeAttribute(&#x27;aria-busy&#x27;);status.textContent=labels[selected]+&#x27;: preview complete.&#x27;},600);
+});
+document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;reset(labels[selected]+&#x27; selected. Preview reset.&#x27;));
+reduced.addEventListener?.(&#x27;change&#x27;,()=&gt;reset(labels[selected]+&#x27; selected. Motion preference updated.&#x27;));
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+</code></pre><pre data-code="html" hidden tabindex="0"><code>&lt;main&gt;
+&lt;h1&gt;Easing Preview&lt;/h1&gt;&lt;p&gt;Compare how the same distance and duration feel with different timing.&lt;/p&gt;
+&lt;fieldset&gt;&lt;legend&gt;Choose an easing curve&lt;/legend&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;linear&quot; checked&gt;Linear&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;ease-out&quot;&gt;Decelerate&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;curve&quot; value=&quot;ease-in-out&quot;&gt;Accelerate then slow&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;lane&quot;&gt;&lt;div id=&quot;sample&quot; class=&quot;sample&quot;&gt;→&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot;&gt;&lt;span&gt;Play preview&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;&lt;span&gt;Reset&lt;/span&gt;&lt;/button&gt;&lt;p&gt;Duration: 600 ms&lt;/p&gt;&lt;/div&gt;
+&lt;p id=&quot;status&quot; class=&quot;status&quot; role=&quot;status&quot;&gt;Linear selected. Ready to preview.&lt;/p&gt;
+&lt;/main&gt;</code></pre><pre data-code="css" hidden tabindex="0"><code>:root{font-family:&quot;Avenir Next&quot;,&quot;Segoe UI&quot;,system-ui,sans-serif;color:#192d40;background:#eef2f8}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,24px)}main{max-width:730px;margin:auto}h1{font-size:1.23rem;margin:0 0 5px}p{margin:0;font-size:.88rem}fieldset{display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;margin:14px 0}legend{font-size:.82rem;font-weight:650;margin:0 0 6px}label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:7px 10px;background:#fff;border:1px solid #778da4;border-radius:10px;cursor:pointer}label:has(input:checked){border:2px solid #2458a9;padding:6px 9px;background:#dce8fb}input{accent-color:#2458a9}label:focus-within,button:focus-visible{outline:3px solid #8b4712;outline-offset:2px}button{min-height:44px;background:#163d80;color:white;border:1px solid #163d80;border-radius:10px;padding:6px 16px;font:inherit;font-weight:650;cursor:pointer}button span{display:inline-block;transition:translate 110ms ease}button:active span{translate:0 2px}button:active{background:#2458a9}.track{height:60px;position:relative;overflow:hidden;border-radius:10px;border:1px solid #b7c5d4;margin:12px 0;background:#fff;display:flex;align-items:center;padding:8px}.track::after{content:&quot;&quot;;position:absolute;right:18px;top:10px;bottom:10px;border-right:2px dashed #90a0b4}.lane{position:relative;width:100%;height:38px}.sample{position:absolute;top:0;left:0;width:38px;height:38px;display:grid;place-content:center;border-radius:9px;background:#2458a9;color:white;font-weight:700;transition:left 600ms var(--easing,linear);z-index:1}.sample.arrived{left:calc(100% - 38px)}.sample.no-transition{transition:none}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.status{color:#354c64;margin:10px 0 0;min-height:22px}@media(prefers-reduced-motion:reduce){.sample,button span{transition:none}button:active span{translate:none}}</code></pre><pre data-code="js" hidden tabindex="0"><code>const labels={linear:&#x27;Linear&#x27;,&#x27;ease-out&#x27;:&#x27;Decelerate&#x27;,&#x27;ease-in-out&#x27;:&#x27;Accelerate then slow&#x27;};
+const sample=document.querySelector(&#x27;#sample&#x27;),status=document.querySelector(&#x27;#status&#x27;),play=document.querySelector(&#x27;#play&#x27;);
+const reduced=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let selected=&#x27;linear&#x27;,job=0;
+function reset(message){
+  clearTimeout(job);job=0;sample.classList.add(&#x27;no-transition&#x27;);sample.classList.remove(&#x27;arrived&#x27;);play.removeAttribute(&#x27;aria-busy&#x27;);
+  status.textContent=message;
+}
+document.querySelectorAll(&#x27;input[name=&quot;curve&quot;]&#x27;).forEach(input=&gt;input.addEventListener(&#x27;change&#x27;,()=&gt;{
+ selected=input.value;reset(labels[selected]+&#x27; selected. Ready to preview.&#x27;);
+}));
+play.addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(job)return;
+ reset(&#x27;&#x27;);sample.style.setProperty(&#x27;--easing&#x27;,selected);void sample.offsetWidth;sample.classList.remove(&#x27;no-transition&#x27;);void sample.offsetWidth;
+ sample.classList.add(&#x27;arrived&#x27;);
+ if(reduced.matches){status.textContent=labels[selected]+&#x27;: end position shown without motion.&#x27;;return}
+ play.setAttribute(&#x27;aria-busy&#x27;,&#x27;true&#x27;);status.textContent=labels[selected]+&#x27;: preview playing.&#x27;;
+ job=setTimeout(()=&gt;{job=0;play.removeAttribute(&#x27;aria-busy&#x27;);status.textContent=labels[selected]+&#x27;: preview complete.&#x27;},600);
+});
+document.querySelector(&#x27;#reset&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;reset(labels[selected]+&#x27; selected. Preview reset.&#x27;));
+reduced.addEventListener?.(&#x27;change&#x27;,()=&gt;reset(labels[selected]+&#x27; selected. Motion preference updated.&#x27;));</code></pre></details>
  </article></div>
  </section>
 <section class="collection" id="group-navigation" aria-labelledby="group-navigation-title">

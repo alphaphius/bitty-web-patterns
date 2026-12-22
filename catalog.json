@@ -167,5 +167,16 @@
     "source": "https://www.awwwards.com/sites/mg-museum-of-curiosities",
     "observation": "Matthis Garnier’s live portfolio exposes named Move and Reset position and size controls on its windows. This demo adapts the recovery idea with three original fixed positions; it does not reproduce window dragging or the reference design.",
     "frameHeight": 330
+  },
+  {
+    "slug": "easing-preview",
+    "category": "Buttons",
+    "title": "Easing Preview",
+    "description": "Choose a timing curve, then play the same motion at a fixed duration and distance.",
+    "use": "A design tool needs to demonstrate the effect of a timing choice before committing it.",
+    "avoid": "The preview delays a real task or implies that something has saved.",
+    "source": "https://www.awwwards.com/sites/hyperiux-vault",
+    "observation": "The live Hyperiux Vault homepage exposes named curve controls including Expo, Smooth, Back and Elastic. This original comparison uses CSS standard easing values and an explicitly triggered preview; its duration and design are not measured from the source.",
+    "frameHeight": 330
   }
 ]
